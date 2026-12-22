@@ -42,11 +42,13 @@ wave-network-boolean-harmonics/
 │   ├── null_controls.py             # Snapped random lengths and random-sign controls
 │   ├── bptt_reference.py            # Exact reverse-mode BPTT + Adam reference
 │   ├── single_pattern_relax.py      # Non-contrastive descent: 1 pattern vs 4 conflicting XOR patterns
+│   ├── nonlinear_2d_validation.py   # Real 2D nonlinear elastic-string validation & 4-rung live-probe bridge
 │   └── frequency_jump_controls.py   # Shared helpers for frequency-jump suites
 ├── figures/                         # Publication figures (300 dpi PNG + PDF) & cached data
 ├── manuscript/
 │   ├── TECHNICAL_NOTE.md            # Full Technical Note (Markdown)
 │   ├── TECHNICAL_NOTE.html          # Self-contained printable HTML (for PDF export)
+│   ├── Fluctuation-Induced Harmonic Selection — Technical Note.pdf  # Rendered PDF
 │   └── build_html.py                # Rebuilds TECHNICAL_NOTE.html from Markdown
 ├── app.py                           # Interactive real-time PySide6/pyqtgraph GUI
 ├── make_figures.py                  # Reproduces Figures 1–4
@@ -89,10 +91,11 @@ python -m experiments.stability_empirical
 # Analytical stability checks and H=6 gradient-alignment decomposition (Section 3)
 python -m experiments.stability_theory
 
-# Null controls, single-pattern vs XOR non-contrastive test, and exact BPTT + Adam reference
+# Null controls, single-pattern vs XOR non-contrastive test, exact BPTT + Adam, and 2D nonlinear validation (~40 min on CPU)
 python -m experiments.null_controls
 python -m experiments.single_pattern_relax
 python -m experiments.bptt_reference
+python -m experiments.nonlinear_2d_validation
 
 # Re-render Figures 1–4 from cached data (or omit --replot to recompute from scratch)
 python make_figures.py --replot

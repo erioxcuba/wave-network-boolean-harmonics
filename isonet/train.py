@@ -20,6 +20,7 @@ Every string updates solely from its own contrastive log elastic-energy slope:
 """
 from __future__ import annotations
 
+import math
 import numpy as np
 
 from .moving import MovingIsoNet
@@ -99,10 +100,19 @@ def score(net: IsoNet, task: str, L: np.ndarray, starts: int = 16, degrees: floa
 
 
 def check_moving(net: IsoNet, task: str, L_one: np.ndarray, repeat: int = 3, seconds: float = 250.0,
-                 full: bool = False, seed: int = 5, inputs=EXAMPLES):
+                 full: bool = False, seed: int = 5, inputs=EXAMPLES, dt: float | None = None):
     """Verify a single trained length vector L_one (K,) on the real moving elastics."""
     x = np.tile(np.c_[inputs, np.ones(len(inputs))], (repeat, 1))
-    m = MovingIsoNet(net.p, net.links, net.n, N_FORCED, L_one, x, full=full, rng=np.random.default_rng(seed))
+    if dt is None:
+        dt = 0.01
+        if full:
+            p = net.p
+            dx = max(float(np.min(L_one)), 1.0) / p.units
+            w_max = 2.0 * math.sqrt((p.tension / (1.0 - 1.0 / p.stretch)) / (p.density * dx * dx))
+            damp_max = 4.0 * p.inner / (dx * dx) + p.air
+            dt = min(dt, 1.1 / max(math.hypot(w_max, damp_max), 1.0))
+    m = MovingIsoNet(net.p, net.links, net.n, N_FORCED, L_one, x, full=full,
+                     rng=np.random.default_rng(seed), dt=dt)
     m.run(seconds)
     z = m.phasors()[:, -1]
     t = np.tile(answers(task), repeat)
