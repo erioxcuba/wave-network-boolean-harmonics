@@ -1,9 +1,12 @@
 # Wave-Network Boolean Harmonics
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25539678.svg)](https://doi.org/10.5281/zenodo.25539678)
+
 Companion code, reproducible experiments, figures, and Technical Note for:
 
 > **Fluctuation-Induced Harmonic Selection and Observable-Dependent Attractors in Adaptive Wave-Coupled Oscillator Networks**  
-> Erasmo Calzadilla — Independent Researcher (Technical Note, December 2026)
+> Erasmo Calzadilla — Independent Researcher (Technical Note, December 2026)  
+> DOI: [`10.5281/zenodo.25539678`](https://doi.org/10.5281/zenodo.25539678)
 
 ---
 
