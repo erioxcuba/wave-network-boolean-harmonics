@@ -31,3 +31,7 @@ In this work, we study a network of isochronous oscillators connected by elastic
 The network consists of 20 isochronous Stuart–Landau oscillators ($n=20$): two input oscillators, one reference oscillator, 16 hidden oscillators ($H=16$), and one output oscillator. Throughout the dynamics, the inputs are forced to take the normalized values $x_1,x_2\in\{-1,+1\}$ (phases $180^\circ$ or $0^\circ$), while the reference is forced to remain at $+1$. The hidden and output oscillators are free to evolve according to their interactions.
 
 Each input oscillator and the reference oscillator is connected to all 16 hidden oscillators, which in turn are connected to the output. An additional connection directly links the reference to the output. The network thus has 65 bidirectional connections ($K=65$).
+
+Each connection consists of an elastic string joining two oscillators. During learning, its length $L_k>0$ can vary continuously, while its thickness and other physical parameters remain fixed.
+
+To calculate wave propagation, we represent each string using 100 uniform segments ($N=100$), each of length $L_k/N$. The model includes string tension, linear mass density, air drag, and internal Kelvin–Voigt damping. The values of these parameters are listed in Table I.
