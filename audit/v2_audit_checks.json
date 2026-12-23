@@ -1,0 +1,434 @@
+{
+  "base_main": "adedb2c9b4578a7d4cb2a3a63aa68a2cf3cb507f",
+  "source_blob_checks": [
+    {
+      "path": "isonet/theory.py",
+      "sha": [
+        "1d1f2670126dbc45314d07d79efe63e31fd26f0d",
+        "1d1f2670126dbc45314d07d79efe63e31fd26f0d",
+        "1d1f2670126dbc45314d07d79efe63e31fd26f0d",
+        "1d1f2670126dbc45314d07d79efe63e31fd26f0d"
+      ],
+      "identical": true
+    },
+    {
+      "path": "isonet/network.py",
+      "sha": [
+        "9e513c859c1352e8c743a0f241166c0477978068",
+        "9e513c859c1352e8c743a0f241166c0477978068",
+        "9e513c859c1352e8c743a0f241166c0477978068",
+        "9e513c859c1352e8c743a0f241166c0477978068"
+      ],
+      "identical": true
+    },
+    {
+      "path": "isonet/params.py",
+      "sha": [
+        "1c2ab4bda21a87cb9a9521f6caac286173401a2e",
+        "1c2ab4bda21a87cb9a9521f6caac286173401a2e",
+        "1c2ab4bda21a87cb9a9521f6caac286173401a2e",
+        "1c2ab4bda21a87cb9a9521f6caac286173401a2e"
+      ],
+      "identical": true
+    },
+    {
+      "path": "isonet/train.py",
+      "sha": [
+        "b2cd4b3914c6de0ac76d0c6cb29120a33e035cb8",
+        "b2cd4b3914c6de0ac76d0c6cb29120a33e035cb8",
+        "b2cd4b3914c6de0ac76d0c6cb29120a33e035cb8",
+        "b2cd4b3914c6de0ac76d0c6cb29120a33e035cb8"
+      ],
+      "identical": true
+    },
+    {
+      "path": "experiments/frequency_jump_controls.py",
+      "sha": [
+        "7171b971d522ca3cfc7c46d51f1c9955c931e6fe",
+        "7171b971d522ca3cfc7c46d51f1c9955c931e6fe",
+        "7171b971d522ca3cfc7c46d51f1c9955c931e6fe",
+        "7171b971d522ca3cfc7c46d51f1c9955c931e6fe"
+      ],
+      "identical": true
+    },
+    {
+      "path": "experiments/final_verification.py",
+      "sha": [
+        "c93880d4b8660062a458c21ea9d9492cbf4032b6",
+        "c93880d4b8660062a458c21ea9d9492cbf4032b6",
+        "c93880d4b8660062a458c21ea9d9492cbf4032b6",
+        "c93880d4b8660062a458c21ea9d9492cbf4032b6"
+      ],
+      "identical": true
+    },
+    {
+      "path": "experiments/observable_ablation.py",
+      "sha": [
+        "6d3f72b9e08355bc597c493fc831e5691d825abd",
+        "6d3f72b9e08355bc597c493fc831e5691d825abd",
+        "6d3f72b9e08355bc597c493fc831e5691d825abd",
+        "6d3f72b9e08355bc597c493fc831e5691d825abd"
+      ],
+      "identical": true
+    }
+  ],
+  "aggregate_checks_errors": [],
+  "errors": [],
+  "comparisons": {
+    "discrete_100_vs_continuum": {
+      "both": 88,
+      "onlyA": 3,
+      "onlyB": 28,
+      "neither": 1,
+      "p": 0.000004649162292480469,
+      "perSeed": [
+        {
+          "seed": 10,
+          "both": 19,
+          "onlyA": 0,
+          "onlyB": 4,
+          "neither": 1,
+          "p": 0.125
+        },
+        {
+          "seed": 20,
+          "both": 18,
+          "onlyA": 1,
+          "onlyB": 5,
+          "neither": 0,
+          "p": 0.21875
+        },
+        {
+          "seed": 30,
+          "both": 15,
+          "onlyA": 0,
+          "onlyB": 9,
+          "neither": 0,
+          "p": 0.00390625
+        },
+        {
+          "seed": 42,
+          "both": 16,
+          "onlyA": 2,
+          "onlyB": 6,
+          "neither": 0,
+          "p": 0.2890625
+        },
+        {
+          "seed": 99,
+          "both": 20,
+          "onlyA": 0,
+          "onlyB": 4,
+          "neither": 0,
+          "p": 0.125
+        }
+      ]
+    },
+    "discrete_100_vs_discrete_100_minus_end": {
+      "both": 90,
+      "onlyA": 1,
+      "onlyB": 26,
+      "neither": 3,
+      "p": 4.172325134277344e-7,
+      "perSeed": [
+        {
+          "seed": 10,
+          "both": 19,
+          "onlyA": 0,
+          "onlyB": 4,
+          "neither": 1,
+          "p": 0.125
+        },
+        {
+          "seed": 20,
+          "both": 19,
+          "onlyA": 0,
+          "onlyB": 5,
+          "neither": 0,
+          "p": 0.0625
+        },
+        {
+          "seed": 30,
+          "both": 15,
+          "onlyA": 0,
+          "onlyB": 8,
+          "neither": 1,
+          "p": 0.0078125
+        },
+        {
+          "seed": 42,
+          "both": 18,
+          "onlyA": 0,
+          "onlyB": 5,
+          "neither": 1,
+          "p": 0.0625
+        },
+        {
+          "seed": 99,
+          "both": 19,
+          "onlyA": 1,
+          "onlyB": 4,
+          "neither": 0,
+          "p": 0.375
+        }
+      ]
+    },
+    "continuum_vs_continuum_plus_end100": {
+      "both": 86,
+      "onlyA": 30,
+      "onlyB": 4,
+      "neither": 0,
+      "p": 0.00000616488978266716,
+      "perSeed": [
+        {
+          "seed": 10,
+          "both": 18,
+          "onlyA": 5,
+          "onlyB": 1,
+          "neither": 0,
+          "p": 0.21875
+        },
+        {
+          "seed": 20,
+          "both": 17,
+          "onlyA": 6,
+          "onlyB": 1,
+          "neither": 0,
+          "p": 0.125
+        },
+        {
+          "seed": 30,
+          "both": 16,
+          "onlyA": 8,
+          "onlyB": 0,
+          "neither": 0,
+          "p": 0.0078125
+        },
+        {
+          "seed": 42,
+          "both": 18,
+          "onlyA": 4,
+          "onlyB": 2,
+          "neither": 0,
+          "p": 0.6875
+        },
+        {
+          "seed": 99,
+          "both": 17,
+          "onlyA": 7,
+          "onlyB": 0,
+          "neither": 0,
+          "p": 0.015625
+        }
+      ]
+    },
+    "discrete_100_vs_continuum_plus_end100": {
+      "both": 77,
+      "onlyA": 14,
+      "onlyB": 13,
+      "neither": 16,
+      "p": 1,
+      "perSeed": [
+        {
+          "seed": 10,
+          "both": 17,
+          "onlyA": 2,
+          "onlyB": 2,
+          "neither": 3,
+          "p": 1
+        },
+        {
+          "seed": 20,
+          "both": 17,
+          "onlyA": 2,
+          "onlyB": 1,
+          "neither": 4,
+          "p": 1
+        },
+        {
+          "seed": 30,
+          "both": 12,
+          "onlyA": 3,
+          "onlyB": 4,
+          "neither": 5,
+          "p": 1
+        },
+        {
+          "seed": 42,
+          "both": 16,
+          "onlyA": 2,
+          "onlyB": 4,
+          "neither": 2,
+          "p": 0.6875
+        },
+        {
+          "seed": 99,
+          "both": 15,
+          "onlyA": 5,
+          "onlyB": 2,
+          "neither": 2,
+          "p": 0.453125
+        }
+      ]
+    },
+    "discrete_100_minus_end_vs_continuum": {
+      "both": 113,
+      "onlyA": 3,
+      "onlyB": 3,
+      "neither": 1,
+      "p": 1,
+      "perSeed": [
+        {
+          "seed": 10,
+          "both": 23,
+          "onlyA": 0,
+          "onlyB": 0,
+          "neither": 1,
+          "p": 1
+        },
+        {
+          "seed": 20,
+          "both": 23,
+          "onlyA": 1,
+          "onlyB": 0,
+          "neither": 0,
+          "p": 1
+        },
+        {
+          "seed": 30,
+          "both": 23,
+          "onlyA": 0,
+          "onlyB": 1,
+          "neither": 0,
+          "p": 1
+        },
+        {
+          "seed": 42,
+          "both": 21,
+          "onlyA": 2,
+          "onlyB": 1,
+          "neither": 0,
+          "p": 1
+        },
+        {
+          "seed": 99,
+          "both": 23,
+          "onlyA": 0,
+          "onlyB": 1,
+          "neither": 0,
+          "p": 1
+        }
+      ]
+    },
+    "discrete_400_vs_continuum": {
+      "both": 111,
+      "onlyA": 4,
+      "onlyB": 5,
+      "neither": 0,
+      "p": 1,
+      "perSeed": [
+        {
+          "seed": 10,
+          "both": 23,
+          "onlyA": 1,
+          "onlyB": 0,
+          "neither": 0,
+          "p": 1
+        },
+        {
+          "seed": 20,
+          "both": 21,
+          "onlyA": 1,
+          "onlyB": 2,
+          "neither": 0,
+          "p": 1
+        },
+        {
+          "seed": 30,
+          "both": 24,
+          "onlyA": 0,
+          "onlyB": 0,
+          "neither": 0,
+          "p": 1
+        },
+        {
+          "seed": 42,
+          "both": 21,
+          "onlyA": 2,
+          "onlyB": 1,
+          "neither": 0,
+          "p": 1
+        },
+        {
+          "seed": 99,
+          "both": 22,
+          "onlyA": 0,
+          "onlyB": 2,
+          "neither": 0,
+          "p": 0.5
+        }
+      ]
+    }
+  },
+  "continuumScoreReplication": [
+    {
+      "seed": 10,
+      "identical": true,
+      "distanceDiff": -0.00005582818210847886
+    },
+    {
+      "seed": 20,
+      "identical": true,
+      "distanceDiff": 0.00008297917087602249
+    },
+    {
+      "seed": 30,
+      "identical": true,
+      "distanceDiff": 0.00022242220629365176
+    },
+    {
+      "seed": 42,
+      "identical": true,
+      "distanceDiff": -0.0000494045183509009
+    },
+    {
+      "seed": 99,
+      "identical": true,
+      "distanceDiff": -0.00002028100049279052
+    }
+  ],
+  "missingCrossIndividualData": true,
+  "transferBounds": [
+    {
+      "model": "discrete_100",
+      "netRecovery": 26,
+      "minRecovered": 26,
+      "maxRecovered": 29
+    },
+    {
+      "model": "discrete_100_minus_end",
+      "netRecovery": 0,
+      "minRecovered": 0,
+      "maxRecovered": 4
+    },
+    {
+      "model": "discrete_400",
+      "netRecovery": 3,
+      "minRecovered": 3,
+      "maxRecovered": 5
+    },
+    {
+      "model": "continuum",
+      "netRecovery": 0,
+      "minRecovered": 0,
+      "maxRecovered": 4
+    },
+    {
+      "model": "continuum_plus_end100",
+      "netRecovery": 27,
+      "minRecovered": 27,
+      "maxRecovered": 30
+    }
+  ],
+  "local_numerical_recheck": "k = 0.171437-0.008444j  lam(lossless)=36.6669  lam_eff=2pi/Re k=36.6500\nA. closed-form vs quadrature: max|dP|/P=8.78e-15  max|dR|/P=1.01e-14  max|ImRq|/P=1.89e-16  max|R|/P=0.9867\nB. power-in vs dissipation (air + Kelvin-Voigt): max rel err 5.81e-15 ; Im(Z) neg-semidef on all tested L: True\nC. scaling with N (medians over L in [14,178]):\n   N   |self_d-self_c|/|self|   after removing end term   |cross|rel   energy P rel   (identity residual)\n    50     17.956%                 5.1866%              7.7076%      2.7097%   1.4e-13\n   100      9.062%                 1.3523%              1.9222%      0.6823%   2.9e-13\n   200      4.683%                 0.3402%              0.4803%      0.1697%   5.8e-13\n   400      2.327%                 0.0851%              0.1201%      0.0425%   1.2e-12\n   800      1.154%                 0.0213%              0.0300%      0.0106%   2.3e-12\nD. continuum with loss: extrema of r(L)\n   m   L*/lam_eff-m/2   L*/lam-m/2     r*        r''      r*r''/q^2   (lossless: r*=-(-1)^m, r*r''=-q^2)\n   1   +0.00000      -0.00023   +0.9881+0.0000j  -0.02911+0.00000j   -0.9788+0.0000j\n   2   +0.00000      -0.00046   -0.9539+0.0000j  +0.02811+0.00000j   -0.9122+0.0000j\n   3   -0.00000      -0.00069   +0.9011+0.0000j  -0.02655+0.00000j   -0.8140+0.0000j\n   4   +0.00000      -0.00092   -0.8349+0.0000j  +0.02460+0.00000j   -0.6987+0.0000j\n   5   -0.00000      -0.00115   +0.7607+0.0000j  -0.02241+0.00000j   -0.5801+0.0000j\n   6   +0.00000      -0.00138   -0.6836+0.0000j  +0.02014+0.00000j   -0.4684+0.0000j\n   7   -0.00000      -0.00161   +0.6074+0.0000j  -0.01790+0.00000j   -0.3698+0.0000j\n   8   +0.00000      -0.00184   -0.5350+0.0000j  +0.01576+0.00000j   -0.2869+0.0000j\n   9   -0.00000      -0.00207   +0.4679+0.0000j  -0.01379+0.00000j   -0.2195+0.0000j\n  10   -0.00000      -0.00230   -0.4071+0.0000j  +0.01200+0.00000j   -0.1662+0.0000j\n   (r''/q^2 relative to lossless (-1)^m ; stability needs sign(r'')=sign(c_m-c_s))\nD2. position of r-extrema, discrete minus continuum (units lam):\n   m=2: N=50:-0.00065  N=100:-0.00016  N=200:-0.00004  N=400:-0.00001\n   m=3: N=50:-0.00220  N=100:-0.00055  N=200:-0.00014  N=400:-0.00003\n   m=4: N=50:-0.00522  N=100:-0.00131  N=200:-0.00033  N=400:-0.00008\n   m=5: N=50:-0.01019  N=100:-0.00255  N=200:-0.00064  N=400:-0.00016\nE. Paired exact McNemar, worst case compatible with 91/120 vs 116/120 (continuum fails only 4):\n   discordant: disc-only=0, cont-only=25  ->  exact two-sided p=5.96e-08\n   discordant: disc-only=1, cont-only=26  ->  exact two-sided p=4.17e-07\n   discordant: disc-only=2, cont-only=27  ->  exact two-sided p=1.62e-06\n   discordant: disc-only=3, cont-only=28  ->  exact two-sided p=4.65e-06\n   discordant: disc-only=4, cont-only=29  ->  exact two-sided p=1.09e-05\n   sign test over 5 seeds if all favour continuum: two-sided p=0.0625\nF. analytic vs numeric (max abs error over m=1..10) and global count of r' zeros in [14,178]\n   |r'(m pi/kr)|<=1.1e-11  |r*-formula|<=2.2e-16  |r''-formula|<=1.0e-09\n   zeros of r' in [14,178] at L/(lam_eff/2) = [0.9989 1.999  2.9991 3.9992 4.9993 5.9995 6.9996 7.9997 8.9998]\n   Clopper-Pearson 95%: 116/120 -> [0.917, 0.991]; 91/120 -> [0.672, 0.832]\n{'quad_P_max_rel_err': 7.011702825354791e-15, 'quad_R_max_rel_err': 1.5500479668136907e-13, 'zero_teacher_max_leak': {'discrete_100': 0.0, 'discrete_100_minus_end': 0.0, 'discrete_400': 0.0, 'continuum': 0.0, 'continuum_plus_end100': 0.0}}\nL_grid 0.0 True\nself_grid 0.0 True\ncross_grid 0.0 True\nP_grid 0.0 True\nR_grid 0.0 True\ndP_grid 0.0 True\ndR_grid 0.0 True\nlam 0.0 True\n"
+}
