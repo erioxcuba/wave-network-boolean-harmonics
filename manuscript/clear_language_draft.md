@@ -23,3 +23,11 @@ Wave propagation offers additional possibilities for physical learning because i
 Much of the research on physical learning focuses on finding ways to calculate the error gradient. However, the rule used to adapt the connections can also determine which network configurations are stable, independently of their ability to solve a task. Phenomena such as drift and limit cycles observed during physical learning [11] illustrate why these dynamics deserve attention. We seek to understand how different local adaptation rules affect the formation of stable configurations in wave-coupled networks.
 
 In this work, we study a network of isochronous oscillators connected by elastic strings of adjustable length and fixed thickness. Our hypothesis is that the choice of physical observable used to construct the learning rule can determine which string lengths become attractors of the adaptation process. To examine this hypothesis, we compare two local rules based on elastic energy and its logarithm, using mathematical analysis and numerical simulations with correct and randomized teaching targets.
+
+## 2. Physical Model and Adaptation Protocol
+
+### 2.1. Network architecture and wave-mediated coupling
+
+The network consists of 20 isochronous Stuart–Landau oscillators ($n=20$): two input oscillators, one reference oscillator, 16 hidden oscillators ($H=16$), and one output oscillator. Throughout the dynamics, the inputs are forced to take the normalized values $x_1,x_2\in\{-1,+1\}$ (phases $180^\circ$ or $0^\circ$), while the reference is forced to remain at $+1$. The hidden and output oscillators are free to evolve according to their interactions.
+
+Each input oscillator and the reference oscillator is connected to all 16 hidden oscillators, which in turn are connected to the output. An additional connection directly links the reference to the output. The network thus has 65 bidirectional connections ($K=65$).
