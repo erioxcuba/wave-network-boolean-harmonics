@@ -13,3 +13,7 @@ We find that using the logarithm of the energy instead of the energy itself subs
 These mechanisms favor the spontaneous formation of string lengths near integer multiples of half the excitation wavelength, without explicitly introducing that wavelength into the learning rule.
 
 In the simulations, 91 of 120 networks classified every XOR test case correctly across all evaluation trials. Randomized teaching targets also promoted harmonic organization but failed to solve the task. These results distinguish geometric self-organization of the connections from supervised selection of functional configurations.
+
+## 1. Introduction
+
+Physical learning studies how a system can learn a task by exploiting the physical interactions between its components. Rather than calculating all the necessary adjustments externally, these approaches seek to obtain that information from the behavior of the system itself. One example is coupled learning, developed for elastic and flow networks [1] and demonstrated experimentally with spring networks that learn to produce a desired mechanical response by adjusting their rest lengths [2].
