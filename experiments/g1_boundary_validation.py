@@ -292,6 +292,21 @@ def run_model_full(model_name: str, B: int = 24, steps_xor: int = 500, steps_jum
         dist_hl = float(np.abs(w - np.round(2.0 * w) / 2.0).mean())
         dist_own = dist_to_own_minima_lam(L, mins3, net3.lam)
         diag = network_diagnostics(net3, L, task="XOR")
+        def _transfer_flips(sc_src: np.ndarray, sc_dst: np.ndarray) -> dict:
+            a, b = sc_src > 0.99, sc_dst > 0.99
+            return {
+                "both_pass": int((a & b).sum()),
+                "only_native": [
+                    {"net_idx": int(i), "native": round(float(sc_src[i]), 4), "transfer": round(float(sc_dst[i]), 4)}
+                    for i in np.where(a & ~b)[0]
+                ],
+                "only_transfer": [
+                    {"net_idx": int(i), "native": round(float(sc_src[i]), 4), "transfer": round(float(sc_dst[i]), 4)}
+                    for i in np.where(~a & b)[0]
+                ],
+                "neither_pass": int((~a & ~b).sum()),
+            }
+
         row = {
             "seed": seed,
             "perfect": int((sc > 0.99).sum()),
@@ -303,8 +318,12 @@ def run_model_full(model_name: str, B: int = 24, steps_xor: int = 500, steps_jum
             "mean_teach_rate": float(p_teach.mean()),
             "transfer_on_d100_perfect": int((sc_on_d100 > 0.99).sum()),
             "transfer_on_d100_mean": float(sc_on_d100.mean()),
+            "transfer_on_d100_scores": [round(float(x), 4) for x in sc_on_d100],
+            "transfer_on_d100_discordances": _transfer_flips(sc, sc_on_d100),
             "transfer_on_cont_perfect": int((sc_on_cont > 0.99).sum()),
             "transfer_on_cont_mean": float(sc_on_cont.mean()),
+            "transfer_on_cont_scores": [round(float(x), 4) for x in sc_on_cont],
+            "transfer_on_cont_discordances": _transfer_flips(sc, sc_on_cont),
             "diagnostics": diag,
             "elapsed_s": round(time.perf_counter() - t0, 2),
         }
@@ -417,22 +436,45 @@ def run_inertial_vs_dissipative_split(B: int = 24) -> dict:
     return out
 
 
-def mcnemar_exact(scores_a: np.ndarray, scores_b: np.ndarray) -> dict:
-    """Paired comparison of binary 100% outcomes (score > 0.99) between two models on identical networks."""
+def mcnemar_exact(rows_a: list[dict], rows_b: list[dict]) -> dict:
+    """Paired comparison of binary 100% outcomes (score > 0.99) between two models on identical networks,
+    preserving exact individual discordant network identifiers (seed, net_idx, score_a, score_b).
+    """
     from math import comb
-    a = scores_a > 0.99
-    b = scores_b > 0.99
-    both = int((a & b).sum())
-    only_a = int((a & ~b).sum())
-    only_b = int((~a & b).sum())
-    neither = int((~a & ~b).sum())
+    both = 0
+    only_a_nets, only_b_nets, neither_nets = [], [], []
+    for ra, rb in zip(rows_a, rows_b):
+        seed = int(ra["seed"])
+        for i, (sa, sb) in enumerate(zip(ra["scores"], rb["scores"])):
+            pa, pb = sa > 0.99, sb > 0.99
+            rec = {"seed": seed, "net_idx": i, "score_a": float(sa), "score_b": float(sb)}
+            if pa and pb:
+                both += 1
+            elif pa and not pb:
+                only_a_nets.append(rec)
+            elif pb and not pa:
+                only_b_nets.append(rec)
+            else:
+                neither_nets.append(rec)
+    only_a, only_b, neither = len(only_a_nets), len(only_b_nets), len(neither_nets)
     n_disc = only_a + only_b
     if n_disc == 0:
         p_val = 1.0
     else:
         k = min(only_a, only_b)
         p_val = min(1.0, 2.0 * sum(comb(n_disc, i) for i in range(k + 1)) / (2 ** n_disc))
-    return {"both": both, "only_a": only_a, "only_b": only_b, "neither": neither, "exact_mcnemar_p": p_val}
+    return {
+        "both": both,
+        "only_a": only_a,
+        "only_b": only_b,
+        "neither": neither,
+        "concordance_pct": round(100.0 * (both + neither) / (both + only_a + only_b + neither), 2),
+        "discordance_pct": round(100.0 * n_disc / (both + only_a + only_b + neither), 2),
+        "exact_mcnemar_p": p_val,
+        "only_a_nets": only_a_nets,
+        "only_b_nets": only_b_nets,
+        "neither_nets": neither_nets,
+    }
 
 
 def main():
@@ -453,18 +495,14 @@ def main():
 
     ordered = [results_by_model[m] for m in MODEL_ORDER]
 
-    # Paired McNemar tests across the 120 identical networks
-    flat_scores = {
-        m: np.concatenate([r["scores"] for r in results_by_model[m]["part_a_seeds"]])
-        for m in MODEL_ORDER
-    }
+    # Paired McNemar tests across the 120 identical networks (with individual discordant network IDs)
     paired_tests = {
-        "discrete_100_vs_continuum": mcnemar_exact(flat_scores["discrete_100"], flat_scores["continuum"]),
-        "discrete_100_vs_discrete_100_minus_end": mcnemar_exact(flat_scores["discrete_100"], flat_scores["discrete_100_minus_end"]),
-        "continuum_vs_continuum_plus_end100": mcnemar_exact(flat_scores["continuum"], flat_scores["continuum_plus_end100"]),
-        "discrete_100_vs_continuum_plus_end100": mcnemar_exact(flat_scores["discrete_100"], flat_scores["continuum_plus_end100"]),
-        "discrete_100_minus_end_vs_continuum": mcnemar_exact(flat_scores["discrete_100_minus_end"], flat_scores["continuum"]),
-        "discrete_400_vs_continuum": mcnemar_exact(flat_scores["discrete_400"], flat_scores["continuum"]),
+        "discrete_100_vs_continuum": mcnemar_exact(results_by_model["discrete_100"]["part_a_seeds"], results_by_model["continuum"]["part_a_seeds"]),
+        "discrete_100_vs_discrete_100_minus_end": mcnemar_exact(results_by_model["discrete_100"]["part_a_seeds"], results_by_model["discrete_100_minus_end"]["part_a_seeds"]),
+        "continuum_vs_continuum_plus_end100": mcnemar_exact(results_by_model["continuum"]["part_a_seeds"], results_by_model["continuum_plus_end100"]["part_a_seeds"]),
+        "discrete_100_vs_continuum_plus_end100": mcnemar_exact(results_by_model["discrete_100"]["part_a_seeds"], results_by_model["continuum_plus_end100"]["part_a_seeds"]),
+        "discrete_100_minus_end_vs_continuum": mcnemar_exact(results_by_model["discrete_100_minus_end"]["part_a_seeds"], results_by_model["continuum"]["part_a_seeds"]),
+        "discrete_400_vs_continuum": mcnemar_exact(results_by_model["discrete_400"]["part_a_seeds"], results_by_model["continuum"]["part_a_seeds"]),
     }
 
     payload = {
