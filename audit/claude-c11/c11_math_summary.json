@@ -1,0 +1,330 @@
+{
+ "partA": {
+  "A1  c_t D_s - c_s D_t = delta": true,
+  "A2a dC_alpha/dr = (D_t/D_s)^alpha * dln(D_t/D_s)/dr": true,
+  "A2b dln(D_t/D_s)/dr = delta/(D_s D_t)": true,
+  "A2c (D_t/D_s)^alpha/(D_s D_t) = D_s^-(1+alpha) D_t^-(1-alpha)  [D > 0]": true,
+  "A2d lim_{alpha->0} C_alpha = ln(D_t/D_s)": true,
+  "A3a C_P - C_F = D_IS(D_t||D_s)": true,
+  "A3b C_F - C_T = D_IS(D_s||D_t)": true,
+  "A3c d/dr D_IS(D_t||D_s) = r delta^2/(D_s^2 D_t)": true,
+  "A3d d/dr D_IS(D_s||D_t) = r delta^2/(D_s D_t^2)": true,
+  "A4  exchange s<->t: C_alpha -> -C_(-alpha)": true,
+  "A5  w_alpha = D_s^-2 rho^(1-alpha)": true,
+  "A6a T - F per example: delta/D_t^2 - delta/(D_s D_t) = -r delta^2/(D_s D_t^2)": true,
+  "A6b P - F per example: delta/D_s^2 - delta/(D_s D_t) = +r delta^2/(D_s^2 D_t)": true,
+  "A6c G6: A2 = -r delta^2/(D_s^2 D_t) = (delta/D_s^2)(rho - 1)": true,
+  "A7  midpoint: w_alpha = Dmid^-2 (1 + alpha r delta/Dmid) + O(delta^2)": true,
+  "A8  nu=+1: with r = -nu|r|, D = 1 - |r| + 2|r| z, z = (1 - nu c)/2": true,
+  "A8  nu=-1: with r = -nu|r|, D = 1 - |r| + 2|r| z, z = (1 - nu c)/2": true,
+  "A9  V = P S + R X = P(1+r)|s|^2 + P(1-r)|d|^2, with s = (a+b)/sqrt2, d = (a-b)/sqrt2": true,
+  "A10 g_L = -r' delta = -d/dl (D_t - D_s)": true,
+  "A11 g_F = -r' delta/(D_s D_t) = -d/dl (ln V_t - ln V_s) (S frozen; P and S cancel)": true,
+  "A12 -d/dl (V_t - V_s) = -P'(S_t - S_s) - (rP)'(S_t c_t - S_s c_s)  (intensity term present)": true,
+  "A13 sign(r)=+1: d|r|/dl * (-r' w delta) = -w r'^2 sign(r) delta": true,
+  "A13 sign(r)=-1: d|r|/dl * (-r' w delta) = -w r'^2 sign(r) delta": true,
+  "A14 LT weight 1/D_t = rho/D_s; LF weight 1/(D_s D_t) = rho/D_s^2; LR weight D_t = D_s/rho": true,
+  "A15 T1 - F per example: delta/D_t - delta/(D_s D_t) = r c_s delta/(D_s D_t)": true,
+  "A16 T1 - L per example: delta/D_t - delta = -r c_t delta/D_t": true
+ },
+ "partB": {
+  "I_positive": true,
+  "n_zeros_rprime": 9,
+  "n_zeros_r": 9,
+  "harmonics_bracketed": true,
+  "all_simple": true,
+  "alternate": true,
+  "sign_pieces": true
+ },
+ "partC": {
+  "examples": [
+   {
+    "case": "D down, V up",
+    "D_s": 0.1749694105238938,
+    "D_t": 0.13659386373872506,
+    "rho": 1.28094634513431,
+    "V_ratio": 1.1241688658309983,
+    "dev_s": 29.999999999999996,
+    "dev_t": 25.000000000000007
+   },
+   {
+    "case": "D up,   V down",
+    "D_s": 0.13659386373872517,
+    "D_t": 0.1749694105238938,
+    "rho": 0.7806728234937497,
+    "V_ratio": 0.8198056608859579,
+    "dev_s": 25.0,
+    "dev_t": 29.999999999999996
+   },
+   {
+    "case": "D down, angle away",
+    "D_s": 0.24944786382683148,
+    "D_t": 0.21962393826206594,
+    "rho": 1.135795422852213,
+    "V_ratio": 1.4087043914845818,
+    "dev_s": 10.0,
+    "dev_t": 35.0
+   },
+   {
+    "case": "D up,   angle in",
+    "D_s": 0.1749694105238938,
+    "D_t": 0.3529722964024409,
+    "rho": 0.49570295546481835,
+    "V_ratio": 1.1700555617146498,
+    "dev_s": 29.999999999999996,
+    "dev_t": 10.0
+   }
+  ],
+  "all_hold": true
+ },
+ "partD": {
+  "G8 LL": {
+   "all": {
+    "n": 79560,
+    "inward": 0.5517094017094017,
+    "V_up_given_D_down": 0.14487173645600765,
+    "V_down_given_D_up": 0.06199181293108282,
+    "dev_up_given_D_down": 0.09885177928646284,
+    "dev_down_given_D_up": 0.08736611899287837,
+    "amp_share_median": 0.11114566600098064,
+    "amp_dominates": 0.19269733534439418,
+    "amp_dominates_weighted": 0.0886817960807234,
+    "opposite_signs": 0.3327677224736048,
+    "St_over_Ss_p10_50_90": [
+     0.9583280377915949,
+     1.0475240632868843,
+     1.650624824652049
+    ]
+   },
+   "input m=2": {
+    "n": 16420,
+    "inward": 0.5211327649208283,
+    "V_up_given_D_down": 0.07561061119551245,
+    "V_down_given_D_up": 0.0620628258934249,
+    "dev_up_given_D_down": 0.06906626154025944,
+    "dev_down_given_D_up": 0.09194963754292255,
+    "amp_share_median": 0.06658846780047187,
+    "amp_dominates": 0.15200974421437272,
+    "amp_dominates_weighted": 0.017881444828624006,
+    "opposite_signs": 0.3292935444579781,
+    "St_over_Ss_p10_50_90": [
+     0.9481839028315159,
+     1.0278624162275172,
+     1.0952623752761106
+    ]
+   },
+   "hidden->out": {
+    "n": 19584,
+    "inward": 0.6332209967320261,
+    "V_up_given_D_down": 0.2624788323522297,
+    "V_down_given_D_up": 0.00027843519420854795,
+    "dev_up_given_D_down": 0.20949923393274736,
+    "dev_down_given_D_up": 0.04566337185020187,
+    "amp_share_median": 0.29901341573360685,
+    "amp_dominates": 0.32858455882352944,
+    "amp_dominates_weighted": 0.1834687508572498,
+    "opposite_signs": 0.3711703431372549,
+    "St_over_Ss_p10_50_90": [
+     1.311584295141071,
+     1.5848469873938318,
+     2.068954572700331
+    ]
+   }
+  },
+  "G8 FF": {
+   "all": {
+    "n": 47905,
+    "inward": 0.5627596284312703,
+    "V_up_given_D_down": 0.11754887050706629,
+    "V_down_given_D_up": 0.10173780196696267,
+    "dev_up_given_D_down": 0.15412292740828665,
+    "dev_down_given_D_up": 0.19674400840255896,
+    "amp_share_median": 0.33487637205376647,
+    "amp_dominates": 0.35785408621229514,
+    "amp_dominates_weighted": 0.199856745511449,
+    "opposite_signs": 0.2858365515081933,
+    "St_over_Ss_p10_50_90": [
+     0.9571688252025466,
+     1.055571231909292,
+     1.742296773307349
+    ]
+   },
+   "input m=2": {
+    "n": 9707,
+    "inward": 0.5188008653548986,
+    "V_up_given_D_down": 0.06294678316123908,
+    "V_down_given_D_up": 0.08220937700706486,
+    "dev_up_given_D_down": 0.15468625893566323,
+    "dev_down_given_D_up": 0.23999143652322844,
+    "amp_share_median": 0.3389690492006379,
+    "amp_dominates": 0.36963016379932007,
+    "amp_dominates_weighted": 0.06390750218441002,
+    "opposite_signs": 0.3080251364994334,
+    "St_over_Ss_p10_50_90": [
+     0.9517523870199386,
+     1.0417712617341752,
+     1.0854043281545767
+    ]
+   },
+   "hidden->out": {
+    "n": 11792,
+    "inward": 0.6773236092265943,
+    "V_up_given_D_down": 0.19844747715036934,
+    "V_down_given_D_up": 0.0,
+    "dev_up_given_D_down": 0.2332540378114436,
+    "dev_down_given_D_up": 0.04178712220762155,
+    "amp_share_median": 0.4812006186480727,
+    "amp_dominates": 0.478544776119403,
+    "amp_dominates_weighted": 0.3383210215968382,
+    "opposite_signs": 0.2708616010854817,
+    "St_over_Ss_p10_50_90": [
+     1.3781691145209096,
+     1.6688137740037559,
+     2.1454088179333213
+    ]
+   }
+  },
+  "G7 L": {
+   "all": {
+    "n": 81900,
+    "inward": 0.5517216117216117,
+    "V_up_given_D_down": 0.14533262514938255,
+    "V_down_given_D_up": 0.06106662308656099,
+    "dev_up_given_D_down": 0.09883592263090338,
+    "dev_down_given_D_up": 0.08745982459007463,
+    "amp_share_median": 0.11722010870307538,
+    "amp_dominates": 0.19547008547008546,
+    "amp_dominates_weighted": 0.09249148307267234,
+    "opposite_signs": 0.32363858363858367,
+    "St_over_Ss_p10_50_90": [
+     0.9587833825273646,
+     1.0477142969954563,
+     1.6530538661470533
+    ]
+   },
+   "input m=2": {
+    "n": 17209,
+    "inward": 0.5157185193793945,
+    "V_up_given_D_down": 0.0784225352112676,
+    "V_down_given_D_up": 0.0634749220062395,
+    "dev_up_given_D_down": 0.06591549295774649,
+    "dev_down_given_D_up": 0.09131269498440125,
+    "amp_share_median": 0.06674666114990262,
+    "amp_dominates": 0.1541054099599047,
+    "amp_dominates_weighted": 0.016467340575109055,
+    "opposite_signs": 0.3281422511476553,
+    "St_over_Ss_p10_50_90": [
+     0.9494342289860301,
+     1.027298331143351,
+     1.092854737266485
+    ]
+   },
+   "hidden->out": {
+    "n": 20160,
+    "inward": 0.6347718253968254,
+    "V_up_given_D_down": 0.2669375634914433,
+    "V_down_given_D_up": 0.0,
+    "dev_up_given_D_down": 0.21770727514261154,
+    "dev_down_given_D_up": 0.047263343745755804,
+    "amp_share_median": 0.30830874186957763,
+    "amp_dominates": 0.3349206349206349,
+    "amp_dominates_weighted": 0.1891597795427898,
+    "opposite_signs": 0.3699404761904762,
+    "St_over_Ss_p10_50_90": [
+     1.3175115662555084,
+     1.5872818219022942,
+     2.073172234554027
+    ]
+   }
+  },
+  "G7 F": {
+   "all": {
+    "n": 47125,
+    "inward": 0.5606790450928382,
+    "V_up_given_D_down": 0.12092195897358263,
+    "V_down_given_D_up": 0.10776216007341931,
+    "dev_up_given_D_down": 0.14858829763076226,
+    "dev_down_given_D_up": 0.19485098777954885,
+    "amp_share_median": 0.3347626145045884,
+    "amp_dominates": 0.35501326259946947,
+    "amp_dominates_weighted": 0.19373889375491712,
+    "opposite_signs": 0.28271618037135277,
+    "St_over_Ss_p10_50_90": [
+     0.9576358732789442,
+     1.055454667558232,
+     1.75140454010386
+    ]
+   },
+   "input m=2": {
+    "n": 9942,
+    "inward": 0.5099577549788775,
+    "V_up_given_D_down": 0.06232741617357002,
+    "V_down_given_D_up": 0.09811165845648605,
+    "dev_up_given_D_down": 0.14003944773175542,
+    "dev_down_given_D_up": 0.23583743842364532,
+    "amp_share_median": 0.3261443748900375,
+    "amp_dominates": 0.3583785958559646,
+    "amp_dominates_weighted": 0.0606077771528621,
+    "opposite_signs": 0.2972238986119493,
+    "St_over_Ss_p10_50_90": [
+     0.9495956744593302,
+     1.0414532719720992,
+     1.0843321921447195
+    ]
+   },
+   "hidden->out": {
+    "n": 11600,
+    "inward": 0.6823275862068966,
+    "V_up_given_D_down": 0.20467466835123183,
+    "V_down_given_D_up": 0.0,
+    "dev_up_given_D_down": 0.23348073278584966,
+    "dev_down_given_D_up": 0.045047489823609226,
+    "amp_share_median": 0.48139922404945235,
+    "amp_dominates": 0.48,
+    "amp_dominates_weighted": 0.33150084707492644,
+    "opposite_signs": 0.2747413793103448,
+    "St_over_Ss_p10_50_90": [
+     1.3843934088604375,
+     1.6821172903805253,
+     2.1391919327604207
+    ]
+   }
+  }
+ },
+ "partE": {
+  "G8 LL": {
+   "K_F_minus_1_max": 4.440892098500626e-16,
+   "n_active_dist": [
+    12,
+    61,
+    142,
+    181,
+    84
+   ],
+   "frac_LSH_identical_n1": 0.13034188034188035,
+   "prob_identity_uniform_perm": 0.353988603988604,
+   "expected_fixed_weight_fraction": 0.38235294117647056,
+   "LI_deficit_frac": 0.0,
+   "LI_zero_given_L_nonzero": 0.12429322813938198,
+   "LT_deficit_frac": 0.0,
+   "min_room_to_limits": 8.008347888121953
+  },
+  "G8 FF": {
+   "K_F_minus_1_max": 4.440892098500626e-16,
+   "n_active_dist": [
+    74,
+    175,
+    142,
+    78,
+    11
+   ],
+   "frac_LSH_identical_n1": 0.43103448275862066,
+   "prob_identity_uniform_perm": 0.639059934318555,
+   "expected_fixed_weight_fraction": 0.5508819538670285,
+   "LI_deficit_frac": 0.0,
+   "LI_zero_given_L_nonzero": 0.23645320197044334,
+   "LT_deficit_frac": 0.0,
+   "min_room_to_limits": 3.797688800530562
+  }
+ }
+}

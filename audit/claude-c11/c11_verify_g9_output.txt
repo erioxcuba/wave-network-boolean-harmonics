@@ -1,0 +1,80 @@
+== (1) Integrity and pairing ==
+  per seed, one L0 digest and one training-RNG digest across the 10 conditions (JSON): True / True
+  L0 digest recomputed from the NPZ equals the JSON digest in all 100 runs: True; archived hits equal the JSON scores and perfect counts: True
+  seed 91009: step-0 lengths, settled, free and taught states and gL, gF identical across the 10 conditions: True
+  G9 replay of G8 seed 73129 versus my copy of the G8 archive (a51e9ad): {'LL': {'L0': True, 'L_final': True, 'hits': True, 'angles': True, 'checkpoint_arrays_identical': '50/50'}, 'LF': {'L0': True, 'L_final': True, 'hits': True, 'angles': True, 'checkpoint_arrays_identical': '50/50'}}
+  reduced NPZ files of the other 90 runs: keys ['L0', 'L_final', 'angles', 'crossings', 'cuts', 'extrema', 'hits', 'outputs']
+
+== (2) Re-evaluation of the 2400 final networks with my integrator (seed-99 starts, 16 x 4 trials, 240 s, strict 45 deg) ==
+  [exact impedances] trial decisions different: 2 of 153600; max |angle - archived| 4.19e+00 deg; perfect networks mine/archive: LL 89/89, LM 143/143, LS 42/42, LT 159/159, LF 211/211, LR 0/0, LSH 174/174, LI 191/191, T1 162/162, FF 231/231  (320s)
+  [my 6000-point tables] trial decisions different: 0 of 153600; max |angle - archived| 5.70e-11 deg; perfect networks mine/archive: LL 89/89, LM 143/143, LS 42/42, LT 159/159, LF 211/211, LR 0/0, LSH 174/174, LI 191/191, T1 162/162, FF 231/231  (251s)
+
+== (3) Seed 91009: update steps rebuilt from the saved states (my tables, formulas, bisection and LSH stream) ==
+   cond  it   max|step - saved|  max|g_w - saved|  max rel|K - saved| (feasible, goal>0)  budget / realized max diff  infeasible equal  LSH weights equal
+   LL     0     7.16e-14          5.18e-15             0.0e+00                         0.0e+00             True        
+   LL    49     6.51e-14          4.34e-15             0.0e+00                         0.0e+00             True        
+   LL    99     4.38e-14          2.92e-15             0.0e+00                         0.0e+00             True        
+   LL   199     3.15e-14          2.10e-15             0.0e+00                         0.0e+00             True        
+   LL   499     2.84e-14          2.09e-15             0.0e+00                         0.0e+00             True        
+   LM     0     1.09e-13          5.18e-15             4.6e-14                         9.8e-13             True        
+   LM    49     1.16e-13          3.23e-15             1.0e-13                         1.5e-12             True        
+   LM    99     1.68e-13          2.72e-15             2.7e-13                         1.4e-12             True        
+   LM   199     3.11e-13          2.20e-15             4.2e-13                         1.6e-12             True        
+   LM   499     3.34e-13          1.20e-15             2.1e-12                         2.1e-12             True        
+   LS     0     2.55e-13          1.36e-14             3.0e-14                         8.0e-13             True        
+   LS    49     1.27e-13          1.19e-14             4.1e-14                         8.5e-13             True        
+   LS    99     1.29e-13          5.69e-15             5.5e-14                         6.9e-13             True        
+   LS   199     1.43e-13          7.86e-15             1.3e-13                         1.1e-12             True        
+   LS   499     5.23e-13          4.06e-15             6.4e-12                         2.8e-12             True        
+   LT     0     5.36e-13          3.26e-14             3.0e-14                         9.3e-13             True        
+   LT    49     6.51e-13          4.10e-14             1.0e-13                         1.6e-12             True        
+   LT    99     9.42e-13          2.49e-14             6.1e-13                         1.6e-12             True        
+   LT   199     6.14e-13          1.40e-14             4.6e-12                         1.8e-12             True        
+   LT   499     1.15e-12          2.07e-14             1.3e-11                         2.1e-12             True        
+   LF     0     6.61e-13          5.12e-14             0.0e+00                         0.0e+00             True        
+   LF    49     6.97e-13          4.65e-14             0.0e+00                         0.0e+00             True        
+   LF    99     6.42e-13          4.39e-14             0.0e+00                         0.0e+00             True        
+   LF   199     6.04e-13          4.03e-14             0.0e+00                         0.0e+00             True        
+   LF   499     5.41e-13          3.61e-14             0.0e+00                         0.0e+00             True        
+   LR     0     1.08e-13          5.35e-15             3.0e-14                         8.0e-13             True        
+   LR    49     1.09e-13          6.40e-15             2.1e-14                         3.9e-13             True        
+   LR    99     1.21e-13          7.61e-15             2.8e-14                         5.5e-13             True        
+   LR   199     1.82e-13          5.19e-15             3.0e-14                         7.1e-13             True        
+   LR   499     8.56e-14          6.91e-15             7.1e-14                         1.2e-12             True        
+   LSH    0     2.58e-13          2.56e-14             2.7e-14                         9.3e-13             True        False (max diff 1.4e-13)
+   LSH   49     4.90e-13          2.38e-14             1.1e-13                         2.4e-12             True        False (max diff 1.1e-13)
+   LSH   99     5.98e-13          3.53e-14             1.4e-13                         2.0e-12             True        False (max diff 2.1e-13)
+   LSH  199     8.52e-13          2.14e-14             9.2e-13                         1.6e-12             True        False (max diff 3.3e-13)
+   LSH  499     4.77e-13          1.50e-14             1.4e-11                         2.4e-12             True        False (max diff 1.2e-13)
+   LI     0     9.67e-14          5.18e-15             4.7e-14                         1.0e-12             True        
+   LI    49     6.96e-13          2.54e-15             8.6e-13                         2.1e-12             True        
+   LI    99     1.56e-12          1.49e-15             4.9e-12                         1.7e-12             True        
+   LI   199     8.46e-13          2.08e-15             3.8e-11                         2.2e-12             True        
+   LI   499     1.03e-11          1.53e-15             1.0e-06                         3.4e-12             True        
+   T1     0     3.60e-13          3.26e-14             0.0e+00                         0.0e+00             True        
+   T1    49     5.55e-13          3.70e-14             0.0e+00                         0.0e+00             True        
+   T1    99     2.89e-13          1.93e-14             0.0e+00                         0.0e+00             True        
+   T1   199     2.43e-13          1.62e-14             0.0e+00                         0.0e+00             True        
+   T1   499     2.98e-13          1.99e-14             0.0e+00                         0.0e+00             True        
+   FF     0     6.61e-13          5.12e-14             0.0e+00                         0.0e+00             True        
+   FF    49     8.42e-13          5.61e-14             0.0e+00                         0.0e+00             True        
+   FF    99     5.67e-13          3.78e-14             0.0e+00                         0.0e+00             True        
+   FF   199     5.28e-13          3.52e-14             0.0e+00                         0.0e+00             True        
+   FF   499     5.47e-13          3.65e-14             0.0e+00                         0.0e+00             True        
+  worst step difference per condition: LL 7.2e-14, LM 3.3e-13, LS 5.2e-13, LT 1.2e-12, LF 7.0e-13, LR 1.8e-13, LSH 8.5e-13, LI 1.0e-11, T1 5.6e-13, FF 8.4e-13
+
+== (4) Seed 91009: per-step records (500 steps x 24 networks): matching error, deficits, active examples, LSH weights moved ==
+   cond   max|goal - realized| (feasible)  infeasible steps  deficit total  realized/LF-budget  steps with >=2 active  with 0 active
+   LL          nan                           0          0.0000          0.3413            0.862            0.019
+   LM          3.2e-13                           0          0.0000          1.0000            0.697            0.068
+   LS          5.5e-13                           0          0.0000          1.0000            0.808            0.030
+   LT          4.3e-13                           0          0.0000          1.0000            0.500            0.149
+   LF          nan                           0          0.0000          1.0000            0.531            0.160
+   LR          5.0e-13                           0          0.0000          1.0000            0.952            0.002
+   LSH         6.1e-13                           0          0.0000          1.0000            0.581            0.120
+   LI          2.9e-13                           1          0.1100          1.0000            0.502            0.147
+   T1          nan                           0          0.0000          0.6229            0.469            0.155
+   FF          nan                           0          0.0000          1.0000            0.400            0.233
+   LSH at the 5 checkpoints: active example-link weights that actually changed: 13292/17875 = 0.744
+
+(total 574s)

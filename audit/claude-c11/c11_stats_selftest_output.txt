@@ -1,0 +1,33 @@
+== self-test 1: Newcombe (1998) Table III, 95% intervals for p1 - p2 (cells e, f, g, h) ==
+   (36, 12, 2, 0) method  8: [0.0569, 0.3404]  paper [0.0569, 0.3404]
+   (36, 12, 2, 0) method 10: [0.0569, 0.3404]  paper [0.0569, 0.3404]
+   (20, 12, 2, 16) method  8: [0.0618, 0.3242]  paper [0.0618, 0.3242]
+   (20, 12, 2, 16) method 10: [0.0562, 0.3292]  paper [0.0562, 0.3292]
+   (18, 12, 2, 18) method 10: [0.0562, 0.3290]  paper [0.0562, 0.3290]
+   (36, 14, 0, 0) method 10: [0.1528, 0.4167]  paper [0.1528, 0.4167]
+   (35, 14, 0, 1) method  8: [0.1573, 0.4149]  paper [0.1573, 0.4149]
+   (35, 14, 0, 1) method 10: [0.1461, 0.4175]  paper [0.1461, 0.4175]
+   (18, 14, 0, 18) method 10: [0.1441, 0.3963]  paper [0.1441, 0.3963]
+   (2, 97, 1, 0) method 10: [0.8721, 0.9854]  paper [0.8721, 0.9854]
+   (1, 97, 1, 1) method  8: [0.8737, 0.9850]  paper [0.8737, 0.9850]
+   (1, 97, 1, 1) method 10: [0.8737, 0.9850]  paper [0.8736, 0.9850]
+   max |difference| = 0.00007 -> OK (paper prints 4 decimals; in row (1,97,1,1) eh < fg, so method 10 equals method 8 by definition, yet the paper prints 0.8737 for method 8 and 0.8736 for method 10: a last-digit difference inside the paper)
+
+== self-test 2: G8 archive (4 conditions x 5 seeds x 24 networks), against G8_results.json ==
+ condition   perfect / n   Wilson 95%        by seed
+   LL         41 / 120   [ 26.3,  43.0]   [13, 5, 7, 10, 6]
+   LF        107 / 120   [ 82.3,  93.6]   [22, 23, 21, 21, 20]
+   FL         67 / 120   [ 46.9,  64.4]   [11, 15, 13, 14, 14]
+   FF        109 / 120   [ 84.3,  94.8]   [20, 22, 23, 21, 23]
+ primary family (exact McNemar, Holm within this family only):
+   contrast     X only/Y only  diff (pts)  Newcombe-10 95%     [method 8]          p exact    p Holm    seeds +/-/0  sign-flip p (descr.)
+      FL-LL        45/19       +21.7    [+8.9, +33.5]   [+8.9, +33.5]   1.56e-03   3.13e-03   4/1/0   0.1250
+      FF-LF        12/10        +1.7    [-6.2, +9.6]   [-6.2, +9.6]   8.32e-01   8.32e-01   2/2/1   0.8750
+      LF-LL        73/7        +55.0    [+43.1, +64.6]   [+43.1, +64.6]   5.80e-15   2.32e-14   5/0/0   0.0625
+      FF-FL        47/5        +35.0    [+24.4, +44.6]   [+24.6, +44.5]   1.28e-09   3.85e-09   5/0/0   0.0625
+ secondary family (exact McNemar, Holm within this family only):
+   contrast     X only/Y only  diff (pts)  Newcombe-10 95%     [method 8]          p exact    p Holm    seeds +/-/0  sign-flip p (descr.)
+      FF-LL        70/2        +56.7    [+46.1, +65.2]   [+46.3, +65.1]   1.11e-18   2.23e-18   5/0/0   0.0625
+      LF-FL        48/8        +33.3    [+22.2, +43.4]   [+22.2, +43.4]   4.69e-08   4.69e-08   5/0/0   0.0625
+ factorial ('LL', 'FL', 'LF', 'FF') (descriptive, points): main A +45.0, main B +11.7, interaction -20.0
+   cells identical to G8_results.json: True; max relative difference of exact and Holm p-values: 0.0e+00

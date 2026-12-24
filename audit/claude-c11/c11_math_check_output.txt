@@ -1,0 +1,85 @@
+== Part A. Exact algebra (sympy). Notation: D_s = 1 + r c_s, D_t = 1 + r c_t, delta = c_t - c_s, rho = D_s/D_t ==
+  [A1  c_t D_s - c_s D_t = delta] OK
+  [A2a dC_alpha/dr = (D_t/D_s)^alpha * dln(D_t/D_s)/dr] OK
+  [A2b dln(D_t/D_s)/dr = delta/(D_s D_t)] OK
+  [A2c (D_t/D_s)^alpha/(D_s D_t) = D_s^-(1+alpha) D_t^-(1-alpha)  [D > 0]] OK
+  [A2d lim_{alpha->0} C_alpha = ln(D_t/D_s)] OK
+  [A3a C_P - C_F = D_IS(D_t||D_s)] OK
+  [A3b C_F - C_T = D_IS(D_s||D_t)] OK
+  [A3c d/dr D_IS(D_t||D_s) = r delta^2/(D_s^2 D_t)] OK
+  [A3d d/dr D_IS(D_s||D_t) = r delta^2/(D_s D_t^2)] OK
+  [A4  exchange s<->t: C_alpha -> -C_(-alpha)] OK
+  [A5  w_alpha = D_s^-2 rho^(1-alpha)] OK
+  [A6a T - F per example: delta/D_t^2 - delta/(D_s D_t) = -r delta^2/(D_s D_t^2)] OK
+  [A6b P - F per example: delta/D_s^2 - delta/(D_s D_t) = +r delta^2/(D_s^2 D_t)] OK
+  [A6c G6: A2 = -r delta^2/(D_s^2 D_t) = (delta/D_s^2)(rho - 1)] OK
+  [A7  midpoint: w_alpha = Dmid^-2 (1 + alpha r delta/Dmid) + O(delta^2)] OK
+  [A8  nu=+1: with r = -nu|r|, D = 1 - |r| + 2|r| z, z = (1 - nu c)/2] OK
+  [A8  nu=-1: with r = -nu|r|, D = 1 - |r| + 2|r| z, z = (1 - nu c)/2] OK
+  [A9  V = P S + R X = P(1+r)|s|^2 + P(1-r)|d|^2, with s = (a+b)/sqrt2, d = (a-b)/sqrt2] OK
+      -> D = V/(P S) is the intensity-weighted mean of the two modal stiffnesses 1-|r| (soft mode) and 1+|r| (stiff mode); z = fraction of the end intensity in the stiff mode. D_t < D_s <=> the teacher moves intensity FRACTION into the soft mode.
+  [A10 g_L = -r' delta = -d/dl (D_t - D_s)] OK
+  [A11 g_F = -r' delta/(D_s D_t) = -d/dl (ln V_t - ln V_s) (S frozen; P and S cancel)] OK
+  [A12 -d/dl (V_t - V_s) = -P'(S_t - S_s) - (rP)'(S_t c_t - S_s c_s)  (intensity term present)] OK
+      -> L descends the contrast of the NORMALIZED factor D; F descends the contrast of ln V, which at frozen ends equals that of ln D; the direct energy rule (V) keeps the intensity term. No G9 condition uses S or V: all use only c and r.
+  [A13 sign(r)=+1: d|r|/dl * (-r' w delta) = -w r'^2 sign(r) delta] OK
+  [A13 sign(r)=-1: d|r|/dl * (-r' w delta) = -w r'^2 sign(r) delta] OK
+      -> for every positive weight, one example's contribution raises |r| <=> sign(r) delta < 0 <=> r delta < 0 <=> D_t < D_s <=> rho > 1 (exact, any length, r' != 0). 'Toward the harmonic' needs Part B: |r| has a single maximum per basin, at l_m.
+  [A14 LT weight 1/D_t = rho/D_s; LF weight 1/(D_s D_t) = rho/D_s^2; LR weight D_t = D_s/rho] OK
+  [A15 T1 - F per example: delta/D_t - delta/(D_s D_t) = r c_s delta/(D_s D_t)] OK
+  [A16 T1 - L per example: delta/D_t - delta = -r c_t delta/D_t] OK
+      -> in g = -r'<.>: g_T1 - g_F = -r r'<c_s delta/(D_s D_t)>, g_T1 - g_L = r r'<c_t delta/D_t>: no fixed sign (c_s delta, c_t delta take both signs), unlike T - F and P - F (A6). T1 = (a,b) = (0,1) is outside the alpha family (a + b = 2).
+
+== Part B. Certified basin geometry of r(l) = -J/I on [14, 178] (mpmath interval arithmetic, 30 digits) ==
+  [B1] I > 0 on [14,178] (certified; also I = int_0^l |cos(qx)|^2 dx > 0): True.  |r| < 1: Cauchy-Schwarz, |J| = |int cos(q(l-x)) conj(cos qx) dx| < I (strict, q not real)
+  [B2] zeros of r' (N = J'I - JI'): 9 certified simple zeros (1238 interval evaluations); all simple: True; each contains a harmonic m pi/k: True (9 harmonics in range); N(k l = m pi) = 0 symbolically: ['0', '0', '0']
+  [B3] zeros of r (J = 0, basin boundaries): 9 certified simple zeros (1162 evaluations); all simple: True; boundaries (to 1e-9): [28.680051, 46.575918, 64.712738, 82.936693, 101.20115, 119.487413, 137.786566, 156.093829, 174.406423]
+  [B4] harmonics and boundaries alternate, starting with l_1: True; on each of the 19 open pieces r and r' keep their sign (no other zeros, B2-B3), and at a midpoint: sign(r r') = -sign(l - l_m) and sign r = -(-1)^m: True
+      => [D, computer-assisted] inside every basin of [14,178], |r| rises strictly toward l_m = m pi/k and falls after it; so a contribution raises |r| exactly when it moves l toward l_m (with A13: rho > 1 <=> the example's contribution moves l toward l_m).
+      Limit: the model uses 6000-point tables for r and r'; their extremum is displaced by ~1e-6 lambda0 (C10 1.4); the equivalence holds for the tables except within that distance of l_m.
+  check: double-precision boundaries agree with the certified ones: max diff 4.3e-10
+
+== Part C. V = S P D, D, and the phase difference of the end oscillators: exact examples on one basin-2 string ==
+  identities: V_t/V_s = (S_t/S_s)(D_t/D_s) = (S_t/S_s)/rho (P is the same in both phases); c = A cos(dphi) with A = 2|a||b|/S in (0,1]; nu*c changes by  A_mid * nu*dcos(dphi)  +  nu*cos(dphi)_mid * dA  (exact product rule)
+  string at l = l_2 - 0.3 (basin 2, nu = +1, preferred phase difference 0), r = -0.9527
+  case                 S_s    S_t   D_s     D_t     rho    V_t/V_s  dev_s  dev_t   A_s   A_t
+  D down, V up         2.00   2.88  0.1750  0.1366  1.281   1.124     30     25   1.00  1.00
+  D up,   V down       2.00   1.28  0.1366  0.1750  0.781   0.820     25     30   1.00  1.00
+  D down, angle away   1.25   2.00  0.2494  0.2196  1.136   1.409     10     35   0.80  1.00
+  D up,   angle in     2.00   1.16  0.1750  0.3530  0.496   1.170     30     10   1.00  0.69
+  all four counterexamples hold: True  ->  D_t < D_s implies neither V_t < V_s nor a phase difference closer to the preferred one.
+
+== Part D. Saved states, active examples only (delta != 0), all 65 strings / input strings m=2 / hidden->output strings (POST HOC) ==
+  [G8 LL] (product-rule decomposition error 8.9e-16)
+     group         n      D_t<D_s | V_t>V_s if D down | V_t<V_s if D up | dev up if D down | dev down if D up | amp. share med | amp. dominates (|d(nu c)|-weighted) | S_t/S_s p10/50/90
+     all           79560   0.552   |      0.145       |     0.062      |      0.099       |      0.087       |     0.111      |   0.193 (0.089)   | 0.958 / 1.048 / 1.651
+     input m=2     16420   0.521   |      0.076       |     0.062      |      0.069       |      0.092       |     0.067      |   0.152 (0.018)   | 0.948 / 1.028 / 1.095
+     hidden->out   19584   0.633   |      0.262       |     0.000      |      0.209       |      0.046       |     0.299      |   0.329 (0.183)   | 1.312 / 1.585 / 2.069
+  [G8 FF] (product-rule decomposition error 6.9e-16)
+     group         n      D_t<D_s | V_t>V_s if D down | V_t<V_s if D up | dev up if D down | dev down if D up | amp. share med | amp. dominates (|d(nu c)|-weighted) | S_t/S_s p10/50/90
+     all           47905   0.563   |      0.118       |     0.102      |      0.154       |      0.197       |     0.335      |   0.358 (0.200)   | 0.957 / 1.056 / 1.742
+     input m=2      9707   0.519   |      0.063       |     0.082      |      0.155       |      0.240       |     0.339      |   0.370 (0.064)   | 0.952 / 1.042 / 1.085
+     hidden->out   11792   0.677   |      0.198       |     0.000      |      0.233       |      0.042       |     0.481      |   0.479 (0.338)   | 1.378 / 1.669 / 2.145
+  [G7 L] (product-rule decomposition error 7.8e-16)
+     group         n      D_t<D_s | V_t>V_s if D down | V_t<V_s if D up | dev up if D down | dev down if D up | amp. share med | amp. dominates (|d(nu c)|-weighted) | S_t/S_s p10/50/90
+     all           81900   0.552   |      0.145       |     0.061      |      0.099       |      0.087       |     0.117      |   0.195 (0.092)   | 0.959 / 1.048 / 1.653
+     input m=2     17209   0.516   |      0.078       |     0.063      |      0.066       |      0.091       |     0.067      |   0.154 (0.016)   | 0.949 / 1.027 / 1.093
+     hidden->out   20160   0.635   |      0.267       |     0.000      |      0.218       |      0.047       |     0.308      |   0.335 (0.189)   | 1.318 / 1.587 / 2.073
+  [G7 F] (product-rule decomposition error 7.2e-16)
+     group         n      D_t<D_s | V_t>V_s if D down | V_t<V_s if D up | dev up if D down | dev down if D up | amp. share med | amp. dominates (|d(nu c)|-weighted) | S_t/S_s p10/50/90
+     all           47125   0.561   |      0.121       |     0.108      |      0.149       |      0.195       |     0.335      |   0.355 (0.194)   | 0.958 / 1.055 / 1.751
+     input m=2      9942   0.510   |      0.062       |     0.098      |      0.140       |      0.236       |     0.326      |   0.358 (0.061)   | 0.950 / 1.041 / 1.084
+     hidden->out   11600   0.682   |      0.205       |     0.000      |      0.233       |      0.045       |     0.481      |   0.480 (0.332)   | 1.384 / 1.682 / 2.139
+  reading: 'dev' = angular distance of the phase difference of the two end oscillators from the preferred one (0 for even m, 180 deg for odd m); 'amp. share' = |amplitude-balance part| / (|amplitude part| + |angle part|) of the change of nu*c.
+
+== Part E. Structure of the condition formulas on saved G8 states (no performance metric; definitions of G9_design_draft.md) ==
+  [G8 LL] E1 matched arm with F's weight gives K = 1 (|K-1| max 4.4e-16) -> LF is the matched arm of w = 1/(D_s D_t)
+          E2 network-steps with 0/1/2/3/4 active examples: [12, 61, 142, 181, 84]; with >= 1 active, 0.130 have exactly one -> there LSH = LT exactly; a uniform random permutation is the identity with probability 0.354 on average, and leaves 0.382 of the active examples with their own weight (expected fixed points = 1 per string-step)
+          E3 LI: strings with g_LI = 0 although d_L != 0: 0.124; network-steps whose target is unreachable (deficit): LI 0.000, LT 0.000
+          E4 smallest distance of any saved length to the limits 14/178: 8.01 (a step is at most 1.5)
+  [G8 FF] E1 matched arm with F's weight gives K = 1 (|K-1| max 4.4e-16) -> LF is the matched arm of w = 1/(D_s D_t)
+          E2 network-steps with 0/1/2/3/4 active examples: [74, 175, 142, 78, 11]; with >= 1 active, 0.431 have exactly one -> there LSH = LT exactly; a uniform random permutation is the identity with probability 0.639 on average, and leaves 0.551 of the active examples with their own weight (expected fixed points = 1 per string-step)
+          E3 LI: strings with g_LI = 0 although d_L != 0: 0.236; network-steps whose target is unreachable (deficit): LI 0.000, LT 0.000
+          E4 smallest distance of any saved length to the limits 14/178: 3.80 (a step is at most 1.5)
+
+(total 4s)

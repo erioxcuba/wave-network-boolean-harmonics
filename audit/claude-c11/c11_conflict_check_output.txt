@@ -1,0 +1,10 @@
+== Conflicts between patterns inside a string, saved G8 states (it 49, 99, 199, 499; 120 networks per arm; POST HOC) ==
+ conflict = at least two active examples whose delta (hence contribution -r' w delta, w > 0) have opposite signs on that string
+ [LL states] strings with d_L != 0: 30192; in conflict: 0.685 (input strings 0.695, output side 0.657)
+     sign(g_F) != sign(g_L): 6460 strings, of which in conflict: 6460 -> every direction difference is a conflict: True
+     conflict share by number of active examples (network-steps with 2/3/4 active): 2: 0.584, 3: 0.867, 4: 0.956
+     net contribution toward l_m, conflict strings: L 0.573, F 0.750, w = 1/D_t 0.817 | conflict-free strings (all rules agree): 0.591
+ [FF states] strings with d_L != 0: 13694; in conflict: 0.494 (input strings 0.491, output side 0.521)
+     sign(g_F) != sign(g_L): 1981 strings, of which in conflict: 1981 -> every direction difference is a conflict: True
+     conflict share by number of active examples (network-steps with 2/3/4 active): 2: 0.605, 3: 0.912, 4: 0.985
+     net contribution toward l_m, conflict strings: L 0.566, F 0.698, w = 1/D_t 0.819 | conflict-free strings (all rules agree): 0.510
