@@ -1,0 +1,10 @@
+{
+  "networks_checked": 480,
+  "networks_re_evaluated": 96,
+  "max_reconstruction_error": 0.0,
+  "max_recomputed_g_error": 0.0,
+  "max_native_F_error": 9.71445146547012e-16,
+  "max_step_error": 0.0,
+  "max_inactive_state_difference": 0.0,
+  "initial_snapshots_identical": true
+}
