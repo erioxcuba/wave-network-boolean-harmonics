@@ -1,0 +1,11 @@
+cuts [ 28.68003288  46.57590796  64.7127328   82.9366924  101.20114855
+ 119.48741255 137.78656536 156.09382945 174.40642345] half 18.325004054834608 max basin 5 m=10 count 0
+final [('LL', 41, np.float64(0.7861)), ('LF', 107, np.float64(0.9755)), ('FL', 67, np.float64(0.8849)), ('FF', 109, np.float64(0.979)), ('L', 45, np.float64(0.7796)), ('F', 119, np.float64(0.9979)), ('S', 116, np.float64(0.9971)), ('P', 0, np.float64(0.0387)), ('R', 0, np.float64(0.4009))] 1.9
+different from archive 0 2.4769519768597092e-11
+project [('LL', 99, np.float64(0.9775)), ('LF', 118, np.float64(0.9983)), ('FL', 115, np.float64(0.9971)), ('FF', 111, np.float64(0.9948)), ('L', 99, np.float64(0.9721)), ('F', 120, np.float64(1.0)), ('S', 117, np.float64(0.9992)), ('P', 3, np.float64(0.5465)), ('R', 0, np.float64(0.4181))] 3.0
+initial_project [('LL', 0, np.float64(0.4111)), ('LF', 0, np.float64(0.4111)), ('FL', 0, np.float64(0.4111)), ('FF', 0, np.float64(0.4111)), ('L', 0, np.float64(0.4181)), ('F', 0, np.float64(0.4181)), ('S', 0, np.float64(0.4181)), ('P', 0, np.float64(0.4181)), ('R', 0, np.float64(0.4181))] 4.1
+inputs [('LL', 85, np.float64(0.9322)), ('LF', 113, np.float64(0.9904)), ('FL', 116, np.float64(0.9966)), ('FF', 111, np.float64(0.9948)), ('L', 90, np.float64(0.9421)), ('F', 120, np.float64(1.0))] 5.1
+output [('LL', 18, np.float64(0.7151)), ('LF', 107, np.float64(0.9781)), ('FL', 64, np.float64(0.8745)), ('FF', 109, np.float64(0.979)), ('L', 20, np.float64(0.7216)), ('F', 119, np.float64(0.9979))] 5.9
+halfdist [('LL', 31, np.float64(0.7561)), ('LF', 101, np.float64(0.9676)), ('FL', 70, np.float64(0.891)), ('FF', 109, np.float64(0.9797)), ('L', 34, np.float64(0.7686)), ('F', 118, np.float64(0.9978))] 6.8
+project_im [('LL', 40, np.float64(0.9048)), ('LF', 113, np.float64(0.996)), ('FL', 112, np.float64(0.9965)), ('FF', 111, np.float64(0.9928)), ('L', 50, np.float64(0.921)), ('F', 120, np.float64(1.0))] 7.9
+project_re [('LL', 15, np.float64(0.6733)), ('LF', 92, np.float64(0.9496)), ('FL', 37, np.float64(0.8124)), ('FF', 109, np.float64(0.9788)), ('L', 12, np.float64(0.6488)), ('F', 115, np.float64(0.991))] 9.0

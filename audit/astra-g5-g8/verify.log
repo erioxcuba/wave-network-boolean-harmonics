@@ -1,0 +1,32 @@
+Archive: maximum angle error [deg] 2.4769519768597092e-11
+Arm: strict, sign networks, sign trials, median worst phase, mean x, mean |y|, projected, gained, lost, initial projected, new strict, new sign trials, positive product/1920
+LL 41 120 7680 50.076 0.33544 0.22349 99 66 8 0 44 7679 1814
+LF 107 120 7680 28.314 0.35678 0.09417 118 12 1 0 107 7680 1905
+FL 67 120 7680 43.009 0.33527 0.14733 115 51 3 0 68 7680 1908
+FF 109 120 7680 23.247 0.35751 0.08676 111 4 2 0 109 7680 1914
+L 45 119 7679 49.465 0.33419 0.22431 99 60 6 0 45 7680 1843
+F 119 120 7680 21.281 0.35872 0.07999 120 1 0 0 119 7680 1913
+S 116 120 7680 19.959 0.35887 0.07988 117 1 0 0 116 7680 1917
+P 0 6 4527 116.53 0.05603 0.75934 3 3 0 0 1 4515 1273
+R 0 0 3882 178.141 0.007 0.09323 0 0 0 0 0 3883 988
+LF LL only first/second 73 7 exact 5.79510097338583e-15 Holm 2.318040389354332e-14
+FF FL only first/second 47 5 exact 1.2848229147266466e-09 Holm 3.85446874417994e-09
+FL LL only first/second 45 19 exact 0.0015627893448280279 Holm 0.0031255786896560557
+FF LF only first/second 12 10 exact 0.8318119049072266 Holm 0.8318119049072266
+F P only first/second 119 0 exact 3.009265538105056e-36 Holm 9.027796614315168e-36
+F R only first/second 119 0 exact 3.009265538105056e-36 Holm 9.027796614315168e-36
+F L only first/second 75 1 exact 2.0381730293306602e-21 Holm 2.0381730293306602e-21
+F S only first/second 4 1 exact 0.375 Holm 0.375
+G5 V 0 4 1293
+G5 F 22 24 1536
+LL LM motion all, near share, mean phase drop, by seed: 14.2082 0.166 0.4817 [0.4859, 0.4555, 0.6156, 0.4151, 0.4362]
+LL LF motion all, near share, mean phase drop, by seed: 14.2082 0.3695 0.9211 [0.9202, 0.8714, 1.0303, 0.8918, 0.8922]
+LL FF motion all, near share, mean phase drop, by seed: 14.2082 0.3695 1.8595 [1.9082, 1.7631, 1.9645, 1.7954, 1.8664]
+L LM motion all, near share, mean phase drop, by seed: 14.4225 0.1769 0.5113 [0.4834, 0.5261, 0.5182, 0.5178, 0.5108]
+L LF motion all, near share, mean phase drop, by seed: 14.4225 0.3779 0.9069 [0.9178, 0.9354, 0.8831, 0.901, 0.897]
+L FF motion all, near share, mean phase drop, by seed: 14.4225 0.3779 1.9436 [1.9297, 1.9994, 1.9669, 1.8603, 1.9619]
+final strict score differences 0
+new final max angular discrepancy 0.0
+project strict score differences 0
+new project max angular discrepancy 0.0
+initial_project strict score differences 0

@@ -1,0 +1,1338 @@
+{
+  "pilot": {
+    "a1_b0_f1_e0_step": [
+      22,
+      0.992188,
+      23,
+      1.0
+    ],
+    "a1_b1_f0_e1_step": [
+      0,
+      0.11263,
+      1,
+      0.71875
+    ],
+    "phase_b_natural_G6-F_step": [
+      22,
+      0.992188,
+      23,
+      1.0
+    ],
+    "phase_b_natural_G6-L_step": [
+      6,
+      0.770833,
+      16,
+      0.9583333333333334
+    ],
+    "phase_b_natural_G6-P_step": [
+      0,
+      0.033203,
+      0,
+      0.6197916666666666
+    ],
+    "phase_b_natural_G6-R_step": [
+      0,
+      0.341146,
+      0,
+      0.4921875
+    ],
+    "phase_c_rand_fixed_mask_G6-F_step": [
+      0,
+      0.141927,
+      0,
+      0.5
+    ],
+    "phase_c_rand_fixed_mask_G6-L_step": [
+      0,
+      0.287109,
+      0,
+      0.4973958333333333
+    ],
+    "phase_c_rand_fixed_mask_G6-P_step": [
+      0,
+      0.158203,
+      0,
+      0.4713541666666667
+    ],
+    "phase_c_rand_fixed_mask_G6-R_step": [
+      0,
+      0.344401,
+      0,
+      0.4921875
+    ]
+  },
+  "large": {
+    "LL": {
+      "final": {
+        "n": 41,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          13,
+          5,
+          7,
+          10,
+          6
+        ],
+        "accuracy": 0.7860677083333333
+      },
+      "project": {
+        "n": 99,
+        "gain": 66,
+        "loss": 8,
+        "byseed": [
+          18,
+          21,
+          21,
+          19,
+          20
+        ],
+        "accuracy": 0.9774739583333333
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 41,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.41106770833333334
+      },
+      "inputs": {
+        "n": 85,
+        "gain": 53,
+        "loss": 9,
+        "byseed": [
+          19,
+          15,
+          18,
+          17,
+          16
+        ],
+        "accuracy": 0.9321614583333333
+      },
+      "output": {
+        "n": 18,
+        "gain": 7,
+        "loss": 30,
+        "byseed": [
+          6,
+          5,
+          2,
+          5,
+          0
+        ],
+        "accuracy": 0.7151041666666667
+      },
+      "halfdist": {
+        "n": 31,
+        "gain": 7,
+        "loss": 17,
+        "byseed": [
+          9,
+          4,
+          3,
+          8,
+          7
+        ],
+        "accuracy": 0.7561197916666667
+      },
+      "project_im": {
+        "n": 40,
+        "gain": 24,
+        "loss": 25,
+        "byseed": [
+          9,
+          8,
+          7,
+          6,
+          10
+        ],
+        "accuracy": 0.9048177083333333
+      },
+      "project_re": {
+        "n": 15,
+        "gain": 2,
+        "loss": 28,
+        "byseed": [
+          5,
+          5,
+          1,
+          3,
+          1
+        ],
+        "accuracy": 0.6733072916666667
+      },
+      "readout_project_im": {
+        "n": 114,
+        "gain": 75,
+        "loss": 2,
+        "byseed": [
+          21,
+          24,
+          23,
+          23,
+          23
+        ],
+        "accuracy": 0.9967447916666666
+      },
+      "readout_project_re": {
+        "n": 33,
+        "gain": 9,
+        "loss": 17,
+        "byseed": [
+          10,
+          6,
+          6,
+          6,
+          5
+        ],
+        "accuracy": 0.7557291666666667
+      },
+      "signed_real_ok": 120,
+      "geom": {
+        "input_close": 0.5734375,
+        "output_close": 0.8112745098039216
+      },
+      "parity": {
+        "positive": 1814,
+        "Nall": 45,
+        "Nall_ok": 15
+      },
+      "actual_readout": {
+        "proj_real": 0.33543940377119763,
+        "quad": 0.22348900100033506,
+        "pred_sign": 0.9552083333333333,
+        "majority": 0.9704427083333333,
+        "tri": 0.9666666666666667
+      },
+      "rounded_readout": {
+        "proj_real": 0.32916854369879733,
+        "quad": 0.08008644450666266,
+        "pred_sign": 0.9901041666666667,
+        "majority": 0.994921875,
+        "tri": 0.9666666666666667
+      },
+      "margin": {
+        "recovered_trials": 1614,
+        "resolved_by_im_only": 1610,
+        "resolved_by_re_only": 483,
+        "mean_re": 0.03206435865738616,
+        "mean_abs_im_drop": 0.30275373518654397
+      }
+    },
+    "LF": {
+      "final": {
+        "n": 107,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          22,
+          23,
+          21,
+          21,
+          20
+        ],
+        "accuracy": 0.9755208333333333
+      },
+      "project": {
+        "n": 118,
+        "gain": 12,
+        "loss": 1,
+        "byseed": [
+          24,
+          24,
+          24,
+          24,
+          22
+        ],
+        "accuracy": 0.9983072916666667
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 107,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.41106770833333334
+      },
+      "inputs": {
+        "n": 113,
+        "gain": 10,
+        "loss": 4,
+        "byseed": [
+          23,
+          24,
+          24,
+          21,
+          21
+        ],
+        "accuracy": 0.9903645833333333
+      },
+      "output": {
+        "n": 107,
+        "gain": 3,
+        "loss": 3,
+        "byseed": [
+          22,
+          23,
+          20,
+          21,
+          21
+        ],
+        "accuracy": 0.978125
+      },
+      "halfdist": {
+        "n": 101,
+        "gain": 2,
+        "loss": 8,
+        "byseed": [
+          21,
+          22,
+          19,
+          20,
+          19
+        ],
+        "accuracy": 0.967578125
+      },
+      "project_im": {
+        "n": 113,
+        "gain": 10,
+        "loss": 4,
+        "byseed": [
+          21,
+          24,
+          23,
+          23,
+          22
+        ],
+        "accuracy": 0.9959635416666667
+      },
+      "project_re": {
+        "n": 92,
+        "gain": 1,
+        "loss": 16,
+        "byseed": [
+          22,
+          21,
+          17,
+          14,
+          18
+        ],
+        "accuracy": 0.949609375
+      },
+      "readout_project_im": {
+        "n": 120,
+        "gain": 13,
+        "loss": 0,
+        "byseed": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 1.0
+      },
+      "readout_project_re": {
+        "n": 109,
+        "gain": 6,
+        "loss": 4,
+        "byseed": [
+          23,
+          23,
+          21,
+          22,
+          20
+        ],
+        "accuracy": 0.9782552083333333
+      },
+      "signed_real_ok": 120,
+      "geom": {
+        "input_close": 0.9536458333333333,
+        "output_close": 0.9852941176470589
+      },
+      "parity": {
+        "positive": 1905,
+        "Nall": 106,
+        "Nall_ok": 94
+      },
+      "actual_readout": {
+        "proj_real": 0.35678498209813986,
+        "quad": 0.09416895083385604,
+        "pred_sign": 0.9895833333333334,
+        "majority": 0.9944010416666667,
+        "tri": 0.9541666666666667
+      },
+      "rounded_readout": {
+        "proj_real": 0.35694542584295497,
+        "quad": 0.07967834978707679,
+        "pred_sign": 0.9979166666666667,
+        "majority": 0.997265625,
+        "tri": 0.9541666666666667
+      },
+      "margin": {
+        "recovered_trials": 188,
+        "resolved_by_im_only": 188,
+        "resolved_by_re_only": 76,
+        "mean_re": 0.011493684766158469,
+        "mean_abs_im_drop": 0.20544696859401232
+      }
+    },
+    "FL": {
+      "final": {
+        "n": 67,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          11,
+          15,
+          13,
+          14,
+          14
+        ],
+        "accuracy": 0.8848958333333333
+      },
+      "project": {
+        "n": 115,
+        "gain": 51,
+        "loss": 3,
+        "byseed": [
+          22,
+          22,
+          23,
+          24,
+          24
+        ],
+        "accuracy": 0.9971354166666667
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 67,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.41106770833333334
+      },
+      "inputs": {
+        "n": 116,
+        "gain": 51,
+        "loss": 2,
+        "byseed": [
+          23,
+          22,
+          23,
+          24,
+          24
+        ],
+        "accuracy": 0.9966145833333333
+      },
+      "output": {
+        "n": 64,
+        "gain": 0,
+        "loss": 3,
+        "byseed": [
+          10,
+          14,
+          13,
+          14,
+          13
+        ],
+        "accuracy": 0.8744791666666667
+      },
+      "halfdist": {
+        "n": 70,
+        "gain": 11,
+        "loss": 8,
+        "byseed": [
+          15,
+          10,
+          14,
+          16,
+          15
+        ],
+        "accuracy": 0.891015625
+      },
+      "project_im": {
+        "n": 112,
+        "gain": 47,
+        "loss": 2,
+        "byseed": [
+          20,
+          23,
+          24,
+          22,
+          23
+        ],
+        "accuracy": 0.996484375
+      },
+      "project_re": {
+        "n": 37,
+        "gain": 1,
+        "loss": 31,
+        "byseed": [
+          5,
+          7,
+          9,
+          11,
+          5
+        ],
+        "accuracy": 0.8123697916666667
+      },
+      "readout_project_im": {
+        "n": 116,
+        "gain": 50,
+        "loss": 1,
+        "byseed": [
+          23,
+          22,
+          23,
+          24,
+          24
+        ],
+        "accuracy": 0.99765625
+      },
+      "readout_project_re": {
+        "n": 88,
+        "gain": 23,
+        "loss": 2,
+        "byseed": [
+          15,
+          15,
+          18,
+          21,
+          19
+        ],
+        "accuracy": 0.93984375
+      },
+      "signed_real_ok": 120,
+      "geom": {
+        "input_close": 0.7765625,
+        "output_close": 0.9887254901960785
+      },
+      "parity": {
+        "positive": 1908,
+        "Nall": 109,
+        "Nall_ok": 58
+      },
+      "actual_readout": {
+        "proj_real": 0.3352740455281649,
+        "quad": 0.14732960998992278,
+        "pred_sign": 0.9916666666666667,
+        "majority": 0.9944010416666667,
+        "tri": 0.9614583333333333
+      },
+      "rounded_readout": {
+        "proj_real": 0.3585829640818219,
+        "quad": 0.07944952590494196,
+        "pred_sign": 1.0,
+        "majority": 0.999609375,
+        "tri": 0.9614583333333333
+      },
+      "margin": {
+        "recovered_trials": 883,
+        "resolved_by_im_only": 878,
+        "resolved_by_re_only": 429,
+        "mean_re": 0.06066580844683214,
+        "mean_abs_im_drop": 0.22608747500377896
+      }
+    },
+    "FF": {
+      "final": {
+        "n": 109,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          20,
+          22,
+          23,
+          21,
+          23
+        ],
+        "accuracy": 0.9790364583333333
+      },
+      "project": {
+        "n": 111,
+        "gain": 4,
+        "loss": 2,
+        "byseed": [
+          22,
+          23,
+          24,
+          20,
+          22
+        ],
+        "accuracy": 0.9947916666666666
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 109,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.41106770833333334
+      },
+      "inputs": {
+        "n": 111,
+        "gain": 4,
+        "loss": 2,
+        "byseed": [
+          22,
+          23,
+          24,
+          20,
+          22
+        ],
+        "accuracy": 0.9947916666666666
+      },
+      "output": {
+        "n": 109,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          20,
+          22,
+          23,
+          21,
+          23
+        ],
+        "accuracy": 0.9790364583333333
+      },
+      "halfdist": {
+        "n": 109,
+        "gain": 1,
+        "loss": 1,
+        "byseed": [
+          21,
+          22,
+          23,
+          21,
+          22
+        ],
+        "accuracy": 0.9796875
+      },
+      "project_im": {
+        "n": 111,
+        "gain": 4,
+        "loss": 2,
+        "byseed": [
+          22,
+          22,
+          24,
+          21,
+          22
+        ],
+        "accuracy": 0.9928385416666666
+      },
+      "project_re": {
+        "n": 109,
+        "gain": 2,
+        "loss": 2,
+        "byseed": [
+          20,
+          23,
+          23,
+          21,
+          22
+        ],
+        "accuracy": 0.9787760416666667
+      },
+      "readout_project_im": {
+        "n": 111,
+        "gain": 4,
+        "loss": 2,
+        "byseed": [
+          22,
+          23,
+          24,
+          20,
+          22
+        ],
+        "accuracy": 0.9936197916666667
+      },
+      "readout_project_re": {
+        "n": 109,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          20,
+          22,
+          23,
+          21,
+          23
+        ],
+        "accuracy": 0.9798177083333334
+      },
+      "signed_real_ok": 120,
+      "geom": {
+        "input_close": 0.9782986111111112,
+        "output_close": 1.0
+      },
+      "parity": {
+        "positive": 1914,
+        "Nall": 114,
+        "Nall_ok": 105
+      },
+      "actual_readout": {
+        "proj_real": 0.3575130872992424,
+        "quad": 0.08675520287632109,
+        "pred_sign": 0.9958333333333333,
+        "majority": 0.9973958333333334,
+        "tri": 0.9541666666666667
+      },
+      "rounded_readout": {
+        "proj_real": 0.3589854424477924,
+        "quad": 0.0806150710273212,
+        "pred_sign": 0.9994791666666667,
+        "majority": 0.9989583333333333,
+        "tri": 0.9541666666666667
+      },
+      "margin": {
+        "recovered_trials": 127,
+        "resolved_by_im_only": 114,
+        "resolved_by_re_only": 6,
+        "mean_re": 0.014628757028804827,
+        "mean_abs_im_drop": 0.12047567799239947
+      }
+    },
+    "L": {
+      "final": {
+        "n": 45,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          9,
+          13,
+          9,
+          5,
+          9
+        ],
+        "accuracy": 0.7795572916666667
+      },
+      "project": {
+        "n": 99,
+        "gain": 60,
+        "loss": 6,
+        "byseed": [
+          19,
+          19,
+          19,
+          21,
+          21
+        ],
+        "accuracy": 0.9721354166666667
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 45,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.4180989583333333
+      },
+      "inputs": {
+        "n": 90,
+        "gain": 53,
+        "loss": 8,
+        "byseed": [
+          14,
+          19,
+          19,
+          21,
+          17
+        ],
+        "accuracy": 0.9420572916666666
+      },
+      "output": {
+        "n": 20,
+        "gain": 3,
+        "loss": 28,
+        "byseed": [
+          1,
+          8,
+          4,
+          2,
+          5
+        ],
+        "accuracy": 0.7216145833333333
+      },
+      "halfdist": {
+        "n": 34,
+        "gain": 9,
+        "loss": 20,
+        "byseed": [
+          8,
+          7,
+          7,
+          4,
+          8
+        ],
+        "accuracy": 0.7686197916666667
+      },
+      "project_im": {
+        "n": 50,
+        "gain": 25,
+        "loss": 20,
+        "byseed": [
+          9,
+          14,
+          10,
+          10,
+          7
+        ],
+        "accuracy": 0.9209635416666667
+      },
+      "project_re": {
+        "n": 12,
+        "gain": 1,
+        "loss": 34,
+        "byseed": [
+          3,
+          4,
+          1,
+          1,
+          3
+        ],
+        "accuracy": 0.648828125
+      },
+      "readout_project_im": {
+        "n": 113,
+        "gain": 69,
+        "loss": 1,
+        "byseed": [
+          23,
+          21,
+          23,
+          23,
+          23
+        ],
+        "accuracy": 0.9967447916666666
+      },
+      "readout_project_re": {
+        "n": 40,
+        "gain": 10,
+        "loss": 15,
+        "byseed": [
+          9,
+          11,
+          8,
+          6,
+          6
+        ],
+        "accuracy": 0.787890625
+      },
+      "signed_real_ok": 119,
+      "geom": {
+        "input_close": 0.5880208333333333,
+        "output_close": 0.8102941176470588
+      },
+      "parity": {
+        "positive": 1843,
+        "Nall": 59,
+        "Nall_ok": 23
+      },
+      "actual_readout": {
+        "proj_real": 0.334194911906821,
+        "quad": 0.2243050326303818,
+        "pred_sign": 0.9671875,
+        "majority": 0.97734375,
+        "tri": 0.9630208333333333
+      },
+      "rounded_readout": {
+        "proj_real": 0.33733849917666764,
+        "quad": 0.07854907859286654,
+        "pred_sign": 0.9885416666666667,
+        "majority": 0.9953125,
+        "tri": 0.9630208333333333
+      },
+      "margin": {
+        "recovered_trials": 1659,
+        "resolved_by_im_only": 1642,
+        "resolved_by_re_only": 717,
+        "mean_re": 0.052711868393452946,
+        "mean_abs_im_drop": 0.29779279149406873
+      }
+    },
+    "F": {
+      "final": {
+        "n": 119,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          23,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 0.9979166666666667
+      },
+      "project": {
+        "n": 120,
+        "gain": 1,
+        "loss": 0,
+        "byseed": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 1.0
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 119,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.4180989583333333
+      },
+      "inputs": {
+        "n": 120,
+        "gain": 1,
+        "loss": 0,
+        "byseed": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 1.0
+      },
+      "output": {
+        "n": 119,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          23,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 0.9979166666666667
+      },
+      "halfdist": {
+        "n": 118,
+        "gain": 0,
+        "loss": 1,
+        "byseed": [
+          23,
+          24,
+          24,
+          23,
+          24
+        ],
+        "accuracy": 0.9977864583333333
+      },
+      "project_im": {
+        "n": 120,
+        "gain": 1,
+        "loss": 0,
+        "byseed": [
+          24,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 1.0
+      },
+      "project_re": {
+        "n": 115,
+        "gain": 0,
+        "loss": 4,
+        "byseed": [
+          23,
+          24,
+          23,
+          22,
+          23
+        ],
+        "accuracy": 0.991015625
+      },
+      "readout_project_im": {
+        "n": 119,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          23,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 0.999609375
+      },
+      "readout_project_re": {
+        "n": 119,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          23,
+          24,
+          24,
+          24,
+          24
+        ],
+        "accuracy": 0.9979166666666667
+      },
+      "signed_real_ok": 120,
+      "geom": {
+        "input_close": 0.9805555555555555,
+        "output_close": 1.0
+      },
+      "parity": {
+        "positive": 1913,
+        "Nall": 114,
+        "Nall_ok": 113
+      },
+      "actual_readout": {
+        "proj_real": 0.3587213193720647,
+        "quad": 0.07998615656998201,
+        "pred_sign": 0.9963541666666667,
+        "majority": 0.99765625,
+        "tri": 0.95625
+      },
+      "rounded_readout": {
+        "proj_real": 0.359612526892275,
+        "quad": 0.07827453206027132,
+        "pred_sign": 0.9994791666666667,
+        "majority": 0.9990885416666667,
+        "tri": 0.95625
+      },
+      "margin": {
+        "recovered_trials": 16,
+        "resolved_by_im_only": 13,
+        "resolved_by_re_only": 0,
+        "mean_re": 0.03770292832935501,
+        "mean_abs_im_drop": 0.12817183831406562
+      }
+    },
+    "S": {
+      "final": {
+        "n": 116,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          23,
+          23,
+          23,
+          24,
+          23
+        ],
+        "accuracy": 0.9971354166666667
+      },
+      "project": {
+        "n": 117,
+        "gain": 1,
+        "loss": 0,
+        "byseed": [
+          23,
+          24,
+          23,
+          24,
+          23
+        ],
+        "accuracy": 0.99921875
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 116,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.4180989583333333
+      },
+      "readout_project_im": {
+        "n": 118,
+        "gain": 2,
+        "loss": 0,
+        "byseed": [
+          24,
+          24,
+          23,
+          24,
+          23
+        ],
+        "accuracy": 0.9989583333333333
+      },
+      "readout_project_re": {
+        "n": 116,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          23,
+          23,
+          23,
+          24,
+          23
+        ],
+        "accuracy": 0.9977864583333333
+      },
+      "signed_real_ok": 120,
+      "geom": {
+        "input_close": 0.9907986111111111,
+        "output_close": 1.0
+      },
+      "parity": {
+        "positive": 1917,
+        "Nall": 117,
+        "Nall_ok": 113
+      },
+      "actual_readout": {
+        "proj_real": 0.3588718366681674,
+        "quad": 0.07987860128057453,
+        "pred_sign": 0.9984375,
+        "majority": 0.9981770833333333,
+        "tri": 0.9505208333333334
+      },
+      "rounded_readout": {
+        "proj_real": 0.3597601402002328,
+        "quad": 0.07910623766126304,
+        "pred_sign": 0.9984375,
+        "majority": 0.9985677083333333,
+        "tri": 0.9505208333333334
+      },
+      "margin": {
+        "recovered_trials": 16,
+        "resolved_by_im_only": 13,
+        "resolved_by_re_only": 5,
+        "mean_re": 0.029279249950942665,
+        "mean_abs_im_drop": 0.07638952572084233
+      }
+    },
+    "P": {
+      "final": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.038671875
+      },
+      "project": {
+        "n": 3,
+        "gain": 3,
+        "loss": 0,
+        "byseed": [
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.546484375
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.4180989583333333
+      },
+      "readout_project_im": {
+        "n": 2,
+        "gain": 2,
+        "loss": 0,
+        "byseed": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "accuracy": 0.4864583333333333
+      },
+      "readout_project_re": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.037890625
+      },
+      "signed_real_ok": 6,
+      "geom": {
+        "input_close": 0.2717013888888889,
+        "output_close": 0.03431372549019608
+      },
+      "parity": {
+        "positive": 1273,
+        "Nall": 0,
+        "Nall_ok": 0
+      },
+      "actual_readout": {
+        "proj_real": 0.05602939213469623,
+        "quad": 0.7593426076367497,
+        "pred_sign": 0.6640625,
+        "majority": 0.7561197916666667,
+        "tri": 0.915625
+      },
+      "rounded_readout": {
+        "proj_real": 0.11572775634557222,
+        "quad": 0.08704621601917759,
+        "pred_sign": 0.9885416666666667,
+        "majority": 0.9678385416666667,
+        "tri": 0.915625
+      },
+      "margin": {
+        "recovered_trials": 4051,
+        "resolved_by_im_only": 1722,
+        "resolved_by_re_only": 165,
+        "mean_re": 0.31569193158171105,
+        "mean_abs_im_drop": 0.7018885777875794
+      }
+    },
+    "R": {
+      "final": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.40091145833333336
+      },
+      "project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.4180989583333333
+      },
+      "initial_project": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.4180989583333333
+      },
+      "readout_project_im": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.417578125
+      },
+      "readout_project_re": {
+        "n": 0,
+        "gain": 0,
+        "loss": 0,
+        "byseed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accuracy": 0.40325520833333334
+      },
+      "signed_real_ok": 0,
+      "geom": {
+        "input_close": 0.9951388888888889,
+        "output_close": 0.8313725490196079
+      },
+      "parity": {
+        "positive": 988,
+        "Nall": 0,
+        "Nall_ok": 0
+      },
+      "actual_readout": {
+        "proj_real": 0.0069960720697048555,
+        "quad": 0.093230967361529,
+        "pred_sign": 0.9953125,
+        "majority": 0.9755208333333333,
+        "tri": 0.9567708333333333
+      },
+      "rounded_readout": {
+        "proj_real": 0.007392070365836058,
+        "quad": 0.07817455609115319,
+        "pred_sign": 0.9973958333333334,
+        "majority": 0.97734375,
+        "tri": 0.9567708333333333
+      },
+      "margin": {
+        "recovered_trials": 230,
+        "resolved_by_im_only": 205,
+        "resolved_by_re_only": 32,
+        "mean_re": 0.011126691894027907,
+        "mean_abs_im_drop": 0.08843532656560152
+      }
+    }
+  }
+}

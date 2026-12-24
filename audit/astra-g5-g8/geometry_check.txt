@@ -1,0 +1,9 @@
+1 amplification envelope 42.42927729528614 phase shift degrees at +.01,+.05 nominal wavelengths [-21.90439246462443, -62.586777438433856] linear/full max relative slope *15 0.8733857827728312 37.057127563029
+2 amplification envelope 11.113211481688381 phase shift degrees at +.01,+.05 nominal wavelengths [-11.743463481483897, -45.99377706703572] linear/full max relative slope *15 0.84316003195881 9.37021574806539
+3 amplification envelope 5.32067043626415 phase shift degrees at +.01,+.05 nominal wavelengths [-8.214102995679685, -36.08657868131251] linear/full max relative slope *15 0.7964850848290005 4.237834643775006
+4 amplification envelope 3.30079861797553 phase shift degrees at +.01,+.05 nominal wavelengths [-6.498598427001374, -30.085688916995043] linear/full max relative slope *15 0.7379297952131061 2.4357576482023866
+5 amplification envelope 2.373519607823359 phase shift degrees at +.01,+.05 nominal wavelengths [-5.52367421097662, -26.292780744907468] linear/full max relative slope *15 0.6723668243054546 1.5958758411389198
+6 amplification envelope 1.8771541689356495 phase shift degrees at +.01,+.05 nominal wavelengths [-4.919236947902356, -23.800675430906164] linear/full max relative slope *15 0.6041896082383708 1.1341570419322544
+7 amplification envelope 1.584661533255784 phase shift degrees at +.01,+.05 nominal wavelengths [-4.5239386856781625, -22.113627369097397] linear/full max relative slope *15 0.5368701517473645 0.8507574778272441
+8 amplification envelope 1.4009389009412565 phase shift degrees at +.01,+.05 nominal wavelengths [-4.256282565017797, -20.946189748068583] linear/full max relative slope *15 0.47284059693605013 0.6624207861919977
+9 amplification envelope 1.2803488165022616 phase shift degrees at +.01,+.05 nominal wavelengths [-4.0707576903493035, -20.12531295923603] linear/full max relative slope *15 0.413590417419671 0.5295400014599522
