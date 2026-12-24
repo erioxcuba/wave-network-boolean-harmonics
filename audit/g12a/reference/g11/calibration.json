@@ -1,0 +1,72 @@
+{
+  "alpha": 3.1526585310609425,
+  "mean_realized_steps": {
+    "L": 0.021525901889589607,
+    "C": 0.06072451871601052,
+    "H": 0.06072451871601052,
+    "F": 0.11137629124606714
+  },
+  "min_1_minus_r2": 0.08527725133759423,
+  "step0": [
+    {
+      "seed": 60413,
+      "L0_sha": "c07004e774a41580a08fa19f4e703b9d2ef7ab1c4290cf568f268ee8a249e506",
+      "g_L_sha": "26a7393ab62712860c5f6b8c4f22839b4dbbd5979b80e45e497aa271adab129f",
+      "g_H_sha": "3db0d15ad34662dc4abeefd28f51a2e3953de700c188ae0191d7d5afca188e9f",
+      "g_F_sha": "b1784b96314ef7a15ef204a4f17a92bd43c92ebc4451da5f8dd253617fb0135e",
+      "mist_sha": "ebce93ae2c77fcc2df27618be8e2df971ce5d24d60508e1cc30f09bfc0a7def2",
+      "u0_sha": "562262885ad78e633ae57a2929839d3b789cf1765bc76d761ec1596b68927440"
+    },
+    {
+      "seed": 60427,
+      "L0_sha": "87391207a5b08788d724cf0c463cf32516e37bfcd8db9630d80423f46c928b14",
+      "g_L_sha": "c952c61ee8e78fa61dfb9403f24623ba98fd7dbca3bdd5898fd37401696b7ef4",
+      "g_H_sha": "7a62cb75c9bda233ef763b46b7e11e726b245efabae662d821e77994b671430b",
+      "g_F_sha": "34e4a0fba3b0c2220ebce6dd3bb5d469bb676887eddf8934750762107ad923f5",
+      "mist_sha": "d8676df83683e508322eb259865c52d7832c918973c38fe3cdf6fa1f60ab8abf",
+      "u0_sha": "93f319310fcadbce136b0d3cde03bb4f22585d609d896a797a567e610cd677fa"
+    },
+    {
+      "seed": 60443,
+      "L0_sha": "a75065d995e993668ea9d749e06547d16a1c034c1bded58151241f6c7f80a851",
+      "g_L_sha": "175d89869242efc70d88e37c7cda288cdfc6dd95912fbe67f5b1057efa4b3782",
+      "g_H_sha": "b008b2fa699625f1b50a62a7122c9fd1249217a5fc186feb9fa79c954b05369d",
+      "g_F_sha": "7959e24f5533e35b3005ddf01b5c3bfd662358def354e7698aaeb24531c316ff",
+      "mist_sha": "02312a4669b8ca3806b12f05e3da6ab0e7c5d388936a33fccd624a9ea4625e36",
+      "u0_sha": "8d6b44e06cffc61873d7f49145f5f94cfa5add4531c979573eccfe8f115729a7"
+    },
+    {
+      "seed": 60457,
+      "L0_sha": "e01346ea68e2f925fc139879b2bbba4851a9c129f18a2f01566ffce1edd06311",
+      "g_L_sha": "e9f917d9700d3a14b8e7ab5a6cc2e43a87ba503a3190e8563956b4042d3666f1",
+      "g_H_sha": "bd8456d1265e6e7413e2c1d02cb3eec48f5aa4e15ae91df0f00593d0428f086c",
+      "g_F_sha": "a78790b5be053324d8f59f5551a1aad8476bf768423ab9ae4edd63a471f53080",
+      "mist_sha": "a1942c94f1170648626b1e8c68d941acd078f8372416e241bd3a9acbbafa49ed",
+      "u0_sha": "7d25e592b685ed5ae4c795efff3ae5c5f1cbc9235379428ba36b08f141d0b901"
+    },
+    {
+      "seed": 60493,
+      "L0_sha": "de3af8ce8fb63b70379b0c98986b61eb7e32bf8e23b872b66ad7b5f3069aede8",
+      "g_L_sha": "0dc7c559714584f4803dd06605e70660982f0544162aab65baa2229c5befd6d4",
+      "g_H_sha": "702e610e3f5a2ce98c5af3b8e5d06fa5dad018b8daf02fe489fd19a512b3ce73",
+      "g_F_sha": "5c0fb782132360bcae267829f680581d70600eed8278c82d1c6fa2d3574fdbf4",
+      "mist_sha": "2cd211e1160ae5b38586be4a235f512b6e338308fd3d1cd3b34154c55ad213d5",
+      "u0_sha": "9f8056298d82ec5a39c9a05743f6b929a8dde68d1b8eec9407a28526f5cded45"
+    }
+  ],
+  "original_hashes": {
+    "g6_reference.py": "ab51f144b78e5939394ccb906b3e7b9c4172ab5d1a892bec0b511a722419ad1b",
+    "isonet/__init__.py": "7276d588301705943498385802bc74f77a30c327eb9f4fb6eb258cf96650a37a",
+    "isonet/lessons.py": "908aa9fe7c8a26d6139ba5eb610edaac38e0726e594e1861e86e1313a4465f29",
+    "isonet/moving.py": "bf9ba1a05ce8834ccb3611046970802713cc5d02a40ecf7f78f4190150c85067",
+    "isonet/network.py": "486b68140acd1a5898db3eb67b9e348482b71890028614aa52b600738a30af81",
+    "isonet/params.py": "988b3de062029bec5072fb3c750a80ad9076f9d5c1cdc1b7d978af395408a9b3",
+    "isonet/theory.py": "67f49808c4f1edad4dfbe9911317579d4e5350ce0cbcf4489b4d847ed5ff2736",
+    "isonet/train.py": "18e77cdc7c97b6cc78f1d1c1e936e368a93ff6427b6122c947cb579123271d30",
+    "runs/60413_L.npz": "b63b669b98342e2654e47a33af5aff4f7ebf233aaa6a411ba8445bcff2b3c890",
+    "runs/60427_L.npz": "deb3c6bc3b645b6edfd9a202cdd1509b06a2e22fc0b07307b9b4ed5df1f18a9d",
+    "runs/60443_L.npz": "5f22645c9bfcf1aa8cd78a91dfb71b8cff6ab9c8c6d305d00bb9f0087146e16d",
+    "runs/60457_L.npz": "dd3dd25cb1423343246dd67bead3abecbbbc4cb2396690a9974c84a4439862e5",
+    "runs/60493_L.npz": "429edcaeeb1ddc966dee0b210fd2190112e872b1e0064f08965db119633a3103"
+  }
+}
