@@ -1,0 +1,17 @@
+peso,caida_fase_G8_LL,caida_fase_G7_L,usa_factor_con_maestro
+ρ = D_s/D_t,1.3535,1.371,1
+solo empujones que bajan D: 1[D_t < D_s],1.3226,1.3759,1
+1/D_t: factor del estado con maestro,1.2838,1.2925,1
+1/D_t²: regla T (LTs de C10),0.9588,0.9323,1
+1/(D_s·D_t): F (LF),0.9212,0.9068,1
+1/(1−r²) por cuerda (LE),0.5722,0.5949,0
+peso medio de F por cuerda (LW),0.5669,0.5559,0
+1/D_t barajado entre los 4 ejemplos,0.5367,0.534,0
+tamaños de F barajados (LFperm),0.4967,0.4859,0
+peso 1: ganancia común (LM),0.4817,0.5113,0
+1/D_s: factor del estado libre,0.3368,0.3964,0
+1/D_s²: parte P de G6,0.1461,0.1826,0
+L con su tamaño propio (LL),0.1234,0.1336,0
+D_t: factor invertido,-0.3834,-0.4133,0
+D_t/D_s = 1/ρ,-0.5386,-0.5352,0
+solo empujones que suben D: 1[D_t > D_s],-0.633,-0.6552,0

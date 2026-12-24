@@ -1,0 +1,262 @@
+== A. Integrity of Astra's reduced data against the original runs (G7 4c43f6d, G8 a51e9ad) ==
+ final lengths identical: True; initial lengths identical: True; archived angles identical: True (1080 networks, 9 arms x 5 seeds x 24)
+ LL snapshots (it 49,99,199,499; 480 network-states): lengths equal True; max|c - compact| 0.0e+00; max|b - compact| 0.0e+00; max|dL - compact LL| 1.1e-13; max|dF - compact FF| 1.4e-12
+ L snapshots (it 49,99,199,499; 480 network-states): lengths equal True; max|c - compact| 0.0e+00; max|b - compact| 0.0e+00; max|dL - compact LL| 1.0e-13; max|dF - compact FF| 5.7e-04
+  (G8: dL,dF are the run's own stored values; G7: dF recomputed here with exact r,r'. Differences ~1e-4 or less come from the
+   model's interpolated tables vs exact functions and only matter where |g| ~ 0.)
+
+== B. 45 deg (frozen criterion) vs 90 deg (sign only, post hoc) from the archived angles ==
+ arm   strict45  sign90  median worst  worst in [35,45)  worst>=45 but <90   (gate of the teacher: 35 deg)
+ LL       41      120       50.08         31             79
+ LF      107      120       28.31         19             13
+ FL       67      120       43.01         38             53
+ FF      109      120       23.25         11             11
+ L        45      119       49.47         36             74
+ F       119      120       21.28         10              1
+ S       116      120       19.96          5              4
+ P         0        6      116.53          0              6
+ R         0        0      178.14          0              0
+ threshold sweep (networks with all 64 trials below threshold), G8:
+   15 deg: LL   0  LF  10  FL   0  FF   9   |  G7 L   0  F  14  S  21
+   20 deg: LL   0  LF  31  FL   1  FF  40   |  G7 L   0  F  53  S  60
+   25 deg: LL   0  LF  47  FL   4  FF  72   |  G7 L   1  F  84  S  90
+   30 deg: LL   2  LF  69  FL  13  FF  85   |  G7 L   5  F 101  S 104
+   35 deg: LL  10  LF  88  FL  29  FF  98   |  G7 L   9  F 109  S 111
+   40 deg: LL  19  LF  99  FL  51  FF 107   |  G7 L  23  F 115  S 115
+   45 deg: LL  41  LF 107  FL  67  FF 109   |  G7 L  45  F 119  S 116
+   50 deg: LL  60  LF 117  FL  87  FF 111   |  G7 L  62  F 119  S 118
+   60 deg: LL 103  LF 118  FL 111  FF 115   |  G7 L 104  F 119  S 119
+   70 deg: LL 116  LF 120  FL 120  FF 119   |  G7 L 114  F 120  S 120
+   80 deg: LL 119  LF 120  FL 120  FF 120   |  G7 L 118  F 120  S 120
+   90 deg: LL 120  LF 120  FL 120  FF 120   |  G7 L 119  F 120  S 120
+ margin x-|y| LL->FF: mean x 0.3354->0.3575, mean|y| 0.2235->0.0868; share of the mean-margin gain from |y|: 86.1%
+ margin x-|y| L->F: mean x 0.3342->0.3587, mean|y| 0.2243->0.0800; share of the mean-margin gain from |y|: 85.5%
+ cross-check of Astra's recomputed outputs: strict decisions from compact 'final' == archived angles<45: True
+ fresh starts (Astra's second stream, not re-integrated here): strict LL 44, LF 107, FL 68, FF 109, L 45, F 119, S 116; sign-correct trials LL 7679/7680, FF 7680/7680, L 7680/7680, F 7680/7680
+
+== C. Paired counts (red = unit) from the archived angles; Holm within each family ==
+  FL-LL: 45/19 p=1.56e-03 Holm 3.13e-03; FF-LF: 12/10 p=8.32e-01 Holm 8.32e-01; LF-LL: 73/7 p=5.80e-15 Holm 2.32e-14; FF-FL: 47/5 p=1.28e-09 Holm 3.85e-09
+  F-L: 75/1 p=2.04e-21 Holm 2.04e-21; F-P: 119/0 p=3.01e-36 Holm 9.03e-36; F-R: 119/0 p=3.01e-36 Holm 9.03e-36
+  F-S: 4/1 p=3.75e-01 Holm 3.75e-01
+  F vs S: 4/1, exact p=0.375; difference +2.5 points. With 5 discordant pairs in 120 the 95% half-width is about +-3.6 points: no equivalence can be claimed (no margin was fixed).
+
+== D. Control A re-implemented (exact B(L), own basin limits): same total motion per network and instant ==
+ [LL] 480 network-states x 65 links = 31200 observations; motion per network-state: L own 5.302, matched 14.208
+   step   mean phase drop (deg)   mean length drop (1e-3 lambda0)   median log-progress   frac closer   basin changes   by seed (phase)
+   LL       0.1234                 0.2750                        0.0042         0.565         174        [0.117, 0.131, 0.158, 0.093, 0.118]
+   LM       0.4817                 0.9640                        0.0170         0.568         376        [0.486, 0.455, 0.616, 0.415, 0.436]
+   LE       0.5722                 0.7962                        0.0177         0.561         220        [0.558, 0.579, 0.724, 0.49, 0.511]
+   LP       0.5052                 0.5981                        0.0096         0.545          93        [0.533, 0.51, 0.646, 0.399, 0.439]
+   LW       0.5669                 0.6045                        0.0144         0.557         119        [0.539, 0.566, 0.708, 0.504, 0.518]
+   LCs      0.9116                 1.8620                        0.0171         0.551         310        [0.926, 0.866, 1.022, 0.877, 0.867]
+   LF       0.9212                 1.4635                        0.0227         0.556         169        [0.92, 0.871, 1.03, 0.892, 0.892]
+   LC       1.4194                 3.1215                        0.0592         0.708         235        [1.456, 1.329, 1.555, 1.398, 1.36]
+   FF       1.8595                 2.9885                        0.0736         0.670         169        [1.908, 1.763, 1.964, 1.795, 1.866]
+   LFperm   0.4967                 0.6725                        0.0100         0.532       (F sizes permuted among links of the same network-state and distance bin; 20 draws)
+   LFperm2  0.6624                 0.9838                        0.0130         0.538       (same, within distance bin x harmonic m x input/output side)
+   [LE: L sizes x envelope 1/(1-r^2); LP: L sizes x (phi'/k)^2; LW: L sizes x the string's mean example weight 1/(Ds Dt);
+    LC: L restricted to low-strain examples (nu*cbar>0), own sign; LCs: L sign + LC size. All matched to F's total motion.]
+   LF-LM: phase: networks with LF>LM 114/120 (Wilcoxon p=6.7e-21); length: 99/120 (p=1.1e-14); seeds with LF>LM (phase) 5/5
+   LE-LM: phase: networks with LE>LM 91/120 (Wilcoxon p=9.3e-10); length: 37/120 (p=3.0e-07); seeds with LE>LM (phase) 5/5
+   LP-LM: phase: networks with LP>LM 63/120 (Wilcoxon p=2.4e-01); length: 29/120 (p=6.4e-11); seeds with LP>LM (phase) 4/5
+   LF-LE: phase: networks with LF>LE 113/120 (Wilcoxon p=1.0e-20); length: 115/120 (p=6.1e-21); seeds with LF>LE (phase) 5/5
+   LW-LM: phase: networks with LW>LM 77/120 (Wilcoxon p=1.8e-04); length: 27/120 (p=2.1e-10); seeds with LW>LM (phase) 5/5
+   LF-LW: phase: networks with LF>LW 117/120 (Wilcoxon p=4.7e-21); length: 119/120 (p=2.6e-21); seeds with LF>LW (phase) 5/5
+   LCs-LM: phase: networks with LCs>LM 120/120 (Wilcoxon p=2.0e-21); length: 116/120 (p=4.2e-21); seeds with LCs>LM (phase) 5/5
+   LC-LF: phase: networks with LC>LF 113/120 (Wilcoxon p=9.9e-20); length: 116/120 (p=3.8e-21); seeds with LC>LF (phase) 5/5
+   decomposition (share of matched motion | phase-drop contribution per observation):
+     center <0.001    L inward  n= 3754: motion LM 0.001 LF 0.002 LE 0.002 | drop LM +0.0037 LF +0.0051 LE +0.0056
+     center <0.001    L outward n= 2357: motion LM 0.000 LF 0.001 LE 0.001 | drop LM -0.0015 LF -0.0040 LE -0.0033
+     near 0.001-0.05  L inward  n= 7585: motion LM 0.101 LF 0.244 LE 0.190 | drop LM +0.4581 LF +1.0438 LE +0.8438
+     near 0.001-0.05  L outward n= 5571: motion LM 0.065 LF 0.126 LE 0.128 | drop LM -0.2752 LF -0.5401 LE -0.5476
+     far >=0.05       L inward  n= 6217: motion LM 0.454 LF 0.387 LE 0.374 | drop LM +0.7927 LF +0.8143 LE +0.7520
+     far >=0.05       L outward n= 5716: motion LM 0.379 LF 0.240 LE 0.306 | drop LM -0.4962 LF -0.3981 LE -0.4783
+   median |dF|/|dL| by distance bin, for links where L points inward vs outward (and fraction inward):
+     [0.000,0.001) lambda0  n= 6111: inward  12.444  outward   8.612  frac inward 0.614
+     [0.001,0.003) lambda0  n= 1886: inward  12.921  outward   8.387  frac inward 0.628
+     [0.003,0.010) lambda0  n= 3158: inward  12.961  outward   7.083  frac inward 0.610
+     [0.010,0.020) lambda0  n= 2669: inward  11.824  outward   7.888  frac inward 0.583
+     [0.020,0.050) lambda0  n= 5443: inward  10.571  outward   6.344  frac inward 0.536
+     [0.050,0.100) lambda0  n= 4658: inward   4.845  outward   3.303  frac inward 0.533
+     [0.100,0.150) lambda0  n= 2888: inward   2.363  outward   1.558  frac inward 0.525
+     [0.150,0.300) lambda0  n= 4387: inward   1.210  outward   0.985  frac inward 0.506
+   log(|dF|/|dL|) per link (n=28906): R^2 explained by log envelope 1/(1-r^2): 0.269; by log phase sensitivity (phi'/k)^2: 0.253;
+     by the endpoint state (|dc|-weighted nu*cbar): 0.191; by envelope + state: 0.391; Spearman(ratio, phase sensitivity) +0.531
+     links of harmonic 2 within 0.02 lambda0 (envelope ~ constant, 9.5-11.1): |dF|/|dL| percentiles 10/50/90 = [2.49, 23.36, 132.39] (n=2345)
+ [L] 480 network-states x 65 links = 31200 observations; motion per network-state: L own 5.225, matched 14.424
+   step   mean phase drop (deg)   mean length drop (1e-3 lambda0)   median log-progress   frac closer   basin changes   by seed (phase)
+   LL       0.1336                 0.3063                        0.0051         0.576         163        [0.119, 0.135, 0.137, 0.136, 0.141]
+   LM       0.5113                 1.0169                        0.0200         0.579         349        [0.483, 0.526, 0.518, 0.518, 0.511]
+   LE       0.5949                 0.8548                        0.0219         0.572         214        [0.572, 0.63, 0.55, 0.606, 0.616]
+   LP       0.5154                 0.6451                        0.0131         0.556         110        [0.521, 0.559, 0.434, 0.522, 0.541]
+   LW       0.5559                 0.6296                        0.0182         0.569         124        [0.608, 0.599, 0.47, 0.603, 0.5]
+   LCs      0.9684                 1.9344                        0.0233         0.565         307        [0.95, 1.01, 1.007, 0.963, 0.912]
+   LF       0.9068                 1.4733                        0.0275         0.565         155        [0.918, 0.935, 0.883, 0.901, 0.897]
+   LC       1.5559                 3.3759                        0.0701         0.738         225        [1.493, 1.578, 1.66, 1.516, 1.533]
+   FF       1.9437                 3.1607                        0.0818         0.707         155        [1.93, 1.999, 1.967, 1.86, 1.962]
+   LFperm   0.4859                 0.6466                        0.0132         0.541       (F sizes permuted among links of the same network-state and distance bin; 20 draws)
+   LFperm2  0.6400                 0.9450                        0.0170         0.547       (same, within distance bin x harmonic m x input/output side)
+   [LE: L sizes x envelope 1/(1-r^2); LP: L sizes x (phi'/k)^2; LW: L sizes x the string's mean example weight 1/(Ds Dt);
+    LC: L restricted to low-strain examples (nu*cbar>0), own sign; LCs: L sign + LC size. All matched to F's total motion.]
+   LF-LM: phase: networks with LF>LM 111/120 (Wilcoxon p=2.9e-20); length: 95/120 (p=1.3e-12); seeds with LF>LM (phase) 5/5
+   LE-LM: phase: networks with LE>LM 94/120 (Wilcoxon p=6.0e-10); length: 34/120 (p=3.6e-07); seeds with LE>LM (phase) 5/5
+   LP-LM: phase: networks with LP>LM 66/120 (Wilcoxon p=4.8e-01); length: 26/120 (p=5.9e-11); seeds with LP>LM (phase) 4/5
+   LF-LE: phase: networks with LF>LE 108/120 (Wilcoxon p=3.6e-19); length: 110/120 (p=7.1e-20); seeds with LF>LE (phase) 5/5
+   LW-LM: phase: networks with LW>LM 74/120 (Wilcoxon p=4.2e-02); length: 33/120 (p=6.5e-09); seeds with LW>LM (phase) 3/5
+   LF-LW: phase: networks with LF>LW 113/120 (Wilcoxon p=1.1e-20); length: 118/120 (p=2.3e-21); seeds with LF>LW (phase) 5/5
+   LCs-LM: phase: networks with LCs>LM 120/120 (Wilcoxon p=2.0e-21); length: 115/120 (p=1.4e-20); seeds with LCs>LM (phase) 5/5
+   LC-LF: phase: networks with LC>LF 114/120 (Wilcoxon p=5.1e-21); length: 118/120 (p=3.5e-21); seeds with LC>LF (phase) 5/5
+   decomposition (share of matched motion | phase-drop contribution per observation):
+     center <0.001    L inward  n= 3785: motion LM 0.001 LF 0.002 LE 0.002 | drop LM +0.0042 LF +0.0051 LE +0.0057
+     center <0.001    L outward n= 2226: motion LM 0.000 LF 0.001 LE 0.001 | drop LM -0.0016 LF -0.0045 LE -0.0035
+     near 0.001-0.05  L inward  n= 7910: motion LM 0.106 LF 0.248 LE 0.191 | drop LM +0.4844 LF +1.0591 LE +0.8623
+     near 0.001-0.05  L outward n= 5504: motion LM 0.071 LF 0.130 LE 0.134 | drop LM -0.3057 LF -0.5711 LE -0.5828
+     far >=0.05       L inward  n= 6236: motion LM 0.451 LF 0.381 LE 0.376 | drop LM +0.8169 LF +0.8167 LE +0.7773
+     far >=0.05       L outward n= 5539: motion LM 0.371 LF 0.238 LE 0.297 | drop LM -0.4870 LF -0.3984 LE -0.4641
+   median |dF|/|dL| by distance bin, for links where L points inward vs outward (and fraction inward):
+     [0.000,0.001) lambda0  n= 6011: inward  13.935  outward  15.860  frac inward 0.630
+     [0.001,0.003) lambda0  n= 1895: inward  12.887  outward   9.012  frac inward 0.661
+     [0.003,0.010) lambda0  n= 3300: inward  12.218  outward   9.033  frac inward 0.622
+     [0.010,0.020) lambda0  n= 2629: inward  12.487  outward   7.622  frac inward 0.597
+     [0.020,0.050) lambda0  n= 5590: inward  10.430  outward   6.435  frac inward 0.543
+     [0.050,0.100) lambda0  n= 4666: inward   4.793  outward   3.652  frac inward 0.541
+     [0.100,0.150) lambda0  n= 2920: inward   2.408  outward   1.580  frac inward 0.533
+     [0.150,0.300) lambda0  n= 4189: inward   1.224  outward   0.979  frac inward 0.514
+   log(|dF|/|dL|) per link (n=29276): R^2 explained by log envelope 1/(1-r^2): 0.276; by log phase sensitivity (phi'/k)^2: 0.259;
+     by the endpoint state (|dc|-weighted nu*cbar): 0.170; by envelope + state: 0.381; Spearman(ratio, phase sensitivity) +0.539
+     links of harmonic 2 within 0.02 lambda0 (envelope ~ constant, 9.5-11.1): |dF|/|dL| percentiles 10/50/90 = [2.89, 24.68, 136.29] (n=2414)
+
+== D2. Per example: where does the teacher push a string, and how much does each rule listen? (saved states, it 49-499) ==
+ compat = nu*(c_s+c_t)/2 with nu = -sign r(L): +1 = endpoints in the low-strain mode of the string's current harmonic,
+ -1 = in the strained mode. 'inward push' = nu*dc > 0, which moves the string toward its harmonic for L and F alike (sign r' = nu sign eps).
+ (LL, L = linear trajectories; FF, F = log trajectories, read from the original runs: checks that the pattern is not an artefact of L's states)
+ [LL] active (string, example) pairs: 79560
+   compat bin        share of pairs  frac inward push   median weight 1/(Ds Dt)   share of L's |sum|   share of F's |sum|
+   [-1.0,-0.5)      0.189          0.165                0.394              0.152              0.015
+   [-0.5,+0.0)      0.108          0.357                0.802              0.243              0.043
+   [+0.0,+0.5)      0.143          0.683                1.796              0.298              0.148
+   [+0.5,+0.9)      0.336          0.762                8.998              0.279              0.578
+   [+0.9,+1.0)      0.223          0.572               34.800              0.028              0.216
+   input-side : frac inward push in low-strain examples 0.639 vs strained 0.257; share of pairs low-strain 0.703
+   output-side: frac inward push in low-strain examples 0.818 vs strained 0.172; share of pairs low-strain 0.703
+   per string, fraction of directions pointing inward: L 0.586; F 0.714; L on low-strain examples only 0.765; L on strained examples only 0.210
+   direct energy V (needs intensities; computed here from the saved phasors): per string inward 0.461; per example inward push low-strain 0.665 vs strained 0.180; share of V's |sum| from strained examples 0.470 (L 0.395, F 0.058)
+   same states, every rule: per-string inward fraction | share of the rule's |sum| from strained examples | inward fraction of per-example pushes
+     V (direct energy)          0.461 | 0.470 | 0.521
+     L (linear)                 0.586 | 0.438 | 0.552
+     S (keeps intensity)        0.720 | 0.149 | 0.547
+     F (log)                    0.714 | 0.152 | 0.552
+     P part (dc/Ds^2)           0.593 | 0.207 | 0.552
+     R part (-r dc^2/(Ds^2 Dt)) 1.000 | 0.135 | 1.000
+     m=2: share of L's |sum| from strained examples 0.400, of F's 0.038; median |dc| strained 0.3100 vs low-strain 0.1298
+     m=2: L 0.552  F 0.704  low-strain only 0.755  strained only 0.205
+     m=3: share of L's |sum| from strained examples 0.401, of F's 0.064; median |dc| strained 0.3048 vs low-strain 0.1575
+     m=3: L 0.591  F 0.717  low-strain only 0.772  strained only 0.204
+     m=4: share of L's |sum| from strained examples 0.381, of F's 0.089; median |dc| strained 0.2876 vs low-strain 0.1832
+     m=4: L 0.614  F 0.718  low-strain only 0.761  strained only 0.229
+ [L] active (string, example) pairs: 81900
+   compat bin        share of pairs  frac inward push   median weight 1/(Ds Dt)   share of L's |sum|   share of F's |sum|
+   [-1.0,-0.5)      0.189          0.156                0.389              0.154              0.014
+   [-0.5,+0.0)      0.105          0.344                0.800              0.240              0.040
+   [+0.0,+0.5)      0.139          0.693                1.790              0.289              0.137
+   [+0.5,+0.9)      0.342          0.770                9.189              0.290              0.590
+   [+0.9,+1.0)      0.225          0.563               36.235              0.029              0.219
+   input-side : frac inward push in low-strain examples 0.642 vs strained 0.243; share of pairs low-strain 0.706
+   output-side: frac inward push in low-strain examples 0.820 vs strained 0.166; share of pairs low-strain 0.705
+   per string, fraction of directions pointing inward: L 0.593; F 0.732; L on low-strain examples only 0.783; L on strained examples only 0.197
+   direct energy V (needs intensities; computed here from the saved phasors): per string inward 0.462; per example inward push low-strain 0.668 vs strained 0.168; share of V's |sum| from strained examples 0.472 (L 0.393, F 0.054)
+   same states, every rule: per-string inward fraction | share of the rule's |sum| from strained examples | inward fraction of per-example pushes
+     V (direct energy)          0.462 | 0.472 | 0.521
+     L (linear)                 0.593 | 0.432 | 0.552
+     S (keeps intensity)        0.734 | 0.141 | 0.547
+     F (log)                    0.732 | 0.144 | 0.552
+     P part (dc/Ds^2)           0.606 | 0.197 | 0.552
+     R part (-r dc^2/(Ds^2 Dt)) 1.000 | 0.124 | 1.000
+     m=2: share of L's |sum| from strained examples 0.404, of F's 0.037; median |dc| strained 0.3020 vs low-strain 0.1244
+     m=2: L 0.544  F 0.716  low-strain only 0.766  strained only 0.199
+     m=3: share of L's |sum| from strained examples 0.394, of F's 0.059; median |dc| strained 0.2857 vs low-strain 0.1498
+     m=3: L 0.601  F 0.732  low-strain only 0.787  strained only 0.189
+     m=4: share of L's |sum| from strained examples 0.382, of F's 0.085; median |dc| strained 0.2967 vs low-strain 0.1886
+     m=4: L 0.633  F 0.749  low-strain only 0.794  strained only 0.210
+ [FF] active (string, example) pairs: 47905
+   compat bin        share of pairs  frac inward push   median weight 1/(Ds Dt)   share of L's |sum|   share of F's |sum|
+   [-1.0,-0.5)      0.219          0.085                0.351              0.221              0.011
+   [-0.5,+0.0)      0.060          0.318                0.747              0.171              0.016
+   [+0.0,+0.5)      0.073          0.699                1.909              0.189              0.062
+   [+0.5,+0.9)      0.348          0.854               13.118              0.380              0.656
+   [+0.9,+1.0)      0.301          0.589               50.319              0.039              0.255
+   input-side : frac inward push in low-strain examples 0.665 vs strained 0.160; share of pairs low-strain 0.726
+   output-side: frac inward push in low-strain examples 0.910 vs strained 0.069; share of pairs low-strain 0.709
+   per string, fraction of directions pointing inward: L 0.588; F 0.703; L on low-strain examples only 0.793; L on strained examples only 0.123
+   direct energy V (needs intensities; computed here from the saved phasors): per string inward 0.495; per example inward push low-strain 0.712 vs strained 0.102; share of V's |sum| from strained examples 0.465 (L 0.392, F 0.027)
+   same states, every rule: per-string inward fraction | share of the rule's |sum| from strained examples | inward fraction of per-example pushes
+     V (direct energy)          0.495 | 0.465 | 0.542
+     L (linear)                 0.588 | 0.460 | 0.563
+     S (keeps intensity)        0.694 | 0.203 | 0.552
+     F (log)                    0.703 | 0.206 | 0.563
+     P part (dc/Ds^2)           0.653 | 0.224 | 0.563
+     R part (-r dc^2/(Ds^2 Dt)) 1.000 | 0.134 | 1.000
+     m=2: share of L's |sum| from strained examples 0.456, of F's 0.017; median |dc| strained 0.2692 vs low-strain 0.0658
+     m=2: L 0.533  F 0.692  low-strain only 0.786  strained only 0.100
+     m=3: share of L's |sum| from strained examples 0.383, of F's 0.031; median |dc| strained 0.1955 vs low-strain 0.0969
+     m=3: L 0.596  F 0.706  low-strain only 0.796  strained only 0.124
+     m=4: share of L's |sum| from strained examples 0.346, of F's 0.049; median |dc| strained 0.1808 vs low-strain 0.1255
+     m=4: L 0.632  F 0.711  low-strain only 0.796  strained only 0.145
+ [F] active (string, example) pairs: 47125
+   compat bin        share of pairs  frac inward push   median weight 1/(Ds Dt)   share of L's |sum|   share of F's |sum|
+   [-1.0,-0.5)      0.219          0.085                0.352              0.221              0.011
+   [-0.5,+0.0)      0.061          0.324                0.758              0.172              0.016
+   [+0.0,+0.5)      0.077          0.679                1.851              0.195              0.061
+   [+0.5,+0.9)      0.344          0.862               13.216              0.373              0.658
+   [+0.9,+1.0)      0.300          0.579               51.322              0.039              0.253
+   input-side : frac inward push in low-strain examples 0.660 vs strained 0.159; share of pairs low-strain 0.724
+   output-side: frac inward push in low-strain examples 0.913 vs strained 0.079; share of pairs low-strain 0.709
+   per string, fraction of directions pointing inward: L 0.586; F 0.711; L on low-strain examples only 0.794; L on strained examples only 0.123
+   direct energy V (needs intensities; computed here from the saved phasors): per string inward 0.491; per example inward push low-strain 0.712 vs strained 0.106; share of V's |sum| from strained examples 0.456 (L 0.393, F 0.027)
+   same states, every rule: per-string inward fraction | share of the rule's |sum| from strained examples | inward fraction of per-example pushes
+     V (direct energy)          0.491 | 0.456 | 0.542
+     L (linear)                 0.586 | 0.452 | 0.561
+     S (keeps intensity)        0.702 | 0.209 | 0.552
+     F (log)                    0.711 | 0.212 | 0.561
+     P part (dc/Ds^2)           0.658 | 0.229 | 0.561
+     R part (-r dc^2/(Ds^2 Dt)) 1.000 | 0.137 | 1.000
+     m=2: share of L's |sum| from strained examples 0.454, of F's 0.017; median |dc| strained 0.2837 vs low-strain 0.0660
+     m=2: L 0.527  F 0.691  low-strain only 0.780  strained only 0.095
+     m=3: share of L's |sum| from strained examples 0.381, of F's 0.031; median |dc| strained 0.1907 vs low-strain 0.1024
+     m=3: L 0.596  F 0.717  low-strain only 0.802  strained only 0.122
+     m=4: share of L's |sum| from strained examples 0.358, of F's 0.051; median |dc| strained 0.1876 vs low-strain 0.1345
+     m=4: L 0.635  F 0.721  low-strain only 0.796  strained only 0.154
+
+== D3. G7 rules in their own saved states (it 49-499): step size, saturation and overshoot (verifies C8's untested P remark) ==
+ rule  mean|step|  frac |step|>1.4 (tanh saturated)  frac overshoot (inward and |step|>2|eps|)  frac one-step basin change  frac inward
+  L    0.0804        0.0000                          0.0001                                   0.0052              0.584
+  F    0.0324        0.0001                          0.0039                                   0.0012              0.600
+  S    0.0276        0.0001                          0.0076                                   0.0014              0.601
+  P    0.3573        0.0122                          0.0005                                   0.0521              0.541
+  R    0.0689        0.0206                          0.0442                                   0.0000              0.741
+
+== E. Final tuning by harmonic index m (final lengths, all links) ==
+ arm   m:  n   median |eps|/lambda0   median |phase dev| (deg)   (phase slope k coth u falls with m: x3.3, x2.3, x1.8 at m=2,3,4)
+ LL  m2: 2088  2.43e-02      26.6  m3: 3757  1.85e-03      1.54  m4: 1947  1.28e-04    0.0841   | input-side m2 median |eps| 3.48e-02, output-side m2 3.29e-05
+ LF  m2: 2100  8.84e-07   0.00106  m3: 3713  6.28e-07  0.000521  m4: 1964  3.13e-07  0.000205   | input-side m2 median |eps| 8.84e-07, output-side m2 8.84e-07
+ FL  m2: 2126  1.83e-03      2.19  m3: 3717  3.18e-04     0.264  m4: 1955  4.53e-05    0.0297   | input-side m2 median |eps| 5.34e-03, output-side m2 8.84e-07
+ FF  m2: 2117  8.84e-07   0.00106  m3: 3744  6.28e-07  0.000521  m4: 1929  3.13e-07  0.000205   | input-side m2 median |eps| 8.84e-07, output-side m2 8.84e-07
+ L   m2: 2097  2.80e-02      30.1  m3: 3804  1.59e-03      1.32  m4: 1889  1.39e-04    0.0909   | input-side m2 median |eps| 3.56e-02, output-side m2 1.35e-04
+ F   m2: 2169  8.84e-07   0.00106  m3: 3735  6.28e-07  0.000521  m4: 1888  3.13e-07  0.000205   | input-side m2 median |eps| 8.84e-07, output-side m2 8.84e-07
+ S   m2: 2142  8.84e-07   0.00106  m3: 3733  6.28e-07  0.000521  m4: 1912  3.13e-07  0.000205   | input-side m2 median |eps| 8.84e-07, output-side m2 8.84e-07
+ R   m2: 2230  8.84e-07   0.00106  m3: 3718  6.28e-07  0.000521  m4: 1852  3.13e-07  0.000205   | input-side m2 median |eps| 8.84e-07, output-side m2 2.43e-04
+ ratio of median phase deviation m2/m4 (=1 if precision were allocated to equalise phase error):
+   LL : phase m2/m4 316.93; length m2/m4 188.82
+   FF : phase m2/m4 5.17; length m2/m4 2.82
+   L  : phase m2/m4 331.12; length m2/m4 201.32
+   F  : phase m2/m4 5.17; length m2/m4 2.82
+   S  : phase m2/m4 5.17; length m2/m4 2.82
+
+== F. Teacher activity at the saved instants (fraction of active examples; all 4 inactive = neutral set) ==
+  LL  it0: active 0.790, networks fully neutral   0/120  it99: active 0.650, networks fully neutral   4/120  it499: active 0.552, networks fully neutral   3/120
+  LF  it0: active 0.790, networks fully neutral   0/120  it99: active 0.546, networks fully neutral   4/120  it499: active 0.277, networks fully neutral  36/120
+  FL  it0: active 0.790, networks fully neutral   0/120  it99: active 0.633, networks fully neutral   1/120  it499: active 0.354, networks fully neutral  16/120
+  FF  it0: active 0.790, networks fully neutral   0/120  it99: active 0.412, networks fully neutral  14/120  it499: active 0.229, networks fully neutral  35/120
+  L   it0: active 0.838, networks fully neutral   0/120  it99: active 0.673, networks fully neutral   3/120  it499: active 0.598, networks fully neutral   4/120
+  F   it0: active 0.838, networks fully neutral   0/120  it99: active 0.396, networks fully neutral  11/120  it499: active 0.254, networks fully neutral  47/120
+  S   it0: active 0.838, networks fully neutral   0/120  it99: active 0.338, networks fully neutral  27/120  it499: active 0.258, networks fully neutral  41/120

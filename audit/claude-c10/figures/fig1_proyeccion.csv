@@ -1,0 +1,23 @@
+intervencion,perfectas_LL_G8,perfectas_L_G7
+sin proyectar (longitudes finales),41,45
+proyección completa al armónico,99,99
+todas menos la cuerda ref→salida,90,100
+solo la fase de s y de B,85,92
+solo las 48 cuerdas del lado de entrada,85,90
+solo las cuerdas de entrada m = 2,76,79
+solo las cuerdas m = 2,71,76
+Re final + i·Im del armónico,40,50
+solo el término propio s,41,36
+solo las cuerdas de entrada m ≥ 3,31,46
+solo la cuerda ref→salida,36,35
+todas a mitad de camino,31,34
+solo las cuerdas m ≥ 3,23,30
+solo las cuerdas oculta→salida,26,25
+solo la fase de s,24,22
+solo Im s,22,22
+solo las 17 cuerdas de salida,18,20
+Re del armónico + i·Im final,15,12
+solo el módulo de s y de B,12,11
+solo la fase de B,5,6
+solo el acoplamiento B,2,7
+longitudes iniciales proyectadas (sin entrenar),0,0

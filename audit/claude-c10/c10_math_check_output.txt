@@ -1,0 +1,69 @@
+q = (0.1714374875 - 0.00844443058898j)  k = 0.1714374875  kappa = 0.00844443058898  pi/k = 18.3250040548  lambda0 = 36.6668712051
+
+[1] V = S[P + R c] against direct quadrature of (T/4)|Y'|^2 (18 random cases): max relative error 2.87e-50
+    -> the energy is linear in S and S*c: no other endpoint statistic enters (exact, frozen endpoints).
+
+[2] at L_m = m pi/k (u = kappa L_m, nu = (-1)^m):
+  m   max|P'|,|R'|,|r'|      r_m + nu sech u    r''_m - nu|q|^2 sech u   phi'(L_m) + k coth u   1/(1-r_m^2)  coth^2 u  (phi'/k)^2
+  1      4.3e-50         -1.3e-51              1.7e-52                  0.0      42.4293   42.4293   42.4293
+  2      1.1e-50         -2.7e-51             -8.4e-53              1.3e-51      11.1132   11.1132   11.1132
+  3      4.8e-51         -2.7e-51              1.3e-52              1.3e-51       5.3207    5.3207    5.3207
+  4      2.7e-51          1.3e-51             -1.3e-52              1.3e-51       3.3008    3.3008    3.3008
+  5      1.6e-51         -2.7e-51             -1.3e-52              6.7e-52       2.3735    2.3735    2.3735
+  6      2.4e-51         -1.3e-51             -4.2e-53              3.3e-52       1.8772    1.8772    1.8772
+
+[3] reformulation at L_m: P_m = (K/2kappa)coth u, |R_m| = (K/2kappa)csch u, hence P_m^2 - R_m^2 = (K/2kappa)^2 for every m
+  m=1: 2kappa P_m/K - coth u = 1.07e-50;  (P^2-R^2)/(K/2kappa)^2 - 1 = 6.15e-50
+  m=2: 2kappa P_m/K - coth u = -5.35e-51;  (P^2-R^2)/(K/2kappa)^2 - 1 = -5.08e-50
+  m=3: 2kappa P_m/K - coth u = 1.07e-50;  (P^2-R^2)/(K/2kappa)^2 - 1 = 3.21e-50
+  m=4: 2kappa P_m/K - coth u = 0.0;  (P^2-R^2)/(K/2kappa)^2 - 1 = 5.35e-51
+  m=5: 2kappa P_m/K - coth u = 0.0;  (P^2-R^2)/(K/2kappa)^2 - 1 = 1.07e-50
+  => 1/(1-r_m^2) = P_m^2/(P_m^2-R_m^2) = (2 kappa P_m/K)^2 = coth^2 u = (phi'_m/k)^2:  the identity is 1 - sech^2 = tanh^2 applied to two
+     resonance-sharpness quantities of the same string (mean energy coefficient and phase slope), both set by u_m = m pi kappa/k only.
+
+[4] the identity holds only at L_m (where r' = 0 and both updates vanish). Across basin m=2 (zeros of r at 28.68 / 46.58):
+   eps/lambda0   1/(1-r^2)   (phi'/k)^2   ratio
+   -0.24           1.023      0.055   18.567
+   -0.15           1.264      0.169    7.456
+   -0.10           2.171      0.554    3.920
+   -0.05           5.379      3.116    1.726
+   -0.02           9.533      8.820    1.081
+   -0.01          10.678     10.655    1.002
+   +0.00          11.113     11.113    1.000
+   +0.01          10.694      9.916    1.078
+   +0.02           9.634      7.769    1.240
+   +0.05           5.885      2.653    2.218
+   +0.10           2.739      0.544    5.032
+   +0.15           1.638      0.213    7.684
+   +0.24           1.034      0.133    7.780
+
+[5] per-example weight w = 1/((1+r c_s)(1+r c_t)); at L_m its range and its relation to 1/(1-r^2):
+   m   min w (c=-nu)   max w (c=+nu)   max/min      sqrt(max*min)   mean of 1/(1+rc)^2 over uniform c   1/(1-r^2)
+   1       0.2530        7115.86      28127.0      42.4293        42.4293      42.4293
+   2       0.2619         471.53       1800.2      11.1132        11.1132      11.1132
+   3       0.2767         102.32        369.8       5.3207         5.3207       5.3207
+   4       0.2970          36.68        123.5       3.3008         3.3008       3.3008
+   5       0.3226          17.46         54.1       2.3735         2.3735       2.3735
+   => 1/(1-r^2) is the geometric mean of the extreme weights and the uniform-c average of the infinitesimal weight.
+      The realised weight is set by where (c_s, c_t) sit: from coth^2(u/2) times smaller to coth^2(u/2) times larger than 1/(1-r^2)
+      (max/min = coth^4(u/2); coth^2(u/2) = 42.4 at m=2).
+
+[6] Delta f = -nu (1-r^2) Delta c /(2 Ds Dt): max error 3.1e-15 (200 000 random r, c_s, c_t);
+    A = -2 nu Delta f/(1-r^2): 1.9e-13;  z and f in [0,1]: 0.000..1.000, 0.000..1.000
+    -> holds at any length, not only near L_m. In terms of the SAME variable z: g_F = 2 nu r' <Delta z /(Ds Dt)> and g_L = 2 nu r' <Delta z>.
+       The factor coth^2 u in the report's map comes from rewriting Delta z/(Ds Dt) as Delta f/(1-r^2); it is not an extra gain of F over L.
+
+[7] linear map eps' = (1 + s) eps with s = d step/d L at L_m (fixed c_s, c_t; no gate change, no clip):
+   m=2 nu*c_s=+0.70 nu*c_t=+0.80:  s_F=-0.5358 (formula -0.5358)   s_L=-0.0422 (formula -0.0422)   s_F/s_L=  12.71   coth^2u=11.11
+   m=2 nu*c_s=-0.80 nu*c_t=-0.70:  s_F=-0.0143 (formula -0.0143)   s_L=-0.0422 (formula -0.0422)   s_F/s_L=   0.34   coth^2u=11.11
+   m=2 nu*c_s=+0.10 nu*c_t=+0.20:  s_F=-0.0576 (formula -0.0576)   s_L=-0.0422 (formula -0.0422)   s_F/s_L=   1.37   coth^2u=11.11
+   m=3 nu*c_s=+0.70 nu*c_t=+0.80:  s_F=-0.3865 (formula -0.3865)   s_L=-0.0398 (formula -0.0398)   s_F/s_L=   9.70   coth^2u=5.32
+   m=3 nu*c_s=-0.80 nu*c_t=-0.70:  s_F=-0.0142 (formula -0.0142)   s_L=-0.0398 (formula -0.0398)   s_F/s_L=   0.36   coth^2u=5.32
+   m=3 nu*c_s=+0.10 nu*c_t=+0.20:  s_F=-0.0534 (formula -0.0534)   s_L=-0.0398 (formula -0.0398)   s_F/s_L=   1.34   coth^2u=5.32
+   m=4 nu*c_s=+0.70 nu*c_t=+0.80:  s_F=-0.2674 (formula -0.2674)   s_L=-0.0369 (formula -0.0369)   s_F/s_L=   7.25   coth^2u=3.30
+   m=4 nu*c_s=-0.80 nu*c_t=-0.70:  s_F=-0.0140 (formula -0.0140)   s_L=-0.0369 (formula -0.0369)   s_F/s_L=   0.38   coth^2u=3.30
+   m=4 nu*c_s=+0.10 nu*c_t=+0.20:  s_F=-0.0483 (formula -0.0483)   s_L=-0.0369 (formula -0.0369)   s_F/s_L=   1.31   coth^2u=3.30
+   (contraction needs -2 < s < 0; the ratio s_F/s_L is set by the state, not by coth^2 u)
+
+[8] zeros of the tabulated r' (6000-point grid, np.gradient) vs m pi/k: max |shift| = 5.80e-05 length units = 1.6e-06 lambda0
+    (two orders of magnitude below the final mean harmonic distance of FF, 1.5e-3 lambda0: the table shift is irrelevant here)

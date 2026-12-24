@@ -1,0 +1,2 @@
+# keep exact bytes (LF) so that SHA256SUMS verifies on every platform
+* -text

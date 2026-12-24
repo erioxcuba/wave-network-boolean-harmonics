@@ -1,0 +1,154 @@
+== Frame check: classification by the free state only (post hoc) ==
+ nu = -sign r(L); free-state compatibility nu*c_s: +1 = free endpoints in the low-strain mode of the current harmonic, -1 = strained.
+ inward push = nu*dc > 0 (moves the string toward its harmonic under L and F alike).
+
+ [LL] active pairs 79560
+   free-state bin nu*c_s   share   frac inward push   median |dc|   mean F weight inward / outward (same bin)   share of L |sum| / F |sum|
+   [-1.0,-0.5)          0.171   0.356             0.1451           0.880 /     0.401  (x 2.19)                0.166 / 0.037
+   [-0.5,+0.0)          0.137   0.448             0.5782           2.043 /     0.560  (x 3.65)                0.262 / 0.085
+   [+0.0,+0.5)          0.174   0.678             0.5046           5.046 /     1.029  (x 4.90)                0.297 / 0.225
+   [+0.5,+0.9)          0.306   0.727             0.1647          18.491 /     5.979  (x 3.09)                0.230 / 0.483
+   [+0.9,+1.0)          0.212   0.419             0.0239          47.997 /    43.040  (x 1.12)                0.045 / 0.171
+   input-side : frac inward push, free state low-strain 0.594 vs strained 0.370; share of pairs strained 0.307
+   output-side: frac inward push, free state low-strain 0.695 vs strained 0.473; share of pairs strained 0.312
+   per-string fraction of directions pointing inward, by per-example weighting (same sign rule -r' sum w dc):
+     1 (= L)                                  0.586   share of |sum| from free-strained pairs 0.428
+     1/Ds^2 (free-state frame; = P part)      0.593   share of |sum| from free-strained pairs 0.078
+     1/Dt^2 (nudged-state frame)              0.784   share of |sum| from free-strained pairs 0.209
+     1/Dmid^2 (midpoint, symmetric in s,t)    0.712   share of |sum| from free-strained pairs 0.105
+     1/(Ds Dt) (= F)                          0.714   share of |sum| from free-strained pairs 0.122
+     1/Ds (half-log, free frame)              0.626   share of |sum| from free-strained pairs 0.231
+   it 499, input-side : distribution of the number of examples (0..4) with a strained free state per string: 0:0.028 1:0.884 2:0.069 3:0.017 4:0.001   (majority idealisation predicts exactly 1)
+   it 499, output-side: distribution of the number of examples (0..4) with a strained free state per string: 0:0.080 1:0.739 2:0.160 3:0.020 4:0.001   (majority idealisation predicts exactly 1)
+   it 499, input-side m=2 strings detuned by >0.01 lambda0: 1207; of their outward pushes, share from free-strained examples 0.486; of their inward pushes, share from free-low-strain examples 0.932
+
+ [L] active pairs 81900
+   free-state bin nu*c_s   share   frac inward push   median |dc|   mean F weight inward / outward (same bin)   share of L |sum| / F |sum|
+   [-1.0,-0.5)          0.168   0.336             0.1391           0.867 /     0.398  (x 2.18)                0.159 / 0.033
+   [-0.5,+0.0)          0.137   0.444             0.5740           1.993 /     0.555  (x 3.59)                0.266 / 0.081
+   [+0.0,+0.5)          0.177   0.685             0.5014           5.180 /     1.032  (x 5.02)                0.306 / 0.232
+   [+0.5,+0.9)          0.303   0.739             0.1615          18.743 /     6.336  (x 2.96)                0.224 / 0.480
+   [+0.9,+1.0)          0.214   0.414             0.0243          49.271 /    44.866  (x 1.10)                0.045 / 0.175
+   input-side : frac inward push, free state low-strain 0.598 vs strained 0.358; share of pairs strained 0.303
+   output-side: frac inward push, free state low-strain 0.704 vs strained 0.459; share of pairs strained 0.310
+   per-string fraction of directions pointing inward, by per-example weighting (same sign rule -r' sum w dc):
+     1 (= L)                                  0.593   share of |sum| from free-strained pairs 0.426
+     1/Ds^2 (free-state frame; = P part)      0.606   share of |sum| from free-strained pairs 0.076
+     1/Dt^2 (nudged-state frame)              0.797   share of |sum| from free-strained pairs 0.183
+     1/Dmid^2 (midpoint, symmetric in s,t)    0.729   share of |sum| from free-strained pairs 0.100
+     1/(Ds Dt) (= F)                          0.732   share of |sum| from free-strained pairs 0.114
+     1/Ds (half-log, free frame)              0.641   share of |sum| from free-strained pairs 0.230
+   it 499, input-side : distribution of the number of examples (0..4) with a strained free state per string: 0:0.034 1:0.870 2:0.080 3:0.015 4:0.002   (majority idealisation predicts exactly 1)
+   it 499, output-side: distribution of the number of examples (0..4) with a strained free state per string: 0:0.086 1:0.723 2:0.168 3:0.022 4:0.001   (majority idealisation predicts exactly 1)
+   it 499, input-side m=2 strings detuned by >0.01 lambda0: 1172; of their outward pushes, share from free-strained examples 0.446; of their inward pushes, share from free-low-strain examples 0.909
+
+ [FF] active pairs 47905
+   free-state bin nu*c_s   share   frac inward push   median |dc|   mean F weight inward / outward (same bin)   share of L |sum| / F |sum|
+   [-1.0,-0.5)          0.175   0.171             0.0847           0.724 /     0.356  (x 2.03)                0.124 / 0.010
+   [-0.5,+0.0)          0.106   0.313             0.5955           2.198 /     0.488  (x 4.51)                0.277 / 0.043
+   [+0.0,+0.5)          0.133   0.743             0.5277           7.538 /     1.011  (x 7.45)                0.314 / 0.224
+   [+0.5,+0.9)          0.321   0.848             0.1409          24.072 /     8.250  (x 2.92)                0.251 / 0.550
+   [+0.9,+1.0)          0.265   0.486             0.0154          68.988 /    74.897  (x 0.92)                0.033 / 0.174
+   input-side : frac inward push, free state low-strain 0.642 vs strained 0.227; share of pairs strained 0.279
+   output-side: frac inward push, free state low-strain 0.844 vs strained 0.217; share of pairs strained 0.285
+   per-string fraction of directions pointing inward, by per-example weighting (same sign rule -r' sum w dc):
+     1 (= L)                                  0.588   share of |sum| from free-strained pairs 0.402
+     1/Ds^2 (free-state frame; = P part)      0.653   share of |sum| from free-strained pairs 0.057
+     1/Dt^2 (nudged-state frame)              0.726   share of |sum| from free-strained pairs 0.070
+     1/Dmid^2 (midpoint, symmetric in s,t)    0.702   share of |sum| from free-strained pairs 0.050
+     1/(Ds Dt) (= F)                          0.703   share of |sum| from free-strained pairs 0.053
+     1/Ds (half-log, free frame)              0.659   share of |sum| from free-strained pairs 0.197
+   it 499, input-side : distribution of the number of examples (0..4) with a strained free state per string: 0:0.021 1:0.937 2:0.041 3:0.001 4:0.000   (majority idealisation predicts exactly 1)
+   it 499, output-side: distribution of the number of examples (0..4) with a strained free state per string: 0:0.016 1:0.885 2:0.096 3:0.003 4:0.000   (majority idealisation predicts exactly 1)
+   it 499, input-side m=2 strings detuned by >0.01 lambda0: 49; of their outward pushes, share from free-strained examples 0.415; of their inward pushes, share from free-low-strain examples 0.833
+
+ [F] active pairs 47125
+   free-state bin nu*c_s   share   frac inward push   median |dc|   mean F weight inward / outward (same bin)   share of L |sum| / F |sum|
+   [-1.0,-0.5)          0.176   0.176             0.0872           0.767 /     0.359  (x 2.14)                0.129 / 0.011
+   [-0.5,+0.0)          0.106   0.315             0.5942           2.100 /     0.489  (x 4.29)                0.274 / 0.041
+   [+0.0,+0.5)          0.133   0.730             0.5231           7.690 /     1.013  (x 7.59)                0.309 / 0.221
+   [+0.5,+0.9)          0.323   0.848             0.1471          24.245 /     8.105  (x 2.99)                0.256 / 0.556
+   [+0.9,+1.0)          0.262   0.478             0.0145          70.670 /    78.896  (x 0.90)                0.032 / 0.171
+   input-side : frac inward push, free state low-strain 0.635 vs strained 0.231; share of pairs strained 0.281
+   output-side: frac inward push, free state low-strain 0.850 vs strained 0.219; share of pairs strained 0.285
+   per-string fraction of directions pointing inward, by per-example weighting (same sign rule -r' sum w dc):
+     1 (= L)                                  0.586   share of |sum| from free-strained pairs 0.403
+     1/Ds^2 (free-state frame; = P part)      0.658   share of |sum| from free-strained pairs 0.057
+     1/Dt^2 (nudged-state frame)              0.733   share of |sum| from free-strained pairs 0.072
+     1/Dmid^2 (midpoint, symmetric in s,t)    0.709   share of |sum| from free-strained pairs 0.049
+     1/(Ds Dt) (= F)                          0.711   share of |sum| from free-strained pairs 0.052
+     1/Ds (half-log, free frame)              0.668   share of |sum| from free-strained pairs 0.198
+   it 499, input-side : distribution of the number of examples (0..4) with a strained free state per string: 0:0.017 1:0.946 2:0.035 3:0.002 4:0.000   (majority idealisation predicts exactly 1)
+   it 499, output-side: distribution of the number of examples (0..4) with a strained free state per string: 0:0.016 1:0.889 2:0.092 3:0.002 4:0.000   (majority idealisation predicts exactly 1)
+   it 499, input-side m=2 strings detuned by >0.01 lambda0: 39; of their outward pushes, share from free-strained examples 0.448; of their inward pushes, share from free-low-strain examples 0.750
+
+== Time course of the tuning (post hoc): median |eps|/lambda0 by group, at the saved instants and at the end ==
+ groups: input-side strings of harmonic 2 / input-side m>=3 / output-side (hidden->output and ref->output); 'net inward' = share of strings
+ of the group whose L sum nu*<dc> (and F sum nu*<w dc>) points inward at that instant (first-order stability of the harmonic under each rule).
+ [LL]
+   it 0    : in m2 1.25e-01 (n=1594)  in m>=3 1.19e-01 (n=4166)  out 1.19e-01 (n=2040) | in m2 net inward: L 0.449 F 0.448; active examples 0.790
+   it 49   : in m2 1.07e-01 (n=1600)  in m>=3 9.17e-02 (n=4160)  out 2.75e-02 (n=2040) | in m2 net inward: L 0.536 F 0.594; active examples 0.721
+   it 99   : in m2 7.38e-02 (n=1593)  in m>=3 5.91e-02 (n=4167)  out 5.23e-03 (n=2040) | in m2 net inward: L 0.536 F 0.622; active examples 0.650
+   it 199  : in m2 4.85e-02 (n=1618)  in m>=3 2.25e-02 (n=4141)  out 4.25e-04 (n=2040) | in m2 net inward: L 0.536 F 0.682; active examples 0.627
+   it 499  : in m2 3.48e-02 (n=1581)  in m>=3 1.71e-03 (n=4177)  out 7.68e-06 (n=2040) | in m2 net inward: L 0.534 F 0.715; active examples 0.552
+   it final: in m2 3.48e-02 (n=1581)  in m>=3 1.68e-03 (n=4178)  out 7.69e-06 (n=2040)
+ [L]
+   it 0    : in m2 1.22e-01 (n=1670)  in m>=3 1.19e-01 (n=4090)  out 1.18e-01 (n=2040) | in m2 net inward: L 0.470 F 0.470; active examples 0.838
+   it 49   : in m2 1.07e-01 (n=1660)  in m>=3 9.17e-02 (n=4099)  out 3.20e-02 (n=2040) | in m2 net inward: L 0.503 F 0.598; active examples 0.721
+   it 99   : in m2 7.38e-02 (n=1610)  in m>=3 5.96e-02 (n=4149)  out 5.28e-03 (n=2040) | in m2 net inward: L 0.531 F 0.658; active examples 0.673
+   it 199  : in m2 4.71e-02 (n=1614)  in m>=3 2.21e-02 (n=4144)  out 4.60e-04 (n=2040) | in m2 net inward: L 0.555 F 0.724; active examples 0.633
+   it 499  : in m2 3.54e-02 (n=1580)  in m>=3 1.56e-03 (n=4176)  out 1.43e-05 (n=2040) | in m2 net inward: L 0.518 F 0.702; active examples 0.598
+   it final: in m2 3.56e-02 (n=1584)  in m>=3 1.54e-03 (n=4172)  out 1.40e-05 (n=2040)
+ [FF]
+   it 0    : in m2 1.25e-01 (n=1594)  in m>=3 1.19e-01 (n=4166)  out 1.19e-01 (n=2040) | in m2 net inward: L 0.449 F 0.448; active examples 0.790
+   it 49   : in m2 4.99e-03 (n=1597)  in m>=3 8.65e-03 (n=4161)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.512 F 0.661; active examples 0.565
+   it 99   : in m2 8.85e-07 (n=1582)  in m>=3 3.03e-05 (n=4172)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.496 F 0.643; active examples 0.412
+   it 199  : in m2 8.84e-07 (n=1574)  in m>=3 6.28e-07 (n=4179)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.513 F 0.672; active examples 0.329
+   it 499  : in m2 8.84e-07 (n=1569)  in m>=3 6.28e-07 (n=4184)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.525 F 0.584; active examples 0.229
+   it final: in m2 8.84e-07 (n=1569)  in m>=3 6.28e-07 (n=4184)  out 6.28e-07 (n=2040)
+ [F]
+   it 0    : in m2 1.22e-01 (n=1670)  in m>=3 1.19e-01 (n=4090)  out 1.18e-01 (n=2040) | in m2 net inward: L 0.470 F 0.470; active examples 0.838
+   it 49   : in m2 1.86e-03 (n=1661)  in m>=3 1.08e-02 (n=4095)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.494 F 0.652; active examples 0.577
+   it 99   : in m2 8.84e-07 (n=1635)  in m>=3 3.41e-05 (n=4119)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.514 F 0.628; active examples 0.396
+   it 199  : in m2 8.84e-07 (n=1628)  in m>=3 6.28e-07 (n=4126)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.513 F 0.632; active examples 0.283
+   it 499  : in m2 8.84e-07 (n=1630)  in m>=3 6.28e-07 (n=4123)  out 6.28e-07 (n=2040) | in m2 net inward: L 0.486 F 0.649; active examples 0.254
+   it final: in m2 8.84e-07 (n=1630)  in m>=3 6.28e-07 (n=4123)  out 6.28e-07 (n=2040)
+
+== Control A, one step from L's saved states, with FREE-STATE selections (post hoc; same metric and matching as c10_data_check D) ==
+ LC  = L on examples with low-strain MIDPOINT (as in c10_data_check; partly contains the teacher's push); LCs = L sign + LC size
+ LCf = L on examples with low-strain FREE state nu*c_s>0, own sign;  LCfs = L sign + LCf size
+ LPs = L sign + size of the free-state-weighted sum (1/Ds^2, = G6 P part);  LTs = L sign + size of the nudged-state-weighted sum (1/Dt^2)
+   [LL] LL  : mean phase drop 0.1234 deg; length drop 0.2750 (1e-3 lambda0)
+   [LL] LM  : mean phase drop 0.4817 deg; length drop 0.9640 (1e-3 lambda0)
+   [LL] LF  : mean phase drop 0.9212 deg; length drop 1.4635 (1e-3 lambda0)
+   [LL] FF  : mean phase drop 1.8595 deg; length drop 2.9885 (1e-3 lambda0)
+   [LL] LC  : mean phase drop 1.4194 deg; length drop 3.1215 (1e-3 lambda0)
+   [LL] LCs : mean phase drop 0.9116 deg; length drop 1.8620 (1e-3 lambda0)
+   [LL] LCf : mean phase drop 0.3637 deg; length drop 0.0821 (1e-3 lambda0)
+   [LL] LCfs: mean phase drop 0.3631 deg; length drop 0.4121 (1e-3 lambda0)
+   [LL] LPs : mean phase drop 0.1461 deg; length drop -0.2897 (1e-3 lambda0)
+   [LL] LTs : mean phase drop 0.9588 deg; length drop 1.7997 (1e-3 lambda0)
+   [LL] LCf > LM (phase) in 44/120 networks
+   [LL] LCfs > LM (phase) in 35/120 networks
+   [LL] LF > LCfs (phase) in 119/120 networks
+   [LL] LPs > LM (phase) in 18/120 networks
+   [LL] LF > LPs (phase) in 120/120 networks
+   [LL] LTs > LM (phase) in 109/120 networks
+   [LL] LC > LCf (phase) in 120/120 networks
+   [L] LL  : mean phase drop 0.1336 deg; length drop 0.3063 (1e-3 lambda0)
+   [L] LM  : mean phase drop 0.5113 deg; length drop 1.0169 (1e-3 lambda0)
+   [L] LF  : mean phase drop 0.9068 deg; length drop 1.4733 (1e-3 lambda0)
+   [L] FF  : mean phase drop 1.9437 deg; length drop 3.1607 (1e-3 lambda0)
+   [L] LC  : mean phase drop 1.5559 deg; length drop 3.3759 (1e-3 lambda0)
+   [L] LCs : mean phase drop 0.9684 deg; length drop 1.9344 (1e-3 lambda0)
+   [L] LCf : mean phase drop 0.4855 deg; length drop 0.2954 (1e-3 lambda0)
+   [L] LCfs: mean phase drop 0.4275 deg; length drop 0.5039 (1e-3 lambda0)
+   [L] LPs : mean phase drop 0.1826 deg; length drop -0.1823 (1e-3 lambda0)
+   [L] LTs : mean phase drop 0.9323 deg; length drop 1.7671 (1e-3 lambda0)
+   [L] LCf > LM (phase) in 55/120 networks
+   [L] LCfs > LM (phase) in 44/120 networks
+   [L] LF > LCfs (phase) in 110/120 networks
+   [L] LPs > LM (phase) in 16/120 networks
+   [L] LF > LPs (phase) in 120/120 networks
+   [L] LTs > LM (phase) in 103/120 networks
+   [L] LC > LCf (phase) in 120/120 networks

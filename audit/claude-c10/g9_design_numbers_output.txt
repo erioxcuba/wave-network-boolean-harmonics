@@ -1,0 +1,17 @@
+G9 seeds (first ten primes > 91000): [91009, 91019, 91033, 91079, 91081, 91097, 91099, 91121, 91127, 91129]
+
+exact McNemar: smallest split (x/y) of n_d discordant pairs that reaches p < 0.0125 (Holm, first of 4) and p < 0.05; detectable paired risk difference (points) for N = 120 and N = 240 networks
+  n_d =  10   p<0.0125 -> 10/0:   8.3 |  4.2    p<0.05 -> 9/1:   6.7 |  3.3
+  n_d =  20   p<0.0125 -> 16/4:  10.0 |  5.0    p<0.05 -> 15/5:   8.3 |  4.2
+  n_d =  30   p<0.0125 -> 23/7:  13.3 |  6.7    p<0.05 -> 21/9:  10.0 |  5.0
+  n_d =  40   p<0.0125 -> 29/11:  15.0 |  7.5    p<0.05 -> 27/13:  11.7 |  5.8
+  n_d =  60   p<0.0125 -> 41/19:  18.3 |  9.2    p<0.05 -> 39/21:  15.0 |  7.5
+  n_d =  80   p<0.0125 -> 52/28:  20.0 | 10.0    p<0.05 -> 50/30:  16.7 |  8.3
+  n_d = 120   p<0.0125 -> 75/45:  25.0 | 12.5    p<0.05 -> 72/48:  20.0 | 10.0
+
+Newcombe 95% CI of the paired difference (points) when two strong arms are equal (both ~90% perfect):
+  N = 120, discordant 5/5: [-5.9, +5.9]
+  N = 120, discordant 10/10: [-7.8, +7.8]
+  N = 240, discordant 10/10: [-3.9, +3.9]
+  N = 240, discordant 20/20: [-5.3, +5.3]
+  check against G8 LF vs LL (73/7 discordant, 34 both, 6 neither): [43.1, 64.6]

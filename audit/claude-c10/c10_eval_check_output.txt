@@ -1,0 +1,38 @@
+== A. Re-evaluation of the 1080 final networks (seed-99 starts, exact impedances) ==
+ strict (45 deg) trial decisions different from the archive: 1 of 69120; max |angle - archived| = 1.06e+00 deg; vs Astra's recomputed outputs: max |z - z_Astra| = 8.5e-03  (141s)
+ strict networks: LL 41, LF 107, FL 67, FF 109, L 45, F 119, S 116, P 0, R 0; sign-correct networks: LL 120, LF 120, FL 120, FF 120, L 119, F 120, S 120, P 6, R 0
+ projected to the harmonic of each basin: LL 99 (+66/-8), LF 118 (+12/-1), FL 115 (+51/-3), FF 111 (+4/-2), L 99 (+60/-6), F 120 (+1/-0), S 117 (+1/-0), P 3 (+3/-0), R 0 (+0/-0)
+ projected initial lengths (no training): LL 0, LF 0, FL 0, FF 0, L 0, F 0, S 0, P 0, R 0;  max|z - Astra| final-proj 3.2e-03, initial-proj 1.7e-03
+ fresh starts (stream 20261224): final LL 44, LF 107, FL 68, FF 109, L 45, F 119, S 116 | projected LL 99, LF 118, FL 116, FF 112, L 95, F 120, S 117;  max|z - Astra| 3.7e-03, 1.9e-03
+ sign-correct trials with fresh starts: LL 7679/7680, LF 7680/7680, FL 7680/7680, FF 7680/7680, L 7680/7680, F 7680/7680, S 7680/7680
+
+== B. Astra's partial interventions (bundle: breakdown.json) reproduced, G8 cells and G7 L, F ==
+ inputs (48 input-side strings projected)    : LL 85, LF 113, FL 116, FF 111, L 90, F 120
+ output (17 output-side strings projected)   : LL 18, LF 107, FL 64, FF 109, L 20, F 119
+ halfdist (every string halfway)             : LL 31, LF 101, FL 70, FF 109, L 34, F 118
+ project_im (Re final + i Im harmonic)       : LL 40, LF 113, FL 112, FF 111, L 50, F 120
+ project_re (Re harmonic + i Im final)       : LL 15, LF 92, FL 37, FF 109, L 12, F 115
+
+== C. New decomposition (post hoc, exploratory): which part of the impedance carries the recovery? ==
+ each string has a self term s (enters the diagonal: Re = damping, Im = frequency pull) and a cross term B (coupling).
+ 'phase' = keep |.| of the final length, take arg of the harmonic; 'modulus' = the reverse.
+ full projection (reference)                 : LL 99 (+66/-8), LF 118 (+12/-1), FL 115 (+51/-3), FF 111 (+4/-2), L 99 (+60/-6), F 120 (+1/-0)
+ self only (s harmonic, B final)             : LL 41 (+19/-19), LF 118 (+11/-0), FL 102 (+38/-3), FF 110 (+2/-1), L 36 (+12/-21), F 119 (+0/-0)
+ cross only (B harmonic, s final)            : LL 2 (+0/-39), LF 95 (+2/-14), FL 56 (+13/-24), FF 109 (+5/-5), L 7 (+3/-41), F 118 (+0/-1)
+ phase only, s and B                         : LL 85 (+59/-15), LF 117 (+12/-2), FL 116 (+52/-3), FF 111 (+4/-2), L 92 (+54/-7), F 120 (+1/-0)
+ modulus only, s and B                       : LL 12 (+0/-29), LF 86 (+1/-22), FL 35 (+0/-32), FF 105 (+0/-4), L 11 (+1/-35), F 114 (+0/-5)
+ phase of B only (|B|, s final)              : LL 5 (+2/-38), LF 108 (+7/-6), FL 69 (+17/-15), FF 115 (+8/-2), L 6 (+3/-42), F 119 (+1/-1)
+ phase of s only (|s|, B final)              : LL 24 (+6/-23), LF 117 (+10/-0), FL 98 (+35/-4), FF 109 (+1/-1), L 22 (+5/-28), F 118 (+0/-1)
+ Im(s) only to harmonic (Re s, B final)      : LL 22 (+6/-25), LF 116 (+9/-0), FL 96 (+34/-5), FF 109 (+1/-1), L 22 (+4/-27), F 116 (+0/-3)
+
+== D. Which strings carry the recovery? (post hoc; lengths projected only for the named subset) ==
+ m=2 strings only                            : LL 71, LF 113, FL 114, FF 112, L 76, F 119
+ m>=3 strings only                           : LL 23, LF 107, FL 58, FF 108, L 30, F 119
+ input-side m=2 only                         : LL 76, LF 113, FL 112, FF 112, L 79, F 119
+ input-side m>=3 only                        : LL 31, LF 107, FL 59, FF 108, L 46, F 119
+ ref->output string only                     : LL 36, LF 107, FL 65, FF 109, L 35, F 119
+ hidden->output strings only                 : LL 26, LF 108, FL 66, FF 109, L 25, F 119
+ everything except ref->output               : LL 90, LF 117, FL 116, FF 111, L 100, F 120
+
+ total time 2204s
+exit 0
