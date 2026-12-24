@@ -1,0 +1,17 @@
+G7_PROTOCOL.md: OK
+g7_run.py: OK
+g6_reference.py: OK
+isonet/__init__.py: OK
+isonet/lessons.py: OK
+isonet/moving.py: OK
+isonet/network.py: OK
+isonet/params.py: OK
+isonet/theory.py: OK
+isonet/train.py: OK
+{
+  "networks_checked": 600,
+  "networks_independently_re_evaluated": 120,
+  "max_final_geometry_reconstruction_error": 0.0,
+  "max_native_log_rule_error": 2.248201624865942e-15,
+  "max_inactive_state_difference": 0.0
+}

@@ -1,0 +1,7 @@
+{
+  "networks_checked": 600,
+  "networks_independently_re_evaluated": 120,
+  "max_final_geometry_reconstruction_error": 0.0,
+  "max_native_log_rule_error": 2.248201624865942e-15,
+  "max_inactive_state_difference": 0.0
+}
