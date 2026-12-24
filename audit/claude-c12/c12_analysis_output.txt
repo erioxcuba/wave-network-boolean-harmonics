@@ -1,0 +1,86 @@
+== (A) G10 report table recomputed from the raw arrays (F trajectory, phase loss, all four patterns; 120 networks per row) ==
+   step  cos F    cos L    cos S    F sign   F valid n   med BPTT gain   med F gain   %BPTT   %F     %L     %S     F positive dot (valid)
+     0   -0.0134  +0.0119  -0.0166  0.4977   120         0.02231         -0.00050      91.7   45.8   52.5   43.3   0.4583
+    49   +0.0358  +0.0399  +0.0343  0.5258   118         0.02674         +0.00095      97.5   66.7   66.7   62.5   0.6525
+    99   +0.0374  +0.0267  +0.0372  0.5361   109         0.01945         +0.00060      95.8   61.7   65.0   61.7   0.6972
+   199   +0.0173  +0.0187  +0.0170  0.5107    84         0.01634         +0.00000     100.0   46.7   45.8   45.8   0.6786
+   499   +0.0132  +0.0220  +0.0107  0.4938    73         0.01526         +0.00000     100.0   38.3   33.3   39.2   0.6301
+   every entry matches the report to its printed precision: True (largest deviation 0.99, in units of half a last printed digit; <= 1 means equal after rounding)
+   JSON 'summary' (pooled) matches these numbers: True
+   largest mean cosine anywhere in the JSON summary: 0.139 (step_F_mse_gated, L trajectory, step 199)
+   FD validation records: 9 batches; median of medians 1.48e-09; largest p95 1.44e-07; largest max abs 5.99e-06
+
+== (B) Equal-norm one-step test (RMS 0.01; tanh steps for the rules; F trajectory; 120 networks per step) ==
+   step   F: no signal   improves | signal   first-order sign agrees   corr(pred, measured)   median share of BPTT gain (F / L / S)    clipped links   no active example (same networks as no signal)
+     0       0/120      0.458 (n=120)     0.975                     +0.984                 -0.018 / +0.016 / -0.014                     0                 0 (True)
+    49       2/120      0.678 (n=118)     0.958                     +0.981                 +0.032 / +0.033 / +0.035                     0                 2 (True)
+    99      11/120      0.679 (n=109)     0.963                     +0.347                 +0.044 / +0.026 / +0.041                     0                11 (True)
+   199      36/120      0.667 (n=84)     0.988                     +0.830                 +0.017 / +0.015 / +0.016                     0                36 (True)
+   499      47/120      0.630 (n=73)     0.973                     +0.670                 +0.013 / +0.005 / +0.016                     0                47 (True)
+   (first order: with a small realized move m, loss change ~ grad . m, so 'improves' and 'positive dot' measure nearly the same thing;
+    share of BPTT gain: per network where the rule moves and BPTT lowers the loss; at first order it equals the cosine)
+   scale: RMS per link of the actual training step 1.5 tanh(10 g_F), F trajectory, median over the networks with a signal (the test uses 0.01):
+   step 0: 0.527   step 49: 0.187   step 99: 0.088   step 199: 0.044   step 499: 0.002
+
+== (C) Alignment with the descent direction, seed blocks (F trajectory, raw signals, phase loss, all patterns) ==
+   reference: a direction drawn uniformly at random in 65 dimensions has mean cosine 0 and SD 1/sqrt(65) = 0.124; P(dot > 0) = 0.5
+   step   per-seed mean cos F (5 seeds)              seeds > 0   t 95% over seeds        pooled 120: mean, SD        F - L per network: mean [t 95% over seeds], seeds > 0
+     0   [+0.012, -0.015, -0.037, -0.008, -0.019]   1/5     [-0.036, +0.009]          -0.013, 0.123            -0.025 [-0.053, +0.002], 0/5
+    49   [+0.012, +0.035, +0.036, +0.057, +0.040]   5/5     [+0.016, +0.056]          +0.036, 0.093            -0.004 [-0.021, +0.012], 2/5
+    99   [+0.038, +0.056, +0.053, +0.029, +0.011]   5/5     [+0.015, +0.060]          +0.037, 0.094            +0.011 [-0.008, +0.030], 4/5
+   199   [+0.004, +0.008, +0.040, +0.008, +0.024]   5/5     [-0.002, +0.035]          +0.017, 0.064            -0.002 [-0.026, +0.022], 2/5
+   499   [+0.016, +0.011, -0.012, +0.006, +0.037]   4/5     [-0.010, +0.033]          +0.013, 0.135            -0.010 [-0.035, +0.014], 1/5
+   (with 5 seeds the smallest two-sided sign-flip p is 2/32 = 0.0625: no seed-level test can reach 0.05)
+
+== (D) Can any preconditioner relate F to the gradient? (F trajectory, valid F signals, phase loss, all patterns) ==
+   step   valid   F . (-grad) < 0 (no SPD preconditioner P with F = P(-grad) exists)   nonzero sign agreement (a positive diagonal P needs 1.000)
+     0    120      65 (0.542)                                                     0.498
+    49    118      41 (0.347)                                                     0.526
+    99    109      33 (0.303)                                                     0.536
+   199     84      27 (0.321)                                                     0.511
+   499     73      27 (0.370)                                                     0.494
+   the same count for every target variant (raw F signal; fraction of valid networks with F . (-grad) < 0):
+   step   phase/all   phase/gated   mse/all   mse/gated
+     0     0.542       0.483       0.450       0.417
+    49     0.347       0.297       0.381       0.212
+    99     0.303       0.229       0.394       0.174
+   199     0.321       0.298       0.429       0.226
+   499     0.370       0.397       0.466       0.384
+
+== (E) Jacobian at the free end: what makes it non-symmetric, and does that track the alignment? ==
+   step   asym (CG)   asym, mine (analytic)   asym without detuning   residual < 1e-4   stable   Spearman(asym, cos F)   Spearman(asym no detuning, cos F)   Spearman(residual, cos F)
+     0    0.294       0.294 (max diff 2e-16)      0.243                 0.000           0.256    -0.086 (p 0.35)          -0.028 (p 0.76)                   -0.172 (p 0.06)
+    49    0.201       0.201 (max diff 1e-16)      0.116                 0.023           0.617    +0.014 (p 0.88)          -0.079 (p 0.40)                   +0.101 (p 0.28)
+    99    0.186       0.186 (max diff 8e-17)      0.091                 0.102           0.806    -0.014 (p 0.89)          -0.056 (p 0.56)                   +0.009 (p 0.92)
+   199    0.181       0.181 (max diff 6e-17)      0.075                 0.242           0.902    -0.190 (p 0.08)          +0.142 (p 0.20)                   -0.123 (p 0.27)
+   499    0.181       0.181 (max diff 1e-16)      0.062                 0.323           0.933    +0.156 (p 0.19)          +0.036 (p 0.76)                   +0.196 (p 0.10)
+   (asym, residual: per example, 480 per step; Spearman over the valid networks, 'asym' averaged over the 4 examples; descriptive, networks pooled over seeds)
+
+   POST HOC steady-state linear response at the free end, all three trajectories (examples with residual < 1e-4 and all eigenvalues of J
+   in the left half-plane); g_ss = -(df/dL)^T J^-T grad_x loss; symmetric response g_sym uses J^-1 (infinitesimal-nudge, vector-field EP limit):
+   traj  step   examples   cos(g_ss, finite-time grad): median (p10)   cos(g_sym, g_ss): median (p10)   networks with 4 such examples and a nonzero rule: n, median cos(rule, -mean g_ss) F / L / S
+   F      99      49        +1.000 (+1.000)                      +0.993 (+0.932)                  n = 0:   -   /   -   /   -  
+   F     199     116        +1.000 (+1.000)                      +0.996 (+0.957)                  n = 2: -0.016 / +0.015 / -0.018
+   F     499     155        +1.000 (+1.000)                      +0.996 (+0.979)                  n = 1: -0.125 / -0.125 / -0.124
+   L      99       1        +0.998 (+0.998)                      +0.683 (+0.683)                  n = 0:   -   /   -   /   -  
+   L     199      18        +1.000 (+1.000)                      +0.888 (+0.779)                  n = 0:   -   /   -   /   -  
+   L     499      88        +1.000 (+1.000)                      +0.956 (+0.799)                  n = 0:   -   /   -   /   -  
+   S      99      91        +1.000 (+1.000)                      +0.996 (+0.971)                  n = 0:   -   /   -   /   -  
+   S     199     153        +1.000 (+1.000)                      +0.996 (+0.978)                  n = 0:   -   /   -   /   -  
+   S     499     158        +1.000 (+1.000)                      +0.996 (+0.985)                  n = 0:   -   /   -   /   -  
+
+== (F) Why the string part of the asymmetry falls: imaginary share of the string entries of M near the harmonics m pi/k, and where the F lengths sit ==
+   (Im M is what makes the real Jacobian non-symmetric (section E); a share |Im|/|.| near 0 means a nearly symmetric string coupling; k = Re q)
+   harmonics m pi/k inside the table with room for the offsets: m = 2..9;  pi/k = 18.325
+   offset from m pi/k (units of pi/k)   self |Im|/|.|: min - max over m and both sides   cross |Im|/|.|: min - max
+   0.00                                 0.034 - 0.034                                   0.034 - 0.034
+   0.05                                 0.005 - 0.445                                   0.143 - 0.488
+   0.25                                 0.099 - 0.852                                   0.730 - 0.958
+   0.50                                 0.034 - 0.034                                   0.999 - 0.999
+   F trajectory, all 5 seeds (7800 lengths per step): distance to the nearest m pi/k, and the share at those lengths
+   step   median distance (lambda0 = 2 pi/k)   within 0.01 lambda0   median self share   median cross share
+     0    1.19e-01                          0.057                 0.518               0.912
+    49    3.34e-04                          0.622                 0.034               0.034
+    99    8.84e-07                          0.811                 0.034               0.034
+   199    6.28e-07                          0.923                 0.034               0.034
+   499    6.28e-07                          0.986                 0.034               0.034
