@@ -1,0 +1,129 @@
+== A. Integrity ==
+ SHA256SUMS: 37/37 files match
+ SHA256_before: PROTOCOL.md ok, analyze.py ok
+ G11 calibration lists 13 original hashes; model copies in the bundle: g6_reference.py ok, isonet/__init__.py ok, isonet/lessons.py ok, isonet/moving.py ok, isonet/network.py ok, isonet/params.py ok, isonet/theory.py ok, isonet/train.py ok
+
+== B. G11 corrections (signals g and realized steps d) recomputed from the stored endpoint states ==
+ step-0 state (L, alone, taught, active) bit-identical in the four rule files: True
+ G11 L0 vs G7-L final lengths (commit 4c43f6d copy): max diff 0.0e+00; L0 identical across the four rules: True
+ pre_0_L equals L0: True
+ G7-L run files used by G11 (hashes in calibration.json) vs my copy of G7 (4c43f6d): 60413_L.npz ok, 60427_L.npz ok, 60443_L.npz ok, 60457_L.npz ok, 60493_L.npz ok
+ 16 (rule, snapshot) pairs, own signal of each rule file vs stored g: max abs error 8.8e-14 (max rel. error where |g|>1e-8: 3.1e-06); realized step vs stored d: 1.2e-12
+ delta = c_t - c_s on inactive examples: max |delta| = 0.0e+00  (must be exactly 0 for p*mean_active = mean_4)
+ positivity of the weights: min over all D_s, D_t = 0.0158 (> 0), max |r| = 0.9881
+ table slope r' vs closed-form r' (central difference): median rel. diff 5.2e-03, p99 3.4e+00 (the rule is defined with the table slope)
+ max |r| over the whole table [12, 180]: 0.98815; with |c| <= 1 this gives D >= 0.01185 > 0 for any state, so every weight w is positive
+ table floor: fixed point of the tabulated rule (zero of the tabulated r') and peak of the tabulated |r|, offset from m*lambda_d/2 in lambda_d: m=1 1.46e-06 / +1.1e-04, m=2 8.84e-07 / -1.6e-04, m=3 6.28e-07 / +3.3e-04, m=4 3.14e-07 / +6.0e-05, m=5 3.25e-07 / -2.1e-04, m=6 2.69e-07 / +2.8e-04, m=7 1.36e-07 / +9.6e-06, m=8 1.89e-07 / -2.6e-04, m=9 1.59e-07 / +2.3e-04; grid step 7.6e-04 lambda_d
+
+== C. Decomposition F = A + B (active examples) and the G12a summaries ==
+ |F - (A + B)| with B from the pairwise covariance formula: 2.2e-16; all-four variant |F - (Aall + Ball)|: 1.1e-16; max |B| with one active example: 0.0e+00
+ integer counts vs results.json (n per network, nonzero links, reversals, conflict links, reversals without conflict, per n; both conventions): 7 differences (mine, theirs): [('L', 199, 'allfour', 'nonzero_both', 7173, 7172), ('C', 199, 'allfour', 'reversals', 1356, 1355), ('C', 199, 'allfour', 'nonzero_both', 6544, 6543), ('H', 99, 'active', 'nonzero_both', 6277, 6278), ('H', 99, 'by_n', 2, 'reversals/nonzero_both', (687, 2744), (687, 2745)), ('H', 199, 'active', 'nonzero_both', 5752, 5753), ('H', 199, 'by_n', 2, 'reversals/nonzero_both', (663, 2600), (663, 2601))]
+ max |mine - results.json| over the 13 collections, both conventions: B_l1_over_F_l1 7.0e-12, F_A_cos 2.6e-14, reversal_fraction_both 1.2e-04, fraction_F_mass_on_reversed 5.9e-13
+ the count differences sit at the 1e-12 tolerance: links with min(|F|,|A|) between 1e-13 and 1e-11 in those collections: {('L', 199, 'A'): 189, ('L', 199, 'Aall'): 191, ('C', 199, 'A'): 387, ('C', 199, 'Aall'): 390, ('H', 99, 'A'): 310, ('H', 99, 'Aall'): 307, ('H', 199, 'A'): 495, ('H', 199, 'Aall'): 493}
+
+ collection   n=0..4 networks      reversals (share of links with F,A != 0)   F mass on reversed   sum|B|/sum|F|   cos(A,F)   [all-four: sum|B|/sum|F|, cos]
+ common_0    [7, 17, 40, 35, 21]     1761/7209  = 0.244             0.282              1.316          0.311      [1.494, 0.266]
+      L_49   [3, 22, 44, 41, 10]     1691/7432  = 0.228             0.271              1.339          0.340      [1.573, 0.277]
+      L_99   [7, 23, 50, 30, 10]     1601/7122  = 0.225             0.276              1.358          0.328      [1.612, 0.279]
+      L_199  [5, 26, 45, 32, 12]     1604/7177  = 0.223             0.284              1.273          0.304      [1.546, 0.259]
+      C_49   [2, 26, 49, 35, 8]      1557/7347  = 0.212             0.242              1.253          0.368      [1.553, 0.323]
+      C_99   [7, 28, 48, 28, 9]      1444/6863  = 0.210             0.283              1.343          0.326      [1.695, 0.264]
+      C_199  [6, 31, 48, 31, 4]      1356/6552  = 0.207             0.264              1.293          0.314      [1.668, 0.275]
+      H_49   [6, 23, 50, 25, 16]     1465/6911  = 0.212             0.221              1.193          0.436      [1.432, 0.379]
+      H_99   [11, 26, 48, 26, 9]     1296/6277  = 0.206             0.239              1.295          0.369      [1.628, 0.295]
+      H_199  [8, 30, 50, 24, 8]      1136/5752  = 0.197             0.231              1.201          0.370      [1.521, 0.334]
+      F_49   [28, 45, 32, 13, 2]      560/4625  = 0.121             0.113              1.038          0.465      [1.983, 0.378]
+      F_99   [33, 54, 23, 10, 0]      302/3582  = 0.084             0.077              0.863          0.543      [1.959, 0.474]
+      F_199  [33, 52, 30, 3, 2]       187/2323  = 0.080             0.081              1.083          0.537      [2.081, 0.361]
+ common state, reversals by number of active examples n=1..4: 1: 0/1091 = 0.0000, 2: 655/2549 = 0.2570, 3: 706/2231 = 0.3165, 4: 400/1338 = 0.2990
+ identity w*delta = (1/D_s - 1/D_t)/r: max rel. error 8.1e-12 (common state)
+
+== D. Equal total realized motion per network (own Brent root finder) and one-step geometry ==
+ feasible: 1560/1560 network states; max budget error 2.1e-14; max |mine - results.json| over the matched geometry means: 7.0e-15; repairs/breaks: identical
+ matched geometry with the all-four mean weight instead of the active mean (d(dist), Aall vs A vs F): common_0 +2.0e-04/-1.6e-06/-2.0e-03, L_49 +2.5e-04/+3.4e-05/-1.7e-03, L_99 +3.0e-04/+6.6e-05/-1.6e-03, L_199 +2.9e-04/+4.7e-05/-1.6e-03, C_49 +1.9e-04/-1.1e-05/-1.5e-03, C_99 +3.0e-04/+8.5e-05/-1.4e-03, C_199 +2.6e-04/+3.7e-05/-1.2e-03, H_49 +1.6e-04/-1.6e-05/-1.4e-03, H_99 +2.2e-04/+3.4e-05/-1.1e-03, H_199 +1.9e-04/+4.3e-05/-1.0e-03, F_49 +4.4e-05/+5.2e-06/-8.4e-05, F_99 -3.9e-06/-2.3e-05/-6.4e-05, F_199 +4.4e-06/+4.2e-06/-1.5e-05
+ F lowers the distance more than matched A in 13/13 collections and than matched H in 13/13; per collection and seed: vs A 64/65, vs H 64/65; F raises |r| more: vs A 63/65, vs H 61/65
+
+ collection   mean |step|   d(dist)/lambda_d: A, H, F          d|r|: A, H, F                       dQ(Q>0): A, H, F             dQ(Q<0): A, H, F           repairs/breaks A, H, F
+ common_0    0.11138    -1.57e-06, -1.15e-04, -1.99e-03   -7.73e-04, -4.98e-04, +2.51e-03   -0.0021, -0.0013, +0.0051   +0.0015, +0.0032, -0.0035   3/4, 5/7, 3/7
+      L_49   0.10148    +3.35e-05, -8.23e-05, -1.72e-03   -5.86e-04, -3.52e-04, +2.29e-03   -0.0017, -0.0009, +0.0045   +0.0029, +0.0065, -0.0018   3/4, 5/7, 3/5
+      L_99   0.09312    +6.64e-05, +6.22e-05, -1.65e-03   -6.02e-04, -5.85e-04, +2.25e-03   -0.0020, -0.0014, +0.0045   -0.0019, -0.0002, -0.0056   4/2, 5/4, 4/3
+      L_199  0.09312    +4.72e-05, +2.83e-05, -1.58e-03   -6.15e-04, -4.39e-04, +2.14e-03   -0.0019, -0.0012, +0.0044   -0.0023, +0.0034, -0.0076   3/2, 6/6, 3/3
+      C_49   0.08998    -1.10e-05, -4.73e-05, -1.50e-03   -4.86e-04, -3.67e-04, +1.93e-03   -0.0012, -0.0003, +0.0044   +0.0012, +0.0070, -0.0012   4/3, 6/4, 4/4
+      C_99   0.07763    +8.51e-05, +1.14e-04, -1.35e-03   -5.60e-04, -5.82e-04, +1.67e-03   -0.0014, -0.0010, +0.0038   +0.0016, +0.0012, -0.0030   0/4, 4/5, 0/5
+      C_199  0.06961    +3.70e-05, +3.76e-05, -1.22e-03   -3.21e-04, -2.31e-04, +1.60e-03   -0.0009, -0.0005, +0.0040   +0.0050, +0.0056, -0.0043   0/1, 3/3, 0/1
+      H_49   0.07867    -1.64e-05, -1.14e-04, -1.35e-03   -3.05e-04, -9.62e-05, +2.10e-03   -0.0007, +0.0002, +0.0043   +0.0054, +0.0122, +0.0013   3/2, 4/4, 4/4
+      H_99   0.06441    +3.43e-05, -2.92e-05, -1.14e-03   -2.55e-04, -3.08e-05, +1.95e-03   -0.0008, -0.0001, +0.0038   +0.0031, +0.0071, +0.0004   2/5, 7/5, 5/5
+      H_199  0.05928    +4.34e-05, -2.63e-05, -9.96e-04   -7.15e-05, +1.35e-04, +1.90e-03   -0.0008, -0.0003, +0.0035   +0.0030, +0.0060, -0.0016   2/0, 3/3, 2/1
+      F_49   0.01083    +5.19e-06, +1.58e-05, -8.41e-05   +1.54e-05, +2.82e-05, +1.93e-04   +0.0002, +0.0003, +0.0005   +0.0066, +0.0092, +0.0057   1/2, 2/2, 2/2
+      F_99   0.00590    -2.30e-05, -2.13e-05, -6.42e-05   +7.88e-05, +9.84e-05, +1.76e-04   +0.0002, +0.0002, +0.0004   -0.0001, -0.0002, -0.0003   0/0, 0/0, 0/0
+      F_199  0.00288    +4.15e-06, +7.36e-07, -1.52e-05   -1.75e-05, -6.37e-06, +1.76e-05   +0.0001, +0.0001, +0.0002   +0.0124, +0.0080, +0.0110   0/0, 0/0, 0/0
+ norm sensitivity (match the sum of squares or the largest |step| instead of the sum of |step|): F lowers the distance more than A / H in L2 13/13, 13/13, Linf 13/13, 13/13 collections; common state: L2: A -2.37e-06 (motion 0.1097), H -1.09e-04 (motion 0.1065), F -1.99e-03; Linf: A +2.29e-05 (motion 0.1101), H -1.19e-04 (motion 0.1045), F -1.99e-03
+
+== E. Post hoc: the geometric endpoints are one quantity (tuning within the current basin) ==
+ per moving string (same nearest harmonic before and after): "distance falls" <=> "|r| rises" in 0.5522-0.8391 of strings, 0.9720-0.9991 of the motion; strings farther than 0.005 lambda_d before and after: 0.9854-1.0000 (39 step sets)
+ common state, F: disagreements 1194 of 6990 moving strings; their median distance 2.7e-06 lambda_d (all moving: 2.7e-03); grid step of the tables = 7.6e-04 lambda_d; their share of |d(dist)|: 0.0088
+ first-order criterion (F raises |r| iff mean(1/D_t) > mean(1/D_s); A, H, L iff mean(D_t) < mean(D_s)) vs realized sign of d|r|, steps < 0.05 on strings farther than 0.005 lambda_d: agreement 0.9973-1.0000
+ common state, strings with a signal whose first-order move raises |r| (tunes): F 0.782, L/A/H 0.602
+ tuning share among strings with a signal, F vs L-direction rules, by collection: common_0 0.78/0.60, L_49 0.76/0.60, L_99 0.76/0.59, L_199 0.76/0.60, C_49 0.75/0.60, C_99 0.76/0.60, C_199 0.74/0.59, H_49 0.76/0.60, H_99 0.75/0.59, H_199 0.73/0.58, F_49 0.69/0.58, F_99 0.65/0.56, F_199 0.59/0.50
+ common, F: strings changing the sign of r: 12/7800; dQ(Q>0) +0.00515 vs moduli-only +0.00516; dQ(Q<0) -0.00352 vs moduli-only -0.00536; motifs with Q<0: 77/1920
+ common, A: strings changing the sign of r: 9/7800; dQ(Q>0) -0.00208 vs moduli-only -0.00207; dQ(Q<0) +0.00148 vs moduli-only +0.00036; motifs with Q<0: 77/1920
+ common, H: strings changing the sign of r: 16/7800; dQ(Q>0) -0.00127 vs moduli-only -0.00121; dQ(Q<0) +0.00323 vs moduli-only +0.00021; motifs with Q<0: 77/1920
+
+== F. Post hoc split of F - A(matched) into direction (sign) and size (G8/G9-style hybrids at the same budget) ==
+ all steps have the same total realized motion per network as F. Direction from L (= sign of A, H) or from F; sizes from the named rule.
+ LM = L with a common gain per network (G9 arm LM); LF = sign(L)*|d_F| (G8/G9 arm LF); F_LM = sign(F)*|d_LM|; F_A = sign(F)*|d_A matched|
+ collection   d(dist)/lambda_d: LM, A, LF, F_LM, F_A, F                              share of F's d(dist) reached: LM, A, LF, F_LM, F_A   | d|r|: LM, LF, F_LM, F
+ common_0    -2.45e-04, -1.57e-06, -4.74e-04, -1.32e-03, -1.43e-03, -1.99e-03   +0.12, +0.00, +0.24, +0.66, +0.72   | -1.1e-04, +1.9e-04, +2.2e-03, +2.5e-03
+      L_49   -1.95e-04, +3.35e-05, -3.84e-04, -1.03e-03, -1.12e-03, -1.72e-03   +0.11, -0.02, +0.22, +0.60, +0.65   | +1.2e-04, +2.7e-04, +1.8e-03, +2.3e-03
+      L_99   -3.03e-05, +6.64e-05, -3.43e-04, -9.04e-04, -1.12e-03, -1.65e-03   +0.02, -0.04, +0.21, +0.55, +0.68   | -3.2e-04, +2.4e-04, +1.4e-03, +2.3e-03
+      L_199  -8.85e-05, +4.72e-05, -2.97e-04, -9.40e-04, -1.07e-03, -1.58e-03   +0.06, -0.03, +0.19, +0.60, +0.68   | +1.4e-05, +2.1e-04, +1.7e-03, +2.1e-03
+      C_49   -1.69e-04, -1.10e-05, -4.50e-04, -9.24e-04, -9.73e-04, -1.50e-03   +0.11, +0.01, +0.30, +0.62, +0.65   | +3.9e-05, +3.6e-04, +1.5e-03, +1.9e-03
+      C_99   +3.57e-05, +8.51e-05, -2.62e-04, -8.39e-04, -9.99e-04, -1.35e-03   -0.03, -0.06, +0.19, +0.62, +0.74   | -5.4e-04, +9.5e-05, +1.2e-03, +1.7e-03
+      C_199  -7.17e-05, +3.70e-05, -3.00e-04, -7.91e-04, -8.41e-04, -1.22e-03   +0.06, -0.03, +0.25, +0.65, +0.69   | +9.3e-05, +3.0e-04, +1.3e-03, +1.6e-03
+      H_49   -1.93e-04, -1.64e-05, -4.39e-04, -7.95e-04, -8.89e-04, -1.35e-03   +0.14, +0.01, +0.33, +0.59, +0.66   | +1.8e-04, +5.4e-04, +1.6e-03, +2.1e-03
+      H_99   -1.32e-04, +3.43e-05, -3.59e-04, -7.28e-04, -8.68e-04, -1.14e-03   +0.12, -0.03, +0.31, +0.64, +0.76   | +3.1e-04, +6.5e-04, +1.7e-03, +2.0e-03
+      H_199  -1.24e-04, +4.34e-05, -2.88e-04, -6.20e-04, -6.60e-04, -9.96e-04   +0.12, -0.04, +0.29, +0.62, +0.66   | +4.0e-04, +6.3e-04, +1.6e-03, +1.9e-03
+      F_49   -1.44e-05, +5.19e-06, -3.55e-05, -3.02e-05, -4.81e-05, -8.41e-05   +0.17, -0.06, +0.42, +0.36, +0.57   | +1.1e-04, +1.1e-04, +1.3e-04, +1.9e-04
+      F_99   -3.75e-05, -2.30e-05, -3.98e-05, -5.02e-05, -4.86e-05, -6.42e-05   +0.58, +0.36, +0.62, +0.78, +0.76   | +1.4e-04, +1.3e-04, +1.7e-04, +1.8e-04
+      F_199  -1.87e-06, +4.15e-06, -4.02e-06, -1.14e-05, -1.01e-05, -1.52e-05   +0.12, -0.27, +0.26, +0.75, +0.67   | -5.3e-06, -1.8e-06, +1.3e-05, +1.8e-05
+ range over the 13 collections of the share of F's distance reduction: LM -0.03 to +0.58, A -0.27 to +0.36, LF +0.19 to +0.62, F_LM +0.36 to +0.78, F_A +0.57 to +0.76
+ budget check: the hybrids differ from F's total motion only through the bounds and zero signals: max relative deficit 1.1e-15
+
+ common state, share of F's and matched A's distance change by string class (sum of d(dist) over strings, lambda_d):
+  F: total -15.5145; no conflict (2977 strings) -2.7053, motion 258.61; conflict, same sign (3062 strings) -7.0997, motion 366.61; conflict, reversed (1761 strings) -5.7095, motion 243.52
+  A: total -0.0122; no conflict (2977 strings) -1.7900, motion 280.76; conflict, same sign (3062 strings) -4.0608, motion 323.63; conflict, reversed (1761 strings) +5.8386, motion 264.35
+  H: total -0.8947; no conflict (2977 strings) -0.6882, motion 275.91; conflict, same sign (3062 strings) -5.1139, motion 369.74; conflict, reversed (1761 strings) +4.9075, motion 223.09
+
+== G. Post hoc: how F allocates the same budget (common state and F trajectory) ==
+ common_0: share of strings by distance bin [0,.005,.02,.05,.1,.25] lambda_d: 0.58 0.14 0.15 0.07 0.06 | share of motion: F 0.04 0.16 0.41 0.24 0.16 | A 0.04 0.16 0.46 0.22 0.12 | H 0.03 0.12 0.37 0.25 0.22
+   moves toward the nearest harmonic: F 0.730 of moving strings, 0.837 of motion; A 0.578 of moving strings, 0.503 of motion; H 0.582 of moving strings, 0.523 of motion
+ L_49: share of strings by distance bin [0,.005,.02,.05,.1,.25] lambda_d: 0.60 0.13 0.15 0.07 0.05 | share of motion: F 0.04 0.15 0.39 0.26 0.16 | A 0.04 0.15 0.45 0.24 0.12 | H 0.03 0.12 0.37 0.26 0.21
+   moves toward the nearest harmonic: F 0.713 of moving strings, 0.814 of motion; A 0.572 of moving strings, 0.498 of motion; H 0.575 of moving strings, 0.518 of motion
+ F_49: share of strings by distance bin [0,.005,.02,.05,.1,.25] lambda_d: 0.92 0.02 0.01 0.01 0.03 | share of motion: F 0.05 0.09 0.15 0.24 0.46 | A 0.07 0.12 0.17 0.26 0.37 | H 0.05 0.10 0.15 0.25 0.46
+   moves toward the nearest harmonic: F 0.604 of moving strings, 0.641 of motion; A 0.538 of moving strings, 0.492 of motion; H 0.538 of moving strings, 0.472 of motion
+ F_199: share of strings by distance bin [0,.005,.02,.05,.1,.25] lambda_d: 0.98 0.01 0.00 0.01 0.01 | share of motion: F 0.04 0.08 0.15 0.40 0.33 | A 0.06 0.09 0.16 0.40 0.30 | H 0.05 0.08 0.13 0.41 0.33
+   moves toward the nearest harmonic: F 0.458 of moving strings, 0.597 of motion; A 0.436 of moving strings, 0.474 of motion; H 0.437 of moving strings, 0.496 of motion
+
+== H. G11 summaries recomputed from the stored arrays (hits, angles, lengths, crossings, motion); no simulation ==
+ stored basin cuts identical in all files: True; vs zeros of the tabulated R: max diff 4.4e-13
+ rule  perfect at 0/50/100/200     by seed (200)        fresh  rescued/lost  mean acc   mean dist  within .01  fav. motifs  crossings  changed basins  motion/link  median worst angle
+ L     [45, 45, 46, 59]         [11, 16, 13, 8, 11]    57    24/10       0.8355    0.017815   0.6990     0.9708      1630       114           3.8792       45.41   (L_200 == L_final: True)
+ C     [45, 48, 57, 68]         [11, 17, 13, 12, 15]   70    34/11       0.8701    0.012528   0.7641     0.9870      2856       176           8.2129       43.77   (L_200 == L_final: True)
+ H     [45, 54, 69, 80]         [14, 18, 17, 18, 13]   82    46/11       0.9087    0.015106   0.7962     0.9740      1924       148           8.3806       41.52   (L_200 == L_final: True)
+ F     [45, 94, 105, 110]       [22, 22, 22, 20, 24]  109    68/3        0.9837    0.001807   0.9797     0.9958       392       128           2.0141       23.26   (L_200 == L_final: True)
+ vs G11_results.json: integer fields all equal; max abs diff of the real-valued fields 1.1e-16
+ distance to harmonic at step 200, median / p95 (lambda_d): L 5.54e-04 / 8.50e-02, C 2.30e-05 / 6.20e-02, H 9.48e-07 / 9.14e-02, F 6.28e-07 / 1.84e-04
+ initial perfect (seed 99): 45; initial fresh-start perfect is not stored per network (G11 reports 46)
+ discordant pairs H-C: 26/14  (G11: 26/14); exact McNemar p 8.0690e-02 (G11 8.0690e-02)
+ discordant pairs H-F: 5/35  (G11: 5/35); exact McNemar p 1.3826e-06 (G11 1.3826e-06)
+ discordant pairs F-L: 55/4  (G11: 55/4); exact McNemar p 1.6980e-12 (G11 1.6980e-12)
+ Holm over the three: H-C 8.0690e-02 (G11 8.0690e-02), H-F 2.7652e-06 (G11 2.7652e-06), F-L 5.0939e-12 (G11 5.0939e-12)
+
+== I. Post hoc: strings farther than 0.01 lambda_d at step 200, by their class at the common step-0 state ==
+ base rates at step 0 (share of the 7800 strings): no signal 0.074, no conflict 0.317, conflict, same sign 0.383, conflict, F reverses L 0.226; strings farther than 0.01 at step 0: 0.354
+ L: 2348 far strings; share by step-0 class: no signal 0.058, no conflict 0.300, conflict, same sign 0.354, conflict, F reverses L 0.287; fraction of each class still far: 0.234, 0.285, 0.279, 0.383
+ C: 1840 far strings; share by step-0 class: no signal 0.058, no conflict 0.304, conflict, same sign 0.330, conflict, F reverses L 0.308; fraction of each class still far: 0.184, 0.226, 0.204, 0.321
+ H: 1590 far strings; share by step-0 class: no signal 0.058, no conflict 0.304, conflict, same sign 0.339, conflict, F reverses L 0.299; fraction of each class still far: 0.158, 0.196, 0.181, 0.270
+ F: 158 far strings; share by step-0 class: no signal 0.063, no conflict 0.380, conflict, same sign 0.392, conflict, F reverses L 0.165; fraction of each class still far: 0.017, 0.024, 0.021, 0.015
+
+ total time 2s

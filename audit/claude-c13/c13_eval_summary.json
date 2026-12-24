@@ -1,0 +1,90 @@
+{
+ "initial_perfect": 45,
+ "projected_initial": 99,
+ "table": {
+  "L": {
+   "T": 47,
+   "N": 12,
+   "T_nochange": 24,
+   "T_change": 23,
+   "N_nochange": 1,
+   "N_change": 11,
+   "projT": 91,
+   "projN": 15
+  },
+  "C": {
+   "T": 52,
+   "N": 16,
+   "T_nochange": 21,
+   "T_change": 31,
+   "N_nochange": 3,
+   "N_change": 13,
+   "projT": 95,
+   "projN": 15
+  },
+  "H": {
+   "T": 69,
+   "N": 11,
+   "T_nochange": 28,
+   "T_change": 41,
+   "N_nochange": 2,
+   "N_change": 9,
+   "projT": 89,
+   "projN": 15
+  },
+  "F": {
+   "T": 93,
+   "N": 17,
+   "T_nochange": 42,
+   "T_change": 51,
+   "N_nochange": 0,
+   "N_change": 17,
+   "projT": 97,
+   "projN": 19
+  }
+ },
+ "perfect": {
+  "L": 59,
+  "C": 68,
+  "H": 80,
+  "F": 110
+ },
+ "projected_final": {
+  "L": 106,
+  "C": 110,
+  "H": 104,
+  "F": 116
+ },
+ "from_scratch": {
+  "LL": {
+   "perfect": 41,
+   "projected": 99,
+   "fail_adequate": 66
+  },
+  "FL": {
+   "perfect": 67,
+   "projected": 115,
+   "fail_adequate": 51
+  },
+  "LF": {
+   "perfect": 107,
+   "projected": 118,
+   "fail_adequate": 12
+  },
+  "FF": {
+   "perfect": 109,
+   "projected": 111,
+   "fail_adequate": 4
+  },
+  "L": {
+   "perfect": 45,
+   "projected": 99,
+   "fail_adequate": 60
+  },
+  "F": {
+   "perfect": 119,
+   "projected": 120,
+   "fail_adequate": 1
+  }
+ }
+}

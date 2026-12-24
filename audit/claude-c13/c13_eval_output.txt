@@ -1,0 +1,54 @@
+== 1. Re-evaluation of stored G11 lengths (seed-99 starts, 16 x 4 trials per network) ==
+ initial: perfect 45 (stored 45); trial decisions different from stored hits_0: 0/7680; max |angle - stored angles_0| 2.4e-12 deg
+ L step 200: perfect 59 (stored 59); trial decisions different: 0/7680; networks with a different verdict: 0; max |angle - stored| 2.4e-12 deg
+ C step 200: perfect 68 (stored 68); trial decisions different: 0/7680; networks with a different verdict: 0; max |angle - stored| 6.3e-13 deg
+ H step 200: perfect 80 (stored 80); trial decisions different: 0/7680; networks with a different verdict: 0; max |angle - stored| 1.0e-12 deg
+ F step 200: perfect 110 (stored 110); trial decisions different: 0/7680; networks with a different verdict: 0; max |angle - stored| 9.8e-13 deg
+
+== 2. Projection of every string onto the harmonic of its basin (post hoc; a frozen counterfactual, not a rule) ==
+ basin harmonics m*pi/k, pi/k = 18.3250; cuts (zeros of the tabulated R) = [28.68, 46.576, 64.713, 82.937, 101.201, 119.487, 137.787, 156.094, 174.406]
+ initial state projected: perfect 99/120 (+60 / -6 vs initial 45)
+ same networks in the C10 bundle (G7-L final lengths, Astra's projected outputs): perfect 99; per-network verdicts equal to mine: 120/120
+
+ rule  perfect  projected final  networks with >=1 basin change  links changed (total)
+ L       59       106              73                        114
+ C       68       110              83                        176
+ H       80       104              81                        148
+ F      110       116              75                        128
+
+== 3. Final outcome by the tuned capacity of the initial basin structure ==
+ T = initial structure solves XOR when tuned (projected initial perfect, n=99); N = it does not (n=21)
+ rule | perfect in T | perfect in N | in T: perfect without / with basin change | in N: perfect without / with basin change | final structure solves XOR when tuned: in T, in N
+  L   |  47/99       |  12/21        |  24 /  23                              |   1 /  11                              |  91,  15
+  C   |  52/99       |  16/21        |  21 /  31                              |   3 /  13                              |  95,  15
+  H   |  69/99       |  11/21        |  28 /  41                              |   2 /   9                              |  89,  15
+  F   |  93/99       |  17/21        |  42 /  51                              |   0 /  17                              |  97,  19
+
+ failures at step 200 split by the final structure (projected final perfect = "only tuning missing"; not = "structure inadequate"):
+  L: failures 61: only tuning missing 51, structure inadequate 10; perfect networks whose projection fails: 4
+  C: failures 52: only tuning missing 45, structure inadequate 7; perfect networks whose projection fails: 3
+  H: failures 40: only tuning missing 34, structure inadequate 6; perfect networks whose projection fails: 10
+  F: failures 10: only tuning missing 6, structure inadequate 4; perfect networks whose projection fails: 0
+
+ pairwise, F against each rule (networks): F perfect & other not / other perfect & F not, split by T/N:
+  F-L: 55/4; in T 48/2; in N 7/2; of F's extra networks, those whose L final structure already solves XOR when tuned: 47
+  F-C: 45/3; in T 43/2; in N 2/1; of F's extra networks, those whose C final structure already solves XOR when tuned: 40
+  F-H: 35/5; in T 27/3; in N 8/2; of F's extra networks, those whose H final structure already solves XOR when tuned: 30
+
+ distance to the harmonic at step 200 (mean over strings, lambda_d), by final verdict and final structure:
+  L: perfect n=59 median 1.51e-02; failed, tuning missing n=51 median 1.70e-02; failed, structure n=10 median 2.52e-02
+  C: perfect n=68 median 1.12e-02; failed, tuning missing n=45 median 1.34e-02; failed, structure n=7 median 1.30e-02
+  H: perfect n=80 median 1.28e-02; failed, tuning missing n=34 median 1.65e-02; failed, structure n=6 median 2.18e-02
+  F: perfect n=110 median 4.05e-04; failed, tuning missing n=6 median 2.85e-03; failed, structure n=4 median 1.47e-03
+
+== 4. Same split for training from random lengths (final lengths of G7 and G8 from the C10 bundle; my integrator) ==
+ arm | perfect | projected final (structure solves XOR when tuned) | failures with adequate structure | mean dist | within .01 lambda_d
+  LL |  41     |  99                                               |  66                              | 0.0232    | 0.636
+  FL |  67     | 115                                               |  51                              | 0.0076    | 0.832
+  LF | 107     | 118                                               |  12                              | 0.0029    | 0.962
+  FF | 109     | 111                                               |   4                              | 0.0015    | 0.984
+  L  |  45     |  99                                               |  60                              | 0.0218    | 0.646
+  F  | 119     | 120                                               |   1                              | 0.0013    | 0.986
+ (C10 printed, same networks: strict LL 41, LF 107, FL 67, FF 109, L 45, F 119; projected LL 99, LF 118, FL 115, FF 111, L 99, F 120)
+
+ total time 220s
