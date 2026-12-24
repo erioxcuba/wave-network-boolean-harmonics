@@ -1,0 +1,52 @@
+== A. Hashes ==
+ todos los hashes previos coinciden (CRLF->LF): True
+
+== B. Emparejamiento, ramas inactivas, reconstruccion de los pasos hibridos ==
+ L0 igual entre las 4 celdas: True; digesto RNG igual: True; estados del paso 0 identicos entre celdas: True
+ ejemplos inactivos: max|libre-enseñado| = 0.0
+ 100 instantaneas (156000 enlaces): paso guardado vs reconstruido de dL,dF: max err 0.0; d vs 1.5 tanh(10 g): max err 0.0e+00
+  signo del donante de signo no respetado: 0; modulo != donante de tamaño: 0; pasos != 0 con donante nulo: 0
+ mi propia g_L,g_F (tablas continuas, sin tocar su codigo) vs g guardados: corr min 1.000000 (L), 0.999999 (F); coincidencia de signo min 0.6609 (L), 0.6609 (F)
+
+== C. Cuencas, armonicos y distancia armonica ==
+ cuts G8 vs mios: 1.8e-05; extremos vs m*pi/k_r: 5.3e-05
+ cambios de cuenca (mis fronteras): {'LL': 2196, 'LF': 1836, 'FL': 1848, 'FF': 1603}   [G8: LL 2196, LF 1836, FL 1848, FF 1603]; violaciones de paridad 0, cruces<|dcuenca| 0
+ distancia armonica media (mia: lambda=2pi/k_r exacto | G8): LL 0.02324 | 0.02323; LF 0.00290 | 0.00290; FL 0.00761 | 0.00761; FF 0.00150 | 0.00150; dentro de 0.01 lambda: LL 63.6%, LF 96.2%, FL 83.2%, FF 98.4%
+
+== D. Reevaluacion independiente de la semilla 73129 (mi integrador, impedancias en L exacto) ==
+ LL: perfectas mias 13/24 | G8 13/24 | ensayos distintos 0/1536 | redes con puntuacion distinta 0
+ LF: perfectas mias 22/24 | G8 22/24 | ensayos distintos 0/1536 | redes con puntuacion distinta 0
+ FL: perfectas mias 11/24 | G8 11/24 | ensayos distintos 0/1536 | redes con puntuacion distinta 0
+ FF: perfectas mias 20/24 | G8 20/24 | ensayos distintos 0/1536 | redes con puntuacion distinta 0
+ total: 6144/6144 ensayos identicos
+
+== E. Estadistica pareada (red = unidad; semilla = bloque) ==
+ perfectas por semilla: {'LL': [13, 5, 7, 10, 6], 'LF': [22, 23, 21, 21, 20], 'FL': [11, 15, 13, 14, 14], 'FF': [20, 22, 23, 21, 23]} totales: {'LL': 41, 'LF': 107, 'FL': 67, 'FF': 109}
+ precision media: {'LL': 0.7861, 'LF': 0.9755, 'FL': 0.8849, 'FF': 0.979}
+ FL-LL (direccion con tamaño L): 45/19; p=1.563e-03; Holm(4)=3.126e-03; dif +21.67 pts IC95 Newcombe (+8.9,+33.5); por semilla [-8.3, 41.7, 25.0, 16.7, 33.3]
+ FF-LF (direccion con tamaño F): 12/10; p=8.318e-01; Holm(4)=8.318e-01; dif +1.67 pts IC95 Newcombe (-6.2,+9.6); por semilla [-8.3, -4.2, 8.3, 0.0, 12.5]
+ LF-LL (tamaño con direccion L): 73/7; p=5.795e-15; Holm(4)=2.318e-14; dif +55.00 pts IC95 Newcombe (+43.1,+64.6); por semilla [37.5, 75.0, 58.3, 45.8, 58.3]
+ FF-FL (tamaño con direccion F): 47/5; p=1.285e-09; Holm(4)=3.854e-09; dif +35.00 pts IC95 Newcombe (+24.6,+44.5); por semilla [37.5, 29.2, 41.7, 29.2, 37.5]
+ secundario FF-LL: 70/2; p=1.113e-18; dif +56.67 pts por semilla [29.2, 70.8, 66.7, 45.8, 70.8]
+ secundario LF-FL: 48/8; p=4.688e-08; dif +33.33 pts por semilla [45.8, 33.3, 33.3, 29.2, 25.0]
+ efecto principal direccion: media +11.67 pts; por semilla [-8.3, 18.7, 16.7, 8.3, 22.9]; IC95 t(4) (-3.7,+27.0)
+ efecto principal tamaño: media +45.00 pts; por semilla [37.5, 52.1, 50.0, 37.5, 47.9]; IC95 t(4) (+36.3,+53.7)
+ interaccion FF-LF-FL+LL: media -20.00 pts; por semilla [0.0, -45.8, -16.7, -16.7, -20.8]; IC95 t(4) (-40.5,+0.5)
+ interaccion por red: Y>0 24, Y<0 48, Y=0 48; media -0.200 (IC95 normal -0.351,-0.049); prueba de signos exacta p=6.310e-03
+ nota: la interaccion negativa en puntos porcentuales es en parte un techo (FF<=120, LF=107 ya casi satura); en escala logit no hay modelo con 4 celdas y 2 factores que la separe sin supuestos.
+ FF vs LF: dif +1.67 pts IC95 (-6.2,+9.6); p=0.832. El IC incluye 0 pero tambien diferencias de hasta ~10 puntos a favor de FF o ~6 a favor de LF: NO es equivalencia (sin margen prefijado).
+ LF-LL por bloque: signo positivo 5/5; p sign-flip exacto bilateral minimo 0.0625
+ FL-LL por bloque: signo positivo 4/5; p sign-flip exacto bilateral minimo 0.0625
+
+== F. Magnitud y movimiento en los estados guardados (diagnostico, no causal) ==
+ LL: media |dF|/|dL| en sus propios estados 2.89; desacuerdo de signo 20.8%
+ LF: media |dF|/|dL| en sus propios estados 2.47; desacuerdo de signo 17.4%
+ FL: media |dF|/|dL| en sus propios estados 3.35; desacuerdo de signo 19.1%
+ FF: media |dF|/|dL| en sus propios estados 2.05; desacuerdo de signo 15.0%
+ paso 0 (estado comun a las 4 celdas): |dF|/|dL| 1.76; desacuerdo 18.4%; corr(|dL|,|dF|)=0.64
+ Contrafactico exacto en el paso 0 (mismo estado): el paso medio realizado de LL y LF difiere solo por magnitud; el 'recorrido medio realizado' de toda la trayectoria no es una variable de intervencion.
+
+== G. ¿Es |dF| un multiplo constante de |dL|? (paso 0, estado comun, 7800 enlaces) ==
+ mejor factor constante c=1.24; R2 de |dF| ≈ c|dL| = 0.205; corr(log|dL|,log|dF|)=0.560
+ cociente |dF|/|dL| por enlace: percentiles 5/25/50/75/95 = [0.42, 1.01, 1.72, 5.26, 36.59]
+ enlaces con |dL|<0.1 (regimen lineal de tanh): 0.43; cociente mediano alli 5.87 frente a 1.17 en el resto
