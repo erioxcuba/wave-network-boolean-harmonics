@@ -1,13 +1,20 @@
-"""C15: independent mathematical audit for the planned paper 1 (V versus ln V, harmonic selection).
+"""C15, version 2: independent mathematical audit for the planned paper 1 (energy versus log-energy contrast,
+stability of the harmonic string lengths). Revised after CG's review; version 1 is kept in the git history.
 
 Starts from the continuum string equation, not from earlier conclusions; imports no project code.
     (T + i w rho eta_in) y'' + (w^2 rho - i w rho air) y = 0,  y(0)=a, y(L)=b  (time-harmonic, frozen ends)
     V = (T/4) A^2 int_0^L |y'|^2 dx  (time-averaged elastic potential energy, storage tension T)
 
-Usage: python -X utf8 c15_math_check.py [path to G7 runs dir]   (the optional part only reads stored states)
-No training. Section H is a 1-D toy map (no network), used only as a counterexample.
+Usage: python -I -X utf8 c15_math_check.py [G7 runs dir] [G1 results json]
+  G7 runs dir: experiments/g7_confirmation/runs of branch experiment/g7-confirmation (commit 4c43f6d), read only.
+  G1 results json: experiments/g1_boundary_results.json of experiment/g1-boundary-term-validation (commit ea4fd69).
+Sections A-H need no data; I and J need the G7 runs; K needs the G1 json.
+No training: no string length is ever updated. Section H is a 1-D toy map (no network), used only as a counterexample.
+Section J re-integrates stored G7 networks with an own copy of the model equations (same tables, same explicit Euler
+scheme) and the random draws of the training step, regenerated from the run's seed. It first checks that this
+reproduces the stored states; then it moves single strings to their exact harmonic and differentiates numerically.
 """
-import sys, os, numpy as np, mpmath as mp
+import sys, os, json, numpy as np, mpmath as mp
 from scipy.optimize import brentq
 mp.mp.dps = 50
 w, T, rho, air, eta_in, amp = 3.0, 30.65, 0.1, 0.25, 25 / 16, 0.1
@@ -127,6 +134,35 @@ print(f" estados que dependen de L: en el armonico, max|kappa_total - kappa_cong
 Lo = L2 + mp.mpf('3.0')
 gt = {kx: mp.diff(lambda y: rules(y, st_of(y))[kx], Lo) for kx in ('conV', 'conLnV')}; gf = {kx: mp.diff(lambda y: rules(y, st_of(Lo))[kx], Lo) for kx in ('conV', 'conLnV')}
 print(f" a 3 unidades del armonico: dg/dL total frente a congelada: conV {mp.nstr(gt['conV'], 4)} vs {mp.nstr(gf['conV'], 4)}; conLnV {mp.nstr(gt['conLnV'], 4)} vs {mp.nstr(gf['conLnV'], 4)} (difieren fuera del armonico)")
+# [v2] the energy itself is another matter: its total derivative does not vanish at L* when the end states depend on L
+Vf_of = lambda y, st: mP(y) * st[0][0] * (1 + mr(y) * st[1][0])
+dVtot = mp.diff(lambda y: Vf_of(y, st_of(y)), L2); dVfro = mp.diff(lambda y: Vf_of(y, st_of(L2)), L2)
+s0 = st_of(L2); dS0 = mp.diff(lambda y: st_of(y)[0][0], L2); dc0 = mp.diff(lambda y: st_of(y)[1][0], L2)
+pred = mP(L2) * (1 + mr(L2) * s0[1][0]) * dS0 + mP(L2) * s0[0][0] * mr(L2) * dc0
+print(f" [v2] la energia misma no: dV/dL del estado libre en el armonico, total {mp.nstr(dVtot, 5)} frente a parcial {mp.nstr(dVfro, 3)}; "
+      f"formula P(1+r*c)S' + P S r* c' = {mp.nstr(pred, 5)} (error relativo {mp.nstr(abs(pred - dVtot) / abs(dVtot), 3)})")
+Vcg = lambda y: mP(y) * mp.exp(mp.mpf('0.1') * (y - L2))
+print(f" [v2] ejemplo de CG (m=2, c=0, S=exp(0,1(L-L*))): dV/dL total {mp.nstr(mp.diff(Vcg, L2), 12)}, dlnV/dL total {mp.nstr(mp.diff(lambda y: mp.log(Vcg(y)), L2), 12)}; parcial 0")
+
+print("\n== D2. [v2] Variantes de relajacion sin contraste: V, ln V y el estiramiento medio de 003 (G4: ~ V/(TL)) ==")
+two = ((1.0, 0.9), (2.0, -0.5))
+gV2 = lambda L: -sum(S_ * (fP(L) + fR(L) * c_) for S_, c_ in two) / len(two)
+gF2 = lambda L: -sum(fP(L) / P(L) + fr(L) * c_ / (1 + r(L) * c_) for S_, c_ in two) / len(two)
+print(f" dos estados (S, c) = {two}: ceros de la relajacion de V en [14,178], en unidades de pi/k_r: {np.round(zeros(gV2) * kr / np.pi, 3).tolist()}")
+print(f"   ceros de la relajacion de ln V: {np.round(zeros(gF2) * kr / np.pi, 3).tolist()}")
+print("   -> los enteros (armonicos) son ceros de las dos; los demas ceros dependen de la ponderacion (V pondera por S, ln V por 1/V)")
+lam_nom = 2 * np.pi / (w * np.sqrt(rho / T)); sh003 = []; shV = []
+for m in range(1, 10):
+    nu = (-1) ** m; Lm_ = m * np.pi / kr
+    for fun, acc_ in ((lambda L: P(L) * (1 + r(L) * nu) / L, sh003), (lambda L: P(L) * (1 + r(L) * nu), shV)):
+        dfun = lambda L: (fun(L + 1e-6) - fun(L - 1e-6)) / 2e-6
+        grid = np.linspace(Lm_ - 0.45 * np.pi / kr, Lm_ + 0.45 * np.pi / kr, 20001); i0 = int(np.argmin(fun(grid)))
+        acc_.append((brentq(dfun, grid[i0 - 1], grid[i0 + 1], xtol=1e-12) - Lm_) / lam_nom)
+print(f" un estado enganchado (x = 1, S = 1), m = 1..9: minimo de V/L desplazado respecto a k_r L = m pi, en lambda nominal: {[f'{v:+.4f}' for v in sh003]}")
+print(f"   minimo de V en el mismo estado: {[f'{v:+.0e}' for v in shV]} (en el armonico)")
+Ls2 = 2 * np.pi / kr; V2 = P(Ls2) * 1.0 * (1 + r(Ls2) * 0.9)
+print(f" d/dL[V/(TL)] en el armonico = (V' - V/L)/(TL) = -V/(T L*^2) != 0 para todo estado; ej. m=2, S=1, c=0,9: {-V2 / (T * Ls2 ** 2):+.3e}")
+print(" la busqueda por signo de 003 decide igual con V/L que con ln(V/L) (transformacion monotona): ahi V frente a ln V no cambia nada")
 
 print("\n== E. V frente a ln V: mismo signo o no ==")
 def kap_np(m, Ss, xs, St, xt):
@@ -148,6 +184,9 @@ for m in (1, 2, 5):
 st = (np.array([[1.0]]), np.array([[0.0]]), np.array([[1.2]]), np.array([[0.1]]))
 kV, kF, kL, _, _ = kap_np(2, *st)
 print(f" contraejemplo exacto (m=2, un ejemplo): S_s=1, x_s=0, S_t=1.2, x_t=0.1 -> kappa_V={kV[0]:+.3e} (repele), kappa_lnV={kF[0]:+.3e} (atrae), kappa_L={kL[0]:+.3e} (atrae)")
+for name, vals in (('ambos restauran', (1, -0.1, 1, 0.5)), ('V repele y ln V restaura', (1, -0.1, 3, 0.5)), ('solo cambia la amplitud', (1, 0.2, 2, 0.2))):
+    kV, kF, kL, _, _ = kap_np(2, *(np.array([[float(v)]]) for v in vals))
+    print(f" [v2] contraejemplo de CG (m=2), {name}: S_s, c_s, S_t, c_t = {vals} -> kappa_V={kV[0]:+.6f} (15 kappa_V = {15 * kV[0]:.4f}), kappa_lnV={kF[0]:+.6f}, kappa_L={kL[0]:+.6f}")
 
 print("\n== F. Rectificacion de fluctuaciones: condicional, con contraejemplos exactos (m=2, x0=0.3, d=0.4) ==")
 m = 2; u = ka * m * np.pi / kr; hh = lambda x: 1 / (1 - x / np.cosh(u)); x0, d = 0.3, 0.4
@@ -187,38 +226,170 @@ print(f" igual con deriva repulsiva debil (0,01): {100 * f01:.1f}% a <0,01 lambd
 
 if len(sys.argv) > 1:
     RUNS = sys.argv[1]
-    print("\n== I. Contrafactual en el mismo estado (G7, solo lectura): cuerdas ya en un armonico, ejemplos con maestro ==")
-    links_ = np.array([(i, 3 + q) for i in range(3) for q in range(16)] + [(3 + q, 19) for q in range(16)] + [(2, 19)])
+    LINKS = np.array([(i, 3 + q) for i in range(3) for q in range(16)] + [(3 + q, 19) for q in range(16)] + [(2, 19)])
     SEEDS = (60413, 60427, 60443, 60457, 60493)
-    for rule, its in (('F', (99, 199)), ('S', (99, 199)), ('L', (199, 499))):
-        acc = {kx: [] for kx in ('V', 'lnV', 'L', 'relaxV', 'V_sin_dS')}; over = {'V': [], 'lnV': []}; q15 = {'lnV': [], 'L': [], 'V': []}; dSpos = []; dVpos = []; eterm = []; cterm = []
+    def ccrit(m): u = ka * m * np.pi / kr; return 2 * np.cosh(u) / (1 + np.cosh(u) ** 2)
+    def collect(rule, its, thr, keep_unchanged):
+        """Strings within thr (in lambda_d) of k_r L = m pi, in networks with an active example; stored free/taught states."""
+        rec = []
         for s in SEEDS:
             z = np.load(os.path.join(RUNS, f'{s}_{rule}.npz'))
             for it in its:
                 Lc = z[f'pre_update_{it}_L']; al = z[f'pre_update_{it}_alone']; ta = z[f'pre_update_{it}_taught']; act = z[f'pre_update_{it}_active']
-                mh = np.rint(Lc * kr / np.pi); near = abs(Lc * kr / np.pi - mh) * 0.5 < 0.005
+                mh = np.rint(Lc * kr / np.pi); near = abs(Lc * kr / np.pi - mh) * 0.5 < thr
                 for bnet in range(Lc.shape[0]):
                     if not act[bnet].any(): continue
                     for q in np.where(near[bnet])[0]:
-                        i, j = links_[q]; A_ = al[bnet, :, i]; B_ = al[bnet, :, j]; At = ta[bnet, :, i]; Bt = ta[bnet, :, j]
+                        i, j = LINKS[q]; A_, B_, At, Bt = al[bnet, :, i], al[bnet, :, j], ta[bnet, :, i], ta[bnet, :, j]
                         Ss = abs(A_) ** 2 + abs(B_) ** 2; St = abs(At) ** 2 + abs(Bt) ** 2
-                        nu = (-1) ** int(mh[bnet, q]); xs = nu * 2 * (A_ * B_.conj()).real / Ss; xt = nu * 2 * (At * Bt.conj()).real / St
-                        if np.all(abs(xt - xs) < 1e-14) and np.all(abs(St - Ss) < 1e-14): continue
-                        kV, kF, kL, rV, _ = kap_np(int(mh[bnet, q]), Ss[None], xs[None], St[None], xt[None])
-                        acc['V'].append(kV[0] > 0); acc['lnV'].append(kF[0] > 0); acc['L'].append(kL[0] > 0); acc['relaxV'].append(np.mean(Ss * (xs - 2 * np.cosh(ka * mh[bnet, q] * np.pi / kr) / (1 + np.cosh(ka * mh[bnet, q] * np.pi / kr) ** 2))) > 0)
-                        over['V'].append(15 * kV[0] > 2); over['lnV'].append(15 * kF[0] > 2)
-                        mq = int(mh[bnet, q]); uq = ka * mq * np.pi / kr
-                        kV0 = P(mq * np.pi / kr) * K2 / np.cosh(uq) * (1 + 2 / np.sinh(uq) ** 2) * np.mean(0.5 * (St + Ss) * (xt - xs))
-                        acc['V_sin_dS'].append(kV0 > 0); q15['lnV'].append(15 * kF[0]); q15['L'].append(15 * kL[0]); q15['V'].append(15 * kV[0])
-                        actv = abs(xt - xs) + abs(St - Ss) > 1e-14; dSpos.extend((St - Ss)[actv] > 0)
-                        Lq = mq * np.pi / kr; rq = r(Lq); Pq = P(Lq); Vt = Pq * St * (1 + rq * nu * xt); Vs = Pq * Ss * (1 + rq * nu * xs)
-                        dVpos.extend((Vt - Vs)[actv] > 0)
-                        eterm.append(15 * (-2 * K2 / np.sinh(uq) ** 2) * np.mean(Vt - Vs)); cterm.append(15 * Pq * nu * K2 / np.cosh(uq) * np.mean(St * nu * xt - Ss * nu * xs))
-        n_ = len(acc['V'])
-        print(f" estados de la trayectoria {rule} (pasos {its}), {n_} cuerdas en armonico con senal: restauran V {100 * np.mean(acc['V']):.1f}%, lnV {100 * np.mean(acc['lnV']):.1f}%, L {100 * np.mean(acc['L']):.1f}%, relajacion de V {100 * np.mean(acc['relaxV']):.1f}%; "
-              f"sobrepaso (15 kappa > 2): V {100 * np.mean(over['V']):.2f}%, lnV {100 * np.mean(over['lnV']):.2f}%")
-        print(f"   V sin el termino de amplitud (solo S_media*dx): restaura {100 * np.mean(acc['V_sin_dS']):.1f}%; ejemplos activos con dS>0: {100 * np.mean(dSpos):.1f}%, con dV>0: {100 * np.mean(dVpos):.1f}%")
-        print(f"   15*kappa_V = termino de energia (P''/P)<dV> {np.mean(eterm):+.4f} + termino de correlacion {np.mean(cterm):+.4f} (medias)")
-        for kx in ('lnV', 'L', 'V'):
-            qv = np.array(q15[kx]); qc = qv - qv.mean()
+                        mq = int(mh[bnet, q]); nu = (-1) ** mq
+                        xs = nu * 2 * (A_ * B_.conj()).real / Ss; xt = nu * 2 * (At * Bt.conj()).real / St
+                        if not keep_unchanged and np.all(abs(xt - xs) < 1e-14) and np.all(abs(St - Ss) < 1e-14): continue
+                        kV, kF, kL, _, _ = kap_np(mq, Ss[None], xs[None], St[None], xt[None])
+                        uq = ka * mq * np.pi / kr; Lq = mq * np.pi / kr; rq = r(Lq); Pq = P(Lq)
+                        Vt = Pq * St * (1 + rq * nu * xt); Vs = Pq * Ss * (1 + rq * nu * xs); actv = abs(xt - xs) + abs(St - Ss) > 1e-14
+                        rec.append(dict(key=(s, bnet, q, mq), seed=s, kV=kV[0], kF=kF[0], kL=kL[0],
+                                        kV0=P(Lq) * K2 / np.cosh(uq) * (1 + 2 / np.sinh(uq) ** 2) * np.mean(0.5 * (St + Ss) * (xt - xs)),
+                                        relax=np.mean(Ss * (xs - ccrit(mq))) > 0,
+                                        e=15 * (-2 * K2 / np.sinh(uq) ** 2) * np.mean(Vt - Vs), c=15 * Pq * nu * K2 / np.cosh(uq) * np.mean(St * nu * xt - Ss * nu * xs),
+                                        dV=np.mean(Vt - Vs), dSpos=list((St - Ss)[actv] > 0), dVpos=list((Vt - Vs)[actv] > 0)))
+        return rec
+    col = lambda rec, k_: np.array([x[k_] for x in rec])
+    pct = lambda a: 100 * np.mean(a)
+    print("\n== I. Contrafactual en el mismo estado (G7, solo lectura): cuerdas ya en un armonico, ejemplos con maestro ==")
+    print(" (kappa = coeficiente restaurador, g = -kappa (L - L*); con el paso 1,5 tanh(10 g), el multiplicador lineal del mapa es mu = 1 - 15 kappa)")
+    for rule, its in (('F', (99, 199)), ('S', (99, 199)), ('L', (199, 499))):
+        rec = collect(rule, its, 0.005, False)
+        kv, kf, kl = 15 * col(rec, 'kV'), 15 * col(rec, 'kF'), 15 * col(rec, 'kL')
+        print(f" estados de la trayectoria {rule} (pasos {its}), {len(rec)} cuerdas en armonico con senal: restauran V {pct(kv > 0):.1f}%, lnV {pct(kf > 0):.1f}%, L {pct(kl > 0):.1f}%, relajacion de V {pct(col(rec, 'relax')):.1f}%; "
+              f"sobrepaso (15 kappa > 2): V {pct(kv > 2):.2f}%, lnV {pct(kf > 2):.2f}%")
+        print(f"   V sin el termino de amplitud (solo S_media*dx): restaura {pct(col(rec, 'kV0') > 0):.1f}%; ejemplos activos con dS>0: {pct([v for x in rec for v in x['dSpos']]):.1f}%, con dV>0: {pct([v for x in rec for v in x['dVpos']]):.1f}%")
+        e_, c_, dV_ = col(rec, 'e'), col(rec, 'c'), col(rec, 'dV')
+        print(f"   15*kappa_V = termino de energia (P''/P)<dV> {e_.mean():+.4f} + termino de correlacion {c_.mean():+.4f} (medias)")
+        for kx, qv in (('lnV', kf), ('L', kl), ('V', kv)):
+            qc = qv - qv.mean()
             print(f"   15*kappa {kx}: media {qv.mean():+.4f}, desv. tip. {qv.std():.4f}; E ln|1-15k| = {np.mean(np.log(abs(1 - qv))):+.4f} (solo la parte de ruido: {np.mean(np.log(abs(1 - qc))):+.4f})")
+        # [v2] additions
+        print(f"   [v2] media|termino de energia| / media|termino de correlacion| = {np.mean(abs(e_)) / np.mean(abs(c_)):.2f}; signo de kappa_V = -signo de <dV> en {pct(np.sign(kv) == -np.sign(dV_)):.1f}% "
+              f"(con ln V: {pct(np.sign(kf) == -np.sign(dV_)):.1f}%)")
+        print(f"   [v2] signos por cuerda: restauran las dos {pct((kv > 0) & (kf > 0)):.1f}%, solo ln V {pct((kv <= 0) & (kf > 0)):.1f}%, solo V {pct((kv > 0) & (kf <= 0)):.1f}%, ninguna {pct((kv <= 0) & (kf <= 0)):.1f}%")
+        for kx, qv in (('V', kv), ('lnV', kf)):
+            mu = 1 - qv
+            print(f"   [v2] multiplicador mu de {kx}: repele (mu > 1) {pct(mu > 1):.1f}%, contrae sin sobrepaso (0 <= mu < 1) {pct((mu >= 0) & (mu < 1)):.1f}%, "
+                  f"contrae con sobrepaso (-1 < mu < 0) {pct((mu > -1) & (mu < 0)):.1f}%, sobrepaso inestable (mu < -1) {pct(mu < -1):.2f}%")
+        by = {}
+        for x, a_, b_ in zip(rec, kv, kf): by.setdefault(x['key'], []).append((a_, b_))
+        both = [v for v in by.values() if len(v) == 2]
+        for idx, kx in ((0, 'V'), (1, 'lnV')):
+            nr = np.array([sum(t[idx] > 0 for t in v) for v in both]); ly = np.array([np.mean([np.log(abs(1 - t[idx])) for t in v]) for v in both])
+            print(f"   [v2] {len(both)} cuerdas en el mismo armonico y con senal en los dos pasos, {kx}: restaura en los dos {pct(nr == 2):.1f}%, en uno {pct(nr == 1):.1f}%, "
+                  f"en ninguno {pct(nr == 0):.1f}%; media de ln|mu| en los dos pasos < 0 en {pct(ly < 0):.1f}%")
+        seeds_ = col(rec, 'seed')
+        print(f"   [v2] 15 kappa medio por semilla, V: {[round(float(kv[seeds_ == s].mean()), 3) for s in SEEDS]}; ln V: {[round(float(kf[seeds_ == s].mean()), 3) for s in SEEDS]}")
+    print(" -- [v2] seleccion de CG (audit/cg-stability): paso 499, |L - L*| < 0,01 lambda_d, todas las cuerdas cercanas de redes con algun ejemplo activo --")
+    print("    trayectoria: N | 15 kappa medio V / lnV / L | % kappa > 0 V / lnV / L | % 0 < 15 kappa < 2 V / lnV / L | terminos de V (energia, correlacion) | % <dV> > 0 | lnV+ y V- / V+ y lnV-")
+    for rule in ('F', 'L', 'S', 'P', 'R'):
+        rec = collect(rule, (499,), 0.01, True)
+        kv, kf, kl = 15 * col(rec, 'kV'), 15 * col(rec, 'kF'), 15 * col(rec, 'kL')
+        print(f"   {rule}: {len(rec)} | {kv.mean():+.5f} / {kf.mean():+.5f} / {kl.mean():+.5f} | {pct(kv > 0):.2f} / {pct(kf > 0):.2f} / {pct(kl > 0):.2f} | "
+              f"{pct((kv > 0) & (kv < 2)):.2f} / {pct((kf > 0) & (kf < 2)):.2f} / {pct((kl > 0) & (kl < 2)):.2f} | {col(rec, 'e').mean():+.4f}, {col(rec, 'c').mean():+.4f} | "
+              f"{pct(col(rec, 'dV') > 0):.1f} | {pct((kf > 0) & (kv < 0)):.2f} / {pct((kv > 0) & (kf < 0)):.2f}")
+
+    print("\n== J. [v2] Derivada total frente a congelada en redes reales de G7 (sin entrenar: ninguna longitud se actualiza) ==")
+    om, mot, fr_, thick, BB, NN = 3.0, 0.5, 0.05, 0.020, 24, 20
+    Cq = T + 1j * om * rho * eta_in; qw = np.sqrt(rho * (om ** 2 - 1j * om * air) / Cq)
+    GRID = np.linspace(12., 180., 6000); S_TAB = -Cq * qw / np.tan(qw * GRID) * thick; X_TAB = Cq * qw / np.sin(qw * GRID) * thick
+    EXJ = np.array([[1, 1], [1, -1], [-1, 1], [-1, -1]], float); ANS = np.array([-1, 1, 1, -1.])
+    def interp_c(L, tab): return np.interp(L, GRID, tab.real) + 1j * np.interp(L, GRID, tab.imag)
+    def matrix(L, mist):
+        s_, x_ = interp_c(L, S_TAB), interp_c(L, X_TAB); M = np.zeros((len(L), NN, NN), complex)
+        for kq, (i, j) in enumerate(LINKS):
+            M[:, i, i] += s_[:, kq]; M[:, j, j] += s_[:, kq]; M[:, i, j] += x_[:, kq]; M[:, j, i] += x_[:, kq]
+        M = -1j / om * M; M[:, np.arange(NN), np.arange(NN)] += 1j * mist
+        return M
+    def settle(M, u, seconds, answer=None, push=0.0, tol=0.0, dt=0.18):
+        steps = int(round(seconds / dt)); used = steps
+        for st_ in range(steps):
+            d_ = u @ M + (mot * (1.0 - abs(u) ** 2) - fr_) * u
+            if answer is not None and np.any(push): d_[..., -1] += push * (answer - u[..., -1])
+            d_[..., :3] = 0.0; u = u + 0.5 * dt * d_
+            if tol > 0.0 and st_ > 20 and st_ % 10 == 0 and float(np.max(np.abs(d_[..., 3:]))) < tol: used = st_ + 1; break
+        return u, used
+    def right(zz, answer, degrees): return (zz * answer).real > np.cos(np.deg2rad(degrees)) * abs(zz)
+    def draws(seed, wanted):
+        rg = np.random.default_rng(seed); L0 = rg.uniform(36., 74., (BB, 65)); out = {}
+        for it in range(max(wanted) + 1):
+            mist = .05 * rg.normal(size=(BB, NN)); u = np.zeros((BB, 4, NN), complex); u[..., 2] = 1.0; u[..., :2] = EXJ
+            u[..., 3:] = np.exp(2j * np.pi * rg.random(u[..., 3:].shape)) * 0.9
+            if it in wanted: out[it] = (mist, u)
+        return L0, out
+    def phases(L, mist, u0):
+        M = matrix(L, mist); base, used = settle(M, u0, 140., tol=1e-4); act = ~right(base[..., -1], ANS, 35.)
+        pv = np.where(act, 2., 0.); al, _ = settle(M, base, 55.); ta, _ = settle(M, base, 55., ANS, pv)
+        return base, act, al, ta, used
+    def signals(L, Ss, cs, St, ct):
+        rr, rp, PP, Pp = r(L), fr(L), P(L), fP(L)
+        dVt = Pp * St * (1 + rr * ct) + PP * St * rp * ct; dVs = Pp * Ss * (1 + rr * cs) + PP * Ss * rp * cs
+        return np.array([-rp * np.mean((ct - cs) / ((1 + rr * cs) * (1 + rr * ct))), -np.mean(dVt - dVs), -rp * np.mean(ct - cs)])
+    lnV_ = lambda L, S_, c_: np.log(P(L) * S_ * (1 + r(L) * c_))
+    hJ = 1e-4; DEL = np.array([-2 * hJ, -hJ, 0., hJ, 2 * hJ]); NJ = 6; pick = np.random.default_rng(15)
+    rep = []; res = []
+    for seed in SEEDS:
+        z = np.load(os.path.join(RUNS, f'{seed}_F.npz')); L0, dr_ = draws(seed, (99, 199)); rep.append(('L0', np.array_equal(L0, z['L0'])))
+        for it in (99, 199):
+            mist, u0 = dr_[it]; L = z[f'pre_update_{it}_L']
+            base, act, al, ta, used = phases(L, mist, u0)
+            rep.append(('dif', max(abs(base - z[f'pre_update_{it}_base']).max(), abs(al - z[f'pre_update_{it}_alone']).max(), abs(ta - z[f'pre_update_{it}_taught']).max())))
+            rep.append(('act', np.array_equal(act, z[f'pre_update_{it}_active']))); rep.append(('used', used))
+            mh = np.rint(L * kr / np.pi); near = abs(L * kr / np.pi - mh) * 0.5 < 0.005; act0 = z[f'pre_update_{it}_active']
+            cand = [pick.permutation(np.where(near[b])[0])[:NJ] if act0[b].any() else np.array([], int) for b in range(BB)]
+            for rr_ in range(NJ):
+                jb = np.array([c_[rr_] if len(c_) > rr_ else -1 for c_ in cand]); sel = np.where(jb >= 0)[0]
+                if len(sel) == 0: continue
+                Lst = mh[sel, jb[sel]] * np.pi / kr; i_, j_ = LINKS[jb[sel], 0], LINKS[jb[sel], 1]; stc = []
+                for dl in DEL:
+                    Lp = L.copy(); Lp[sel, jb[sel]] = Lst + dl; _, actp, alp, tap, usedp = phases(Lp, mist, u0)
+                    a_s, b_s, a_t, b_t = alp[sel, :, i_], alp[sel, :, j_], tap[sel, :, i_], tap[sel, :, j_]
+                    Ss = abs(a_s) ** 2 + abs(b_s) ** 2; St = abs(a_t) ** 2 + abs(b_t) ** 2
+                    stc.append((Ss, 2 * (a_s * b_s.conj()).real / Ss, St, 2 * (a_t * b_t.conj()).real / St, actp[sel], usedp))
+                for n_, b in enumerate(sel):
+                    Lz = Lst[n_]; s0 = [stc[2][k_][n_] for k_ in range(4)]
+                    if np.all(abs(s0[3] - s0[1]) < 1e-14) and np.all(abs(s0[2] - s0[0]) < 1e-14): continue
+                    stq = [[stc[q_][k_][n_] for k_ in range(4)] for q_ in range(5)]
+                    gt_ = [signals(Lz + DEL[q_], *stq[q_]) for q_ in (1, 3)]; gf_ = [signals(Lz + DEL[q_], *s0) for q_ in (1, 3)]
+                    mq = int(round(Lz * kr / np.pi)); uq = ka * Lz; nu = (-1) ** mq; hq = lambda x: 1 / (1 - x / np.cosh(uq))
+                    dls = (lnV_(Lz + hJ, stq[3][0], stq[3][1]) - lnV_(Lz - hJ, stq[1][0], stq[1][1])) / (2 * hJ)
+                    dlt = (lnV_(Lz + hJ, stq[3][2], stq[3][3]) - lnV_(Lz - hJ, stq[1][2], stq[1][3])) / (2 * hJ)
+                    res.append(dict(gate=any(not np.array_equal(stc[q_][4][n_], stc[2][4][n_]) for q_ in range(5)), used=len({stc[q_][5] for q_ in range(5)}) > 1,
+                                    ktot=-(gt_[1] - gt_[0]) / (2 * hJ), kfro=-(gf_[1] - gf_[0]) / (2 * hJ), kcl=K2 * np.mean(hq(nu * s0[3]) - hq(nu * s0[1])),
+                                    dls=dls, dlt=dlt, dfro=(lnV_(Lz + hJ, s0[0], s0[1]) - lnV_(Lz - hJ, s0[0], s0[1])) / (2 * hJ),
+                                    dS=(stq[3][0] - stq[1][0]) / (2 * hJ) / s0[0], dc=(stq[3][1] - stq[1][1]) / (2 * hJ), live=-np.mean(dlt - dls)))
+    print(f" reproduccion de los estados guardados (trayectoria F, 5 semillas, pasos 99 y 199) con el sorteo regenerado: L0 identicas {all(v for k_, v in rep if k_ == 'L0')}; "
+          f"max|dif| de base, libre y ensenado = {max(v for k_, v in rep if k_ == 'dif'):.1e}; compuerta identica en {sum(v for k_, v in rep if k_ == 'act')}/10; "
+          f"pasos de integracion de la base: {sorted({v for k_, v in rep if k_ == 'used'})} (778 = sin parada temprana)")
+    ok = [x for x in res if not x['gate'] and not x['used']]
+    kt, kf_, kc = np.array([x['ktot'] for x in ok]), np.array([x['kfro'] for x in ok]), np.array([x['kcl'] for x in ok]); rel = abs(kt - kf_) / abs(kf_)
+    print(f" {len(res)} cuerdas llevadas exactamente a k_r L = m pi (hasta {NJ} por red, mismo sorteo del paso), plantilla de 5 longitudes con paso {hJ}: "
+          f"cambia la compuerta en {sum(x['gate'] for x in res)}, cambia la parada de la base en {sum(x['used'] for x in res)}")
+    print(f"   kappa con la respuesta de la red frente a kappa congelado, F / V / L: diferencia relativa maxima {', '.join(f'{v:.1e}' for v in rel.max(0))}; mediana {', '.join(f'{v:.0e}' for v in np.median(rel, 0))}")
+    print(f"   kappa congelado de F frente a la formula cerrada |k|^2 <h(x_t) - h(x_s)>: diferencia relativa maxima {np.max(abs(kf_[:, 0] - kc) / abs(kc)):.1e}")
+    q_ = lambda nm: np.abs(np.concatenate([x[nm] for x in ok]))
+    print(f"   la energia NO es estacionaria: |d ln V/dL| total en L*, libre: mediana {np.median(q_('dls')):.3f}, p90 {np.quantile(q_('dls'), .9):.3f}; ensenado: mediana {np.median(q_('dlt')):.3f}, "
+          f"p90 {np.quantile(q_('dlt'), .9):.3f} (por unidad de longitud); con extremos congelados: max {q_('dfro').max():.1e}")
+    print(f"   respuesta de los extremos: |dS/dL|/S mediana {np.median(q_('dS')):.4f}, p90 {np.quantile(q_('dS'), .9):.4f}; |dc/dL| mediana {np.median(q_('dc')):.4f}, p90 {np.quantile(q_('dc'), .9):.4f}")
+    lv = np.array([abs(x['live']) / abs(x['kfro'][0]) for x in ok]) / LAM
+    print(f"   indicativo: una regla con derivadas totales (medida con extremos vivos) no tendria el armonico como cero; desplazamiento equivalente |g_vivo(L*)| / kappa_F: "
+          f"mediana {np.median(lv):.3f} lambda, p90 {np.quantile(lv, .9):.2f} lambda")
+
+if len(sys.argv) > 2:
+    print("\n== K. [v2] Saltos de frecuencia de G1 en el continuo (lectura del JSON; recuentos rehechos desde las notas por red) ==")
+    d1 = json.load(open(sys.argv[2], encoding='utf-8')); pr = d1['protocol']
+    print(f" protocolo: B = {pr['batch']}, {pr['steps_jump']} pasos antes y {pr['steps_jump']} despues, semillas {pr['jump_seed_pre']} y {pr['jump_seed_post']} (una sola tanda)")
+    for e in d1['models']:
+        row = []
+        for part in ('part_c_upward_jump', 'part_b_downward_jump'):
+            for g in ('group_A', 'group_C2', 'group_B1'):
+                sc = e[part][g]['scores']; n_ok = sum(v >= 1 - 1e-12 for v in sc)
+                assert n_ok == e[part][g]['perfect']; row.append(f"{n_ok}/{len(sc)}")
+            row.append(f"{100 * e[part]['group_A']['frac_within_0_01_lam']:.0f}%")
+        print(f"  {e['model']:24s} subida 3,0->3,75: A {row[0]}, C2 {row[1]}, B1 {row[2]}, A a <0,01 lambda {row[3]} | bajada 3,0->2,25: A {row[4]}, C2 {row[5]}, B1 {row[6]}, A a <0,01 lambda {row[7]}")
