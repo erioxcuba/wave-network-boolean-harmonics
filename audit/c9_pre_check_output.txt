@@ -1,0 +1,13 @@
+max|step|<=1.5: {'LL': 1.499999999998598, 'LF': 1.4999999999999658, 'FL': 1.499999999998598, 'FF': 1.4999999999999658}
+exact sign match with sign donor where both donors nonzero: True
+exact magnitude match with magnitude donor where sign donor nonzero: True
+zero sign donor -> zero step: True ; zero magnitude donor -> zero step: True
+note: tanh(10*1e-30)= 1.0000000000000001e-29 ; underflow to exact 0 needs |g|<~1e-308 -> zero steps are measure-zero except exact-zero gradients (inactive nets)
+identity on both-nonzero entries: LF+FL = LL+FF if signs agree, -(LL+FF) if they disagree; max err: 0.0
+
+Step-0 donors on the common G7 initial states (5 seeds x 24 nets x 65 links = 7800):
+ zero dL: 0.000, zero dF: 0.000, both nonzero 1.000
+ sign disagreement among both-nonzero: 0.194
+ mean|dL|=0.2264, mean|dF|=0.4073; saturated(|d|>=1.425): L 0.000, F 0.002
+ mean|step|: LL 0.2264, LF 0.4073, FL 0.2264, FF 0.4073
+ corr(|dL|,|dF|)=0.606
