@@ -1,0 +1,45 @@
+== A. Hashes (la copia de trabajo tiene CRLF; se normaliza a LF como en el indice de git) ==
+ 10/10 hashes coinciden tras normalizar CRLF->LF: True
+
+== B. Emparejamiento, ramas y reglas ==
+ lineas de g7_run.py que contienen 'lam' (la regla de actualizacion no debe usarlas): ['h=np.abs(L[...,None]-ex).min(-1)/net.lam', 'd=np.abs(L-net.lam_damped*.5*np.rint(2*L/net.lam_damped))/net.lam', "'per_net_damped_d':(abs(L-net.lam_damped*.5*np.rint(2*L/net.lam_damped))/net.lam).mean(1)."]
+ ganancia/tope: ['step=1.5*np.tanh(10*g); sat+=int((abs(step)>=1.425).sum())', 'L=np.clip(L_un,14,178)']
+ L0 identico entre reglas dentro de cada semilla: True | digesto del RNG de entrenamiento identico: True | estados del paso 0 (L, base, libre, enseñado, activo) identicos entre las 5 reglas: True
+ diferencia libre-enseñado en ejemplos inactivos (5 instantaneas x 25 corridas): 0.0; maximo registrado por corrida (json): 0.0
+
+== C. Fronteras de cuenca y armonicos: tablas de G7 frente a mis raices exactas ==
+ cuts G7 : [ 28.68   46.576  64.713  82.937 101.201 119.487 137.787 156.094 174.406]
+ cuts mias: [ 28.68   46.576  64.713  82.937 101.201 119.487 137.787 156.094 174.406]
+ max|dif| cuts 1.77e-05 ; extremos G7 vs m*pi/k_r: 5.33e-05
+ cuerdas con cuenca final != inicial (mis fronteras): {'L': 2200, 'P': 3894, 'R': 0, 'F': 1625, 'S': 1592}  (G7 informa L 2200, P 3894, R 0, F 1625, S 1592 de 7800)
+ consistencia de cruces acumulados con la variacion neta de cuenca: violaciones de paridad 0, cruces < |dcuenca| 0 de 39000 cuerdas-corrida; cruces totales de R=0
+ cuerdas con L_final en un tope [14,178]: {'L': 0, 'P': 1, 'R': 0, 'F': 0, 'S': 0}
+
+== D. Reevaluacion independiente de la semilla 60413 (mi integrador, impedancias en L exacto, sin interpolacion) ==
+ L: perfectas mias 9/24 | G7 9/24 | ensayos distintos 0/1536 | redes con distinta puntuacion 0
+ P: perfectas mias 0/24 | G7 0/24 | ensayos distintos 0/1536 | redes con distinta puntuacion 0
+ R: perfectas mias 0/24 | G7 0/24 | ensayos distintos 0/1536 | redes con distinta puntuacion 0
+ F: perfectas mias 23/24 | G7 23/24 | ensayos distintos 0/1536 | redes con distinta puntuacion 0
+ S: perfectas mias 23/24 | G7 23/24 | ensayos distintos 0/1536 | redes con distinta puntuacion 0
+ total: 7680/7680 ensayos identicos
+
+== E. Estadistica pareada recomputada (red = unidad; semillas = bloques) ==
+ perfectas por semilla: {'L': [9, 13, 9, 5, 9], 'P': [0, 0, 0, 0, 0], 'R': [0, 0, 0, 0, 0], 'F': [23, 24, 24, 24, 24], 'S': [23, 23, 23, 24, 23]}  totales: {'L': 45, 'P': 0, 'R': 0, 'F': 119, 'S': 116}
+ F vs L: F-solo 75, otro-solo 1, McNemar exacto p=2.038e-21, Holm(3) p=2.038e-21; dif riesgo +0.6167 IC95 Newcombe (red como unidad) (+0.516,+0.699); dif por semilla [0.583, 0.458, 0.625, 0.792, 0.625]
+ F vs P: F-solo 119, otro-solo 0, McNemar exacto p=3.009e-36, Holm(3) p=9.028e-36; dif riesgo +0.9917 IC95 Newcombe (red como unidad) (+0.943,+0.999); dif por semilla [0.958, 1.0, 1.0, 1.0, 1.0]
+ F vs R: F-solo 119, otro-solo 0, McNemar exacto p=3.009e-36, Holm(3) p=9.028e-36; dif riesgo +0.9917 IC95 Newcombe (red como unidad) (+0.943,+0.999); dif por semilla [0.958, 1.0, 1.0, 1.0, 1.0]
+ F vs S (secundaria): (4,1) p=0.375; dif +0.0250 IC95 (-0.018,+0.075); por semilla [0.0, 0.042, 0.042, 0.0, 0.042]
+ F-L a nivel de BLOQUE (5 semillas): media +0.617, IC95 t(4) (+0.469,+0.765); signo a favor de F en 5/5; p sign-flip exacto bilateral minimo = 0.0625
+ F-P a nivel de BLOQUE (5 semillas): media +0.992, IC95 t(4) (+0.969,+1.015); signo a favor de F en 5/5; p sign-flip exacto bilateral minimo = 0.0625
+ F-R a nivel de BLOQUE (5 semillas): media +0.992, IC95 t(4) (+0.969,+1.015); signo a favor de F en 5/5; p sign-flip exacto bilateral minimo = 0.0625
+ homogeneidad entre semillas (L): chi2(4)=5.69 p=0.224; homogeneidad entre semillas (P): chi2(4)=0.00 p=1.000; homogeneidad entre semillas (R): chi2(4)=0.00 p=1.000; homogeneidad entre semillas (F): chi2(4)=4.03 p=0.401; homogeneidad entre semillas (S): chi2(4)=1.03 p=0.905;
+  (potencia muy baja con 5 bloques: no demuestra independencia entre redes)
+
+== F. Falsador de ponderacion: estados guardados (solo lectura) ==
+ paso 0 (mismos estados para las 5 reglas): fraccion Phi de cuerdas con sign(sum delta) != sign(sum A) por red: mediana 0.200, rango [0.046,0.369]
+ redes que L NO resuelve (75/120) vs resuelve (45/120): Phi mediana 0.200 vs 0.200; AUC (Phi predice fallo de L) = 0.577, Mann-Whitney unilateral p=0.080
+ signo de la suma lineal != signo del ejemplo dominante (peso |A_e|) en 0.239 de las cuerdas; mediana de |g_F|/|g_L| por semilla: [1.85, 1.76, 1.84, 1.92, 1.76]
+ iteracion  49 (estados de L): Phi mediana fallos 0.215 vs exitos 0.200; AUC 0.533; p=0.274
+ iteracion  99 (estados de L): Phi mediana fallos 0.231 vs exitos 0.200; AUC 0.637; p=0.006
+ iteracion 199 (estados de L): Phi mediana fallos 0.246 vs exitos 0.246; AUC 0.563; p=0.126
+ iteracion 499 (estados de L): Phi mediana fallos 0.277 vs exitos 0.246; AUC 0.602; p=0.031
