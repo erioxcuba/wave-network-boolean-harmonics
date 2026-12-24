@@ -1,0 +1,79 @@
+k = 0.171437 - 0.008444 i ; lambda_d = 2pi/k_r = 36.65001 ; |k|^2 = 0.029462
+
+== A. Energia: forma cerrada frente a cuadratura directa de (T/4)A^2 int |y'|^2 ==
+ 200 casos al azar: error relativo maximo 2.6e-14; Im(integral cruzada)/|.| maximo 1.0e-12 (R es real)
+ P > |R| en toda la malla: True; max|r| = 0.9881 (<1 por el amortiguamiento)
+
+== B. Puntos estacionarios (50 digitos) ==
+ en k_r L = m pi (m=1..9): max|P'|/P = 4.74e-50, max|R'|/P = 4.74e-50, max|r'| = 2.45e-51
+ en la longitud de onda SIN amortiguar (m=2,3): r' = ['0.000473', '-0.000671'] (no se anula: el armonico es el del numero de onda amortiguado)
+ en k_r L = (m+1/2) pi: max|P'|/P = 4.61e-51, pero min|R'|/P = 0.086 y min|r'| = 0.086
+ ceros de P' en [14,178], en unidades de pi/k_r: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5]
+ ceros de R': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
+ ceros de r': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
+ -> P', R' y r' solo coinciden en los enteros (armonicos). P' tambien se anula en los semienteros (antiresonancias).
+
+== C. Segundas derivadas en el armonico: formulas cerradas frente a derivacion numerica (50 digitos) ==
+ P''/P = -2|k|^2/sinh^2 u ; r'' = nu|k|^2/cosh u ; r* = -nu/cosh u ; R'' = P nu (|k|^2/cosh u) Lambda ; c_crit = -P''/(nu R'') = 2cosh u/(1+cosh^2 u): error relativo maximo 3.86e-17
+  m    L_m      r*       c_crit     Lambda_m   Gamma_m
+  1   18.325  +0.9881  0.999929     83.86    83.85
+  2   36.650  -0.9539  0.998890     21.23    21.20
+  3   54.975  +0.9011  0.994607      9.64     9.59
+  4   73.300  -0.8349  0.983936      5.60     5.51
+  5   91.625  +0.7607  0.963730      3.75     3.61
+  6  109.950  -0.6836  0.931763      2.75     2.57
+  7  128.275  +0.6074  0.887414      2.17     1.93
+  8  146.600  -0.5350  0.831866      1.80     1.50
+  9  164.925  +0.4679  0.767759      1.56     1.20
+
+== D. Estabilidad local de cada regla en el armonico (x = (-1)^m c; kappa > 0 = restaura) ==
+ 60 estados al azar (1-4 ejemplos, m=1..9): las 5 formulas cerradas de kappa coinciden con -dg/dL numerico; error relativo maximo 3.86e-17
+ forma 'energia' del coeficiente de V: kappa_V = (P''/P)<dV> + P r''<d(Sc)>, con P''/P = -2|k|^2/sinh^2 u < 0: error relativo maximo 1.98e-50
+ estados que dependen de L: en el armonico, max|kappa_total - kappa_congelado|/|kappa| = 6.59e-50 (exacto: r'(L*)=P'(L*)=R'(L*)=0 anula el termino de respuesta)
+ a 3 unidades del armonico: dg/dL total frente a congelada: conV 0.02322 vs 0.0367; conLnV 0.005839 vs -0.005357 (difieren fuera del armonico)
+
+== E. V frente a ln V: mismo signo o no ==
+ m=1: relajacion de un estado, signo V == signo lnV: 1.0000; contraste 1 ejemplo con dS=0: 1.0000; 1 ejemplo con dS!=0 (sd 15%): 0.945; 4 ejemplos con dS=0: V/lnV 0.770, L/lnV 0.802
+ m=2: relajacion de un estado, signo V == signo lnV: 1.0000; contraste 1 ejemplo con dS=0: 1.0000; 1 ejemplo con dS!=0 (sd 15%): 0.945; 4 ejemplos con dS=0: V/lnV 0.777, L/lnV 0.808
+ m=5: relajacion de un estado, signo V == signo lnV: 1.0000; contraste 1 ejemplo con dS=0: 1.0000; 1 ejemplo con dS!=0 (sd 15%): 0.947; 4 ejemplos con dS=0: V/lnV 0.818, L/lnV 0.861
+ contraejemplo exacto (m=2, un ejemplo): S_s=1, x_s=0, S_t=1.2, x_t=0.1 -> kappa_V=-2.121e-02 (repele), kappa_lnV=+3.107e-03 (atrae), kappa_L=+2.811e-03 (atrae)
+
+== F. Rectificacion de fluctuaciones: condicional, con contraejemplos exactos (m=2, x0=0.3, d=0.4) ==
+ (a) libre fijo, ensenado = libre +/- d: E[dx]=-0.00, E[dx^2]=0.16; L: neutral; lnV: E[h(x_t)-h(x_s)] = +0.5605 -> restaura
+ (b) ensenado fijo, libre = ensenado +/- d: E[dx]=+0.00, E[dx^2]=0.16; L: neutral; lnV: E[h(x_t)-h(x_s)] = -0.5605 -> repele
+ (c) intercambiables: E[dx]=+0.00, E[dx^2]=0.64; L: neutral; lnV: E[h(x_t)-h(x_s)] = +0.0000 -> neutral
+ (a) y (b) tienen los mismos momentos de dx (media 0, E[dx^2]=0,16) y efecto de signo opuesto; (c) tiene E[dx^2] cuatro veces mayor y efecto nulo.
+ El signo lo decide que estado esta mas disperso (orden convexo de x_t frente a x_s), no E[dx^2].
+
+== G. Ruido multiplicativo: el armonico es punto fijo para cada realizacion (r'(L*)=0) ==
+ multiplicador 1 +/- 0.1 con media cero (sin deriva media): exponente de Lyapunov -0.0050 por paso -> factor tras 500 pasos 8.1e-02 (convergencia casi segura)
+ multiplicador 1 +/- 0.3 con media cero (sin deriva media): exponente de Lyapunov -0.0472 por paso -> factor tras 500 pasos 5.8e-11 (convergencia casi segura)
+ multiplicador 1 +/- 0.6 con media cero (sin deriva media): exponente de Lyapunov -0.2231 por paso -> factor tras 500 pasos 3.5e-49 (convergencia casi segura)
+ Condicion local correcta para el mapa estocastico: E ln|1 - 15 kappa_n| < 0 (no solo E[kappa] > 0).
+
+== H. Contraejemplo de juguete (1 cuerda, sin red): g = -r'(L) * xi con xi de media cero ==
+ xi ~ N(0,0.1): 11.0% de cuerdas a <0,01 lambda tras 500 pasos (al azar: 4%), distancia media 0.0924 lambda; fraccion impar entre las cuantizadas 0.40
+ xi ~ N(0,0.3): 64.3% de cuerdas a <0,01 lambda tras 500 pasos (al azar: 4%), distancia media 0.0274 lambda; fraccion impar entre las cuantizadas 0.48
+ xi ~ N(-0.05,0.3) (sesgo medio constante): 96.4% a <0,01 lambda; fraccion impar 1.00 -> un sesgo de signo fijo selecciona una paridad (restaura las impares, repele las pares)
+ xi con deriva media repulsiva en todos los armonicos (0,05) y ruido 0,3: 0.4% a <0,01 lambda, distancia media 0.1911 lambda
+ igual con deriva repulsiva debil (0,01): 39.1% a <0,01 lambda (el ruido multiplicativo puede vencer una deriva media desfavorable)
+
+== I. Contrafactual en el mismo estado (G7, solo lectura): cuerdas ya en un armonico, ejemplos con maestro ==
+ estados de la trayectoria F (pasos (99, 199)), 10583 cuerdas en armonico con senal: restauran V 51.1%, lnV 72.7%, L 60.3%, relajacion de V 0.0%; sobrepaso (15 kappa > 2): V 0.00%, lnV 1.69%
+   V sin el termino de amplitud (solo S_media*dx): restaura 59.7%; ejemplos activos con dS>0: 81.8%, con dV>0: 43.4%
+   15*kappa_V = termino de energia (P''/P)<dV> -0.0730 + termino de correlacion +0.0053 (medias)
+   15*kappa lnV: media +0.3152, desv. tip. 0.5609; E ln|1-15k| = -0.3295 (solo la parte de ruido: -0.0104)
+   15*kappa L: media +0.0071, desv. tip. 0.0369; E ln|1-15k| = -0.0079 (solo la parte de ruido: -0.0007)
+   15*kappa V: media -0.0677, desv. tip. 0.2847; E ln|1-15k| = +0.0379 (solo la parte de ruido: -0.0313)
+ estados de la trayectoria S (pasos (99, 199)), 10347 cuerdas en armonico con senal: restauran V 51.8%, lnV 71.7%, L 60.2%, relajacion de V 0.0%; sobrepaso (15 kappa > 2): V 0.00%, lnV 1.63%
+   V sin el termino de amplitud (solo S_media*dx): restaura 59.6%; ejemplos activos con dS>0: 81.2%, con dV>0: 43.0%
+   15*kappa_V = termino de energia (P''/P)<dV> -0.0717 + termino de correlacion +0.0047 (medias)
+   15*kappa lnV: media +0.2978, desv. tip. 0.5377; E ln|1-15k| = -0.3095 (solo la parte de ruido: -0.0090)
+   15*kappa L: media +0.0065, desv. tip. 0.0355; E ln|1-15k| = -0.0072 (solo la parte de ruido: -0.0006)
+   15*kappa V: media -0.0669, desv. tip. 0.2877; E ln|1-15k| = +0.0381 (solo la parte de ruido: -0.0298)
+ estados de la trayectoria L (pasos (199, 499)), 6918 cuerdas en armonico con senal: restauran V 48.3%, lnV 82.7%, L 67.8%, relajacion de V 0.0%; sobrepaso (15 kappa > 2): V 0.00%, lnV 3.74%
+   V sin el termino de amplitud (solo S_media*dx): restaura 66.2%; ejemplos activos con dS>0: 84.6%, con dV>0: 44.8%
+   15*kappa_V = termino de energia (P''/P)<dV> -0.0715 + termino de correlacion +0.0125 (medias)
+   15*kappa lnV: media +0.4423, desv. tip. 0.6780; E ln|1-15k| = -0.4401 (solo la parte de ruido: -0.0136)
+   15*kappa L: media +0.0171, desv. tip. 0.0502; E ln|1-15k| = -0.0186 (solo la parte de ruido: -0.0013)
+   15*kappa V: media -0.0590, desv. tip. 0.2847; E ln|1-15k| = +0.0250 (solo la parte de ruido: -0.0359)
