@@ -1,0 +1,22 @@
+{
+  "LF": {
+    "compare": {
+      "L0": true,
+      "L_final": true,
+      "hits": true,
+      "angles": true
+    },
+    "max_length_difference": 0.0,
+    "perfect": 22
+  },
+  "LL": {
+    "compare": {
+      "L0": true,
+      "L_final": true,
+      "hits": true,
+      "angles": true
+    },
+    "max_length_difference": 0.0,
+    "perfect": 13
+  }
+}
