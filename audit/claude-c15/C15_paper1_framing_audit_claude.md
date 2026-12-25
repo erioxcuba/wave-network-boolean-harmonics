@@ -1,8 +1,8 @@
-# C15 — Auditoría adversarial del planteamiento del primer artículo (versión 2)
+# C15 — Auditoría adversarial del planteamiento del primer artículo (versión 2.1)
 
 Para el autor, CG y Gemini, antes de redactar el artículo 1.
 
-Esta versión corrige la primera tras las observaciones de CG y su auditoría independiente (`audit/cg-stability`). La versión 1 queda en el historial de la rama. El §9 registra cada cambio con su motivo.
+La versión 2 corrigió la primera tras las observaciones de CG y su auditoría independiente (`audit/cg-stability`); el §9 registra esos cambios. La versión 2.1 es una fe de erratas de la 2: eliminar el término de energía no basta para que una regla concentre las longitudes, como afirmaba mi predicción P3 (§1.5). El §10 registra cada cambio. Las versiones anteriores quedan en el historial de la rama.
 
 **Material revisado.**
 - El planteamiento revisado de CG: título, pregunta, objetivo e hipótesis.
@@ -12,9 +12,9 @@ Esta versión corrige la primera tras las observaciones de CG y su auditoría in
 - La auditoría de CG en `audit/cg-stability` (commit `a6c00f4`).
 - Mis auditorías C1–C13.
 
-**Comprobaciones.** Están en `c15_math_check.py`, con la salida en `c15_math_check_output.txt`.
+**Comprobaciones.** Están en `c15_math_check.py`, con la salida en `c15_math_check_output.txt`. La versión 2.1 añade `c15b_own_rule_kappa.py`, con la salida en `c15b_own_rule_kappa_output.txt`.
 - No he entrenado nada y ninguna longitud se actualiza.
-- Las secciones I y J leen los estados guardados de G7.
+- Las secciones I y J leen los estados guardados de G7. `c15b_own_rule_kappa.py` también.
 - La sección J vuelve a integrar redes de G7 con mi copia de las ecuaciones del modelo y el sorteo aleatorio original de ese paso, regenerado desde la semilla. Antes comprueba que así se reproducen los estados guardados (error ≤ 5·10⁻¹⁴).
 - La sección H es un mapa de juguete de una sola cuerda, sin red.
 
@@ -41,8 +41,14 @@ Esta versión corrige la primera tras las observaciones de CG y su auditoría in
      - En estados de las trayectorias F, S, L y R, el coeficiente medio de V es negativo.
      - En estados de la trayectoria P es positivo: V restaura en el 80 % de las cuerdas, más que ln V (70 %).
    - Cuerda a cuerda, el signo del coeficiente de V coincide con el contrario del cambio medio de energía en el 95–97 % de los casos (§1.3).
-4. **El planteamiento revisado de CG es casi publicable.** El título, la pregunta y el objetivo sirven con ajustes pequeños. La hipótesis, tal como está escrita, no se puede refutar. Propongo una versión refutable con tres predicciones; las tres se cumplen con los datos existentes, pero son retrodicciones (§1.5).
-5. **No hace falta ningún experimento nuevo.** Sigue habiendo un hueco: V y P constante en el continuo solo tienen la semilla 42, y los saltos de frecuencia, una tanda de 24 redes. Basta con declararlo.
+   - **(v2.1)** Que eliminar el término de energía baste para concentrar las longitudes. La regla P de G7 no lo tiene, su coeficiente medio en sus propios estados es negativo y concentra solo el 21 % (§1.5).
+4. **El planteamiento revisado de CG es casi publicable.** El título, la pregunta y el objetivo sirven con ajustes pequeños. La hipótesis, tal como está escrita, no se puede refutar. Propongo una versión refutable con tres predicciones (§1.5).
+   - La v2.1 corrige la tercera, que era falsa como afirmación general (§10).
+   - Con la corrección, las tres se cumplen a grandes rasgos. Son retrodicciones.
+5. **No hace falta ningún experimento nuevo.** Sigue habiendo huecos, y basta con declararlos:
+   - V y P constante en el continuo solo tienen la semilla 42.
+   - Los saltos de frecuencia, una tanda de 24 redes.
+   - **(v2.1)** No hay estados guardados de la corrida de V, así que su coeficiente solo se conoce en estados de otras reglas.
 
 ## 1. Respuesta a las observaciones de CG
 
@@ -196,7 +202,10 @@ Lo verifiqué en el JSON de G1. Los recuentos los rehice desde las notas de cada
 **Título:** *Stability of Harmonic String Lengths under Energy and Log-Energy Contrast.*
 - Es correcto y nombra el objeto real.
 - Falta el sistema. Propongo añadir "… in Wave-Coupled Oscillator Networks".
-- Advertencia: el título contrapone V y ln V. El texto debe decir que lo decisivo es si queda o no el término de energía, y que S y P constante también lo eliminan.
+- Advertencia (corregida en la v2.1): el título contrapone V y ln V. El texto debe decir que el logaritmo hace dos cosas:
+  - elimina el término de energía;
+  - hace que la correlación de los extremos entre a través de h, creciente y convexa, en lugar de linealmente.
+- Lo primero explica el fallo de V, pero no basta para explicar el éxito de ln V. S, P constante y las reglas P y L de G7 también eliminan el término de energía.
 
 **Pregunta:** "¿Por qué dos reglas de adaptación contrastiva que comparten los mismos puntos estacionarios armónicos producen diferentes patrones de organización de las longitudes?"
 - Hay que acotar "comparten": en el continuo, con derivadas a extremos congelados (§1.1).
@@ -217,31 +226,56 @@ No es suficientemente específica ni refutable:
 1. **La primera mitad es una identidad.** Cualquier cambio de la regla cambia las segundas derivadas. No puede fallar.
 2. **"Puede favorecer… bajo condiciones…" es una afirmación de existencia.** Basta un ejemplo para que sea verdadera, y ya lo hay (§1.3). Ningún dato la refuta. Además, también existen condiciones en que favorece a V.
 3. **No dice qué término cambia** ni con qué signo.
-4. **No separa el logaritmo de la eliminación del término de energía.** S y P constante también lo eliminan.
+4. **No separa el logaritmo de la eliminación del término de energía.** S y P constante también lo eliminan, y también las reglas P y L de G7, que concentran menos (v2.1).
 5. **No dice qué es "estabilidad":** el signo de κ, |μ| < 1, o E ln|μ| < 0.
 
-**Propuesta refutable.**
+**Propuesta refutable (corregida en la v2.1; §10).**
 
 > **Resultado exacto (no es hipótesis).** En el continuo con extremos congelados, en k_r L = mπ:
 > κ_V = (P″/P)·⟨ΔV⟩ + P·r″·⟨Δ(S c)⟩, con P″/P = −2|k|²/sinh²u < 0, y κ_lnV = |k|²·⟨h(x_t) − h(x_s)⟩.
-> La regla de V contiene un término proporcional al cambio medio de energía; la de ln V no.
+> El logaritmo hace dos cosas. Elimina el término proporcional al cambio medio de energía. Y hace que la correlación de los extremos entre a través de h, creciente y convexa, en lugar de linealmente.
 >
-> **Hipótesis.** En los estados que visita el entrenamiento, ese término decide el signo del coeficiente de V, y por eso V no mantiene los armónicos cuando el maestro sube la energía de las cuerdas.
+> **Hipótesis (dos partes).**
+> - (a) En los estados que visita el entrenamiento, el término de energía decide el signo del coeficiente de V. Por eso V no mantiene los armónicos donde el maestro sube la energía de las cuerdas.
+> - (b) Eliminar ese término no basta. Una regla concentra las longitudes si su coeficiente, en los estados que ella misma visita, devuelve las cuerdas al armónico. En ln V lo hace en la mayoría.
 >
 > **Predicciones comprobables con los datos existentes, y qué las refutaría.**
-> (P1) Cuerda a cuerda, signo(κ_V) = −signo(⟨ΔV⟩) en la gran mayoría de los casos. La refutaría una coincidencia cercana al azar.
-> (P2) En las trayectorias donde las subidas de energía pesan más que las bajadas, E[κ_V] < 0 < E[κ_lnV]; donde el maestro baja la energía, V restaura. La refutaría E[κ_V] ≥ 0 con subidas dominantes.
-> (P3) Las reglas sin término de energía (ln V, S, P constante) concentran las longitudes y V no. La refutaría una de ellas sin concentración, o V concentrando.
+> - (P1) Cuerda a cuerda, signo(κ_V) = −signo(⟨ΔV⟩) en la gran mayoría de los casos. La refutaría una coincidencia cercana al azar.
+> - (P2) En las trayectorias donde las subidas de energía pesan más que las bajadas, E[κ_V] < 0 < E[κ_lnV]; donde el maestro baja la energía, V restaura. La refutaría E[κ_V] ≥ 0 con subidas dominantes.
+> - (P3, v2.1) La concentración de cada regla sigue al signo de su coeficiente medio en sus propios estados, tenga o no término de energía. La refutaría una regla con coeficiente propio claramente positivo que no concentre, o una con coeficiente negativo que sí.
+>
+> La P3 de la v2 decía: "Las reglas sin término de energía (ln V, S, P constante) concentran las longitudes y V no". Como afirmación general es falsa: la regla P de G7 no tiene término de energía y concentra el 21 %.
 
 **Estado.**
-- (P1) se cumple: 95–97 % [N, PH].
+- (P1) se cumple: 95–97 % [N, PH]. Salvedad (v2.1): κ_V se calculó en estados de otras reglas. No hay estados guardados de la trayectoria de V.
 - (P2) se cumple: F, S, L y R frente a P [N, PH].
-- (P3) se cumple [R]:
-  - S: 99,3 % a < 0,01 λ (G7);
-  - P constante: 0,014 λ, solo semilla 42;
-  - ln V: 98,6 % (G7, regla F);
-  - V: 20–34 % según el control, y 0/24.
-- Las tres son retrodicciones, formuladas después de ver los datos. Hay que decirlo. Una prueba prospectiva necesitaría corridas nuevas, que no propongo.
+- (P3, v2.1) se cumple a grandes rasgos en las cinco reglas de G7 [N, PH]. Ninguna de las cinco tiene término de energía. La tabla da el coeficiente de cada regla en los estados que ella misma visitó, con la selección de CG (paso 499, < 0,01 λ_d), calculado con `c15b_own_rule_kappa.py`:
+
+| Regla de G7 | 15κ propio medio | % κ > 0 | XOR | % a < 0,01 λ | Distancia media / λ |
+|---|---|---|---|---|---|
+| S | +0,371 | 68,4 | 116/120 | 99,32 | 0,0006 |
+| F (ln V) | +0,299 | 72,5 | 119/120 | 98,56 | 0,0013 |
+| R (solo A₂) | +0,664 | 100 | 0/120 | 95,23 | 0,0012 |
+| L | +0,013 | 67,3 | 45/120 | 64,62 | 0,0217 |
+| **P (solo A₁)** | **−0,092** | **54,8** | **0/120** | **20,96** | **0,1455** |
+
+  - Coeficiente positivo y grande: 95–99 % de las cuerdas concentradas. Casi nulo: 65 %. Negativo: 21 %.
+  - Dentro del primer grupo el orden no coincide: R tiene el mayor coeficiente y concentra algo menos.
+  - En los estados de P, todas las demás formas de regla restaurarían: V en el 80 % de las cuerdas, ln V en el 70 %, R en el 100 %. Solo P repele.
+  - Con mi selección (pasos 99 y 199, < 0,005 λ) los signos son los mismos.
+  - Para V no se puede comprobar: los controles del continuo no guardan estados.
+- Los controles del continuo (semilla 42, desde cero) separan las dos partes [R]:
+
+| Regla | Qué cambia respecto a V | XOR | Distancia media / λ |
+|---|---|---|---|
+| V | — | 0/24 | 0,124 |
+| P constante, conservando S | sin el término de energía | 7/24 | 0,014 |
+| P constante, S = 1 (la misma señal que L de G7) | además, sin la amplitud | 7/24 | 0,024 |
+| ln V | sin el término de energía y con h | 23/24 | 0,0023 |
+
+  - V concentra el 19,6–33,3 % de las cuerdas, según el control. La v2 decía 20–34 %.
+  - Estas ablaciones cambian también el tamaño de los pasos y la tasa de intervención (lo advierte CG), así que no aíslan cada efecto.
+- Las tres predicciones son retrodicciones, formuladas después de ver los datos. Hay que decirlo. Una prueba prospectiva necesitaría corridas nuevas, que no propongo.
 
 ## 2. Registro de afirmaciones matemáticas M1–M8 (actualizado)
 
@@ -324,13 +358,14 @@ Es decir, solo con enganche casi perfecto.
 - **Lo exacto.**
   - Con extremos congelados, el contraste de ln V no depende ni de S ni de P(L). Sí depende de las amplitudes a través de c (CG).
   - κ_V tiene el término de energía (P″/P)⟨ΔV⟩ y κ_lnV no [D].
+  - En κ_V la correlación entra linealmente, a través de ⟨Δ(S c)⟩. En κ_lnV entra a través de h, creciente y convexa [D] (v2.1).
 - **Signo de V frente a ln V.**
   - Con un ejemplo y ΔS = 0 coinciden siempre.
   - Con ΔS ≠ 0, o con varios ejemplos, pueden discrepar en los dos sentidos: 18–23 % con 4 ejemplos al azar.
 - **En G7:** ver la tabla del §1.3. Depende de la trayectoria: V restaura en promedio en los estados de P.
 - **Formulación permitida.**
-  - "La regla de V incluye un término proporcional al cambio medio de energía. En el armónico ese término repele cuando el maestro sube la energía y restaura cuando la baja. El logaritmo lo elimina."
-  - No escribir que el logaritmo es necesario, ni que V siempre repele.
+  - "La regla de V incluye un término proporcional al cambio medio de energía. En el armónico ese término repele cuando el maestro sube la energía y restaura cuando la baja. El logaritmo lo elimina. Eliminarlo no basta para concentrar: lo que queda debe restaurar en los estados que visita la regla."
+  - No escribir que el logaritmo es necesario, ni que V siempre repele, ni que basta con quitar el término de energía (la regla P de G7 no lo tiene y concentra el 21 %; v2.1).
 
 ### M6. Fluctuaciones: condición exacta de deriva media [D, N]
 
@@ -341,7 +376,10 @@ Es decir, solo con enganche casi perfecto.
   - CG obtiene lo mismo con ±0,3: +0,0026, −0,0026 y 0.
 - La fórmula de segundo orden de la v1 (§3.3) solo vale en el caso (a).
 - La "clase atractora" de G5 se calculó en un solo escenario: c libre = 0, c con maestro = ±0,7, S_t = 1,5, S_s = 1 [R].
-- El reparto A₁ + A₂ depende de la referencia. En G7, P (solo A₁) dio 0/120 y R (solo A₂) cuantizó el 95 % y dio 0/120.
+- El reparto A₁ + A₂ depende de la referencia.
+  - En G7, P (solo A₁) dio 0/120 y concentró solo el 21 %, con coeficiente medio negativo en sus propios estados (v2.1, §1.5).
+  - R (solo A₂) concentró el 95 % y dio 0/120.
+  - Con la referencia del estado libre, el coeficiente de R es ≥ 0 en todo estado: κ_R = (|k|²/cosh²u)·⟨(c_t − c_s)²/[(1 + rc_s)²(1 + rc_t)]⟩ [D, N] (v2.1).
 
 ### M7. Ruido multiplicativo [D, N]
 
@@ -377,6 +415,8 @@ Es decir, solo con enganche casi perfecto.
 | Medida física de la derivada congelada | Sonda realizable | No demostrada |
 | Red con 2 osciladores intermedios (C14) | Auditoría | No auditada |
 | Desplazamiento de los mínimos de 003 en la red viva | Respuesta de la red | No calculado |
+| Coeficiente de V en sus propios estados (v2.1) | Estados guardados de la trayectoria de V | No existen: los controles del continuo solo guardan resúmenes. Toda la evidencia sobre V es contrafactual (estados de otras reglas) |
+| La concentración sigue al coeficiente propio (P3, v2.1) | Muestra sin sesgo y un criterio de estabilidad en el tiempo | Post hoc y transversal. En P solo se miden las cuerdas que ya están en un armónico. La media de ln\|μ\| no ordena bien P y L (−0,117 frente a −0,014) |
 
 ## 4. Cambios necesarios en el esquema
 
@@ -403,6 +443,7 @@ Es decir, solo con enganche casi perfecto.
   - Robustez de V (G3, G5).
   - P constante.
   - Tabla de coeficientes por trayectoria (§1.3), con el caso P.
+  - Coeficiente propio de cada regla de G7 frente a su concentración, y la regla P como prueba de que eliminar el término de energía no basta (§1.5, v2.1).
 - **4.3 Controles.**
   - Objetivos aleatorios, BPTT.
   - Relajación con uno y varios patrones, explicada con c_crit.
@@ -419,7 +460,7 @@ Es decir, solo con enganche casi perfecto.
 | 1 | "P′ ≠ 0 en L\*" (v1 §3.4) | Falso: P′ = R′ = 0 exactos. V falla por estabilidad | Corregir y añadir una fe de erratas a la v1 |
 | 2 | "Dos mecanismos" (v1) | El reparto depende de la referencia; P y R de G7: 0/120 | Eliminar; usar κ_lnV exacto |
 | 3 | "El segundo momento estabiliza en todo m" (v1 §3.3) | Condicional: contraejemplo (b) de M6 | Condición de dispersión |
-| 4 | "La organización armónica es propiedad de ln V" (v1 §4.1) | También concentran L (64,6 %), S (99,3 %), R (95,2 %), P constante | "Propia de las reglas sin término de energía; la más fuerte con ln V" |
+| 4 | "La organización armónica es propiedad de ln V" (v1 §4.1) | También concentran S (99,3 %), R (95,2 %), L (64,6 %) y P constante. La regla P de G7, también sin término de energía, solo el 21 % | "Aparece cuando el coeficiente de la regla restaura en los estados que visita; la más fuerte con S y ln V" (corregido en la v2.1) |
 | 5 | "El logaritmo" como causa | S, sin logaritmo: 116/120 | "Suficiente, no necesario" |
 | 6 | "V repele los armónicos" (versión 1 de C15, en promedio) | En los estados de P, V restaura (80 %) | Condicionar al signo de ⟨ΔV⟩ (§1.3) |
 | 7 | Explicar XOR por la estabilidad | G8: el tamaño del paso pesa más que la dirección. C13: afinación. 15κ medio de ln V 26–46 veces el de L | No atribuir el aprendizaje a la estabilidad |
@@ -438,7 +479,7 @@ Es legítima si se cumplen cinco condiciones:
 4. **No contar dos veces las mismas simulaciones.** G7 aparece como un único conjunto de datos.
 5. **Mismo modelo y versión del código.** Referencias cruzadas y fe de erratas de la v1.
 
-La aportación del artículo 1 es un caso de estudio exacto: puntos fijos comunes, coeficientes cerrados, el término de energía con su signo, y la disociación entre cuantización y aprendizaje. La novedad es modesta (C2: PIVOT) y suficiente para una nota técnica.
+La aportación del artículo 1 es un caso de estudio exacto: puntos fijos comunes, coeficientes cerrados, el término de energía con su signo, por qué eliminarlo no basta, y la disociación entre cuantización y aprendizaje. La novedad es modesta (C2: PIVOT) y suficiente para una nota técnica.
 
 ## 7. Resumen de las comprobaciones
 
@@ -458,10 +499,18 @@ La aportación del artículo 1 es un caso de estudio exacto: puntos fijos comune
 | Saltos de G1 desde las notas por red | coinciden con el informe de G1 |
 | Rectificación: (a), (b), (c) | +0,56; −0,56; 0 |
 | Ruido multiplicativo, juguete | 11–64 % a < 0,01 λ sin deriva (al azar, 4 %) |
+| (v2.1) Señal guardada de cada regla de G7 frente a su fórmula | signo correcto en el 100 % de las cuerdas a ≥ 10⁻⁵ λ del armónico; error relativo mediano 1·10⁻⁴–2·10⁻². Más cerca domina el desfase de las tablas |
+| (v2.1) κ_P + κ_R = κ_F y κ_R ≥ 0, cuerda a cuerda | se cumplen en todas |
+| (v2.1) Coeficiente propio medio frente a concentración, 5 reglas de G7 | orden compatible a grandes rasgos; P: 15κ = −0,092 y 21 % |
+| (v2.1) Cifras de V y P constante en los controles del continuo | V: 19,6–33,3 % a < 0,01 λ (la v2 decía 20–34 %). "P constante, S = 1" es la misma señal que L de G7 |
 
 ## 8. Errores propios y límites
 
 **Errores propios.**
+- **Versión 2 de C15** (corregidos en la 2.1; §10).
+  - Formulé P3 como "las reglas sin término de energía concentran". Lo comprobé con tres reglas que concentran (ln V, S, P constante) y no miré P ni L de G7, que tampoco tienen ese término. P concentra el 21 %.
+  - Por lo mismo, escribí en el §1.5 que "lo decisivo es si queda o no el término de energía", y en la fila 4 del §5, "propia de las reglas sin término de energía".
+  - Di "20–34 %" para V; las fuentes dan 19,6–33,3 %.
 - **Versión 1 de C15.**
   - Afirmé que el salto descendente no se había estudiado en el continuo. No leí la parte B de G1.
   - Escribí "derivada total = derivada congelada" sin decir que se refería a la pendiente de la regla, no a la energía.
@@ -476,6 +525,7 @@ La aportación del artículo 1 es un caso de estudio exacto: puntos fijos comune
 - Las cifras [R] las he comprobado en su fuente, pero no las he recalculado.
 - El análisis en el mismo estado es post hoc y transversal (§1.3).
 - La prueba de la sección J solo cubre la trayectoria F en los pasos 99 y 199.
+- El coeficiente propio de cada regla (v2.1) se mide solo en las cuerdas que ya están en un armónico. Para P, que concentra poco, es una muestra sesgada.
 - El juguete es de una cuerda, con ruido independiente de L.
 - No he comprobado el modelo discreto, la cuerda no lineal 2D ni la red viva de 003.
 
@@ -493,3 +543,31 @@ La aportación del artículo 1 es un caso de estudio exacto: puntos fijos comune
 | — | — | Nuevo §3: afirmaciones con condiciones no verificadas | Entregable de CG |
 | M1, M8 | Cuerda 2D "66,7 % cerca de las resonancias"; "sondas con extremos libres 9/24 y 0/24" | 66,7 % en conjunto; 9/24 la sonda mecánica, 0/24 los observables alternativos | Revisión propia de las fuentes |
 | Script | Secciones A–I | Añade D (energía), D2 (relajaciones y 003), E (contraejemplos de CG), I (tabla de signos, multiplicadores, dos pasos, por semilla, selección de CG), J (redes reales) y K (G1). Las 79 líneas de salida de la v1 se reproducen sin cambios | Puntos 1–4 |
+
+## 10. Fe de erratas: cambios de la versión 2 a la 2.1
+
+**Cómo se encontró.** Revisaba el planteamiento definitivo de CG, posterior a la v2. Su hipótesis atribuye la diferencia entre V y ln V a que el logaritmo elimina el término de energía. Para ponerla a prueba miré las cinco reglas de G7, ninguna de las cuales tiene ese término. El G7_REPORT ya daba la clave: la regla P concentra el 20,96 % de las cuerdas, con distancia media 0,145 λ, peor que V. Mi P3 de la v2 tenía el mismo fallo.
+
+**Qué cambia.**
+
+| Sección | Qué decía la v2 | Qué dice la v2.1 | Motivo |
+|---|---|---|---|
+| §1.5, P3 | "Las reglas sin término de energía (ln V, S, P constante) concentran las longitudes y V no" | La concentración de cada regla sigue al signo de su coeficiente medio en sus propios estados, tenga o no término de energía | La regla P de G7 no tiene término de energía y concentra el 21 % (error mío) |
+| §1.5, hipótesis | Una parte: el término de energía decide el signo de κ_V | Dos partes: además, eliminarlo no basta | Lo mismo |
+| §1.5, título | "Lo decisivo es si queda o no el término de energía" | El logaritmo hace dos cosas. La primera explica el fallo de V; no basta para explicar el éxito de ln V | Lo mismo |
+| §1.5, estado de P3 | "V: 20–34 % según el control" | 19,6–33,3 % | Redondeo mal hecho. Comprobado en `CONTINUUM_CONTROLS.md` y `CONTINUUM_MECHANISM_CONTROLS.md` |
+| §5, fila 4 | "Propia de las reglas sin término de energía; la más fuerte con ln V" | "Aparece cuando el coeficiente de la regla restaura en los estados que visita; la más fuerte con S y ln V" | La regla P de G7 |
+| §0, §3, M5, M6, §4, §6, §7, §8 | — | Añadidos que reflejan lo anterior. Se añade también que no hay estados guardados de la trayectoria de V | — |
+| Scripts | `c15_math_check.py` | Sin cambios; su salida es la misma. Nuevo `c15b_own_rule_kappa.py` con su salida | Comprobación de la P3 corregida |
+
+**Qué no cambia.**
+- Los resultados exactos (M1–M3).
+- P1 y P2, y todas las cifras de los §1.1–1.4.
+- El veredicto: CORREGIR ANTES DE REDACTAR.
+
+**Comprobación nueva.** `c15b_own_rule_kappa.py` lee los estados guardados de G7 y `G7_results.json`, sin entrenar.
+- Calcula el coeficiente de cada regla en los estados que ella misma visitó, con las dos selecciones (la de CG y la mía).
+- Antes, comprueba que las fórmulas reproducen la señal guardada de cada regla.
+- También he leído el código de la ablación "P constante" (`observable_ablation.py`, rama `experiment/continuous-string-comparison`):
+  - "P constante, conservando S" es la regla de V sin el término de energía, dividida por P.
+  - "P constante, S = 1" es la misma señal que L de G7.

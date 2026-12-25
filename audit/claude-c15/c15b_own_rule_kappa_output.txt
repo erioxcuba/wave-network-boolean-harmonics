@@ -1,0 +1,50 @@
+k = 0.171437 - 0.008444 i ; lambda_d = 2pi/k_r = 36.65001 ; |k|^2 = 0.029462
+
+== A. Constantes en el armonico k_r L* = m pi: formas cerradas frente a diferencias finitas ==
+ r* = -(-1)^m/cosh u ; r'' = (-1)^m |k|^2/cosh u ; P''/P = -2|k|^2/sinh^2 u (m = 1..11, comprobado)
+ de ahi, kappa_R = (|k|^2/cosh^2 u) <d^2/(D^2 Dt)> >= 0 en todo estado, porque D, Dt > 0 (|r| < 1)
+
+== B. Validacion: senal guardada de cada regla frente a la formula, por distancia al armonico ==
+ (pasos 99, 199 y 499; cuerdas a < 0,01 lambda_d con senal no nula. Muy cerca del armonico domina el desfase del
+  cero de las tablas de G7, <= 1,5e-6 lambda: la comparacion solo tiene sentido a partir de 1e-5 lambda)
+ F: [0e+00, 1e-05) n=13459: signo 63.7%, error rel. mediano 4.2e+09 | [1e-05, 1e-04) n=735: signo 100.0%, error rel. mediano 1.6e-02 | [1e-04, 1e-03) n=643: signo 100.0%, error rel. mediano 1.8e-03 | [1e-03, 1e-02) n=607: signo 100.0%, error rel. mediano 1.9e-04
+ S: [0e+00, 1e-05) n=14474: signo 66.0%, error rel. mediano 8.5e+09 | [1e-05, 1e-04) n=404: signo 100.0%, error rel. mediano 1.7e-02 | [1e-04, 1e-03) n=361: signo 100.0%, error rel. mediano 1.7e-03 | [1e-03, 1e-02) n=281: signo 100.0%, error rel. mediano 1.6e-04
+ R: [0e+00, 1e-05) n=20503: signo 69.0%, error rel. mediano 8.5e+09 | [1e-05, 1e-04) n=400: signo 100.0%, error rel. mediano 1.7e-02 | [1e-04, 1e-03) n=405: signo 100.0%, error rel. mediano 1.7e-03 | [1e-03, 1e-02) n=704: signo 100.0%, error rel. mediano 4.0e-04
+ L: [0e+00, 1e-05) n=2050: signo 70.4%, error rel. mediano 1.7e+00 | [1e-05, 1e-04) n=1296: signo 100.0%, error rel. mediano 1.4e-02 | [1e-04, 1e-03) n=2348: signo 100.0%, error rel. mediano 1.4e-03 | [1e-03, 1e-02) n=4273: signo 100.0%, error rel. mediano 2.2e-04
+ P: [0e+00, 1e-05) n=1870: signo 49.3%, error rel. mediano 6.3e+05 | [1e-05, 1e-04) n=221: signo 100.0%, error rel. mediano 1.5e-02 | [1e-04, 1e-03) n=340: signo 100.0%, error rel. mediano 1.4e-03 | [1e-03, 1e-02) n=466: signo 100.0%, error rel. mediano 1.1e-04
+
+== C. Coeficiente de cada regla en sus propios estados (seleccion de CG: paso 499, |L - L*| < 0,01 lambda_d, todas las cuerdas cercanas de redes con algun ejemplo activo) ==
+ trayectoria | N | 15 kappa propio medio | % kappa > 0 | % 0 < 15 kappa < 2 | media de ln|1 - 15 kappa| || G7 (G7_results.json): XOR | % a < 0,01 lambda | distancia media / lambda
+  F | 4673 | +0.2992 | 72.5 | 70.9 | -0.3057 || 119/120 | 98.56 | 0.0013
+  S | 5099 | +0.3706 | 68.4 | 65.6 | -0.4453 || 116/120 | 99.32 | 0.0006
+  R | 7444 | +0.6635 | 100.0 | 92.9 | -0.5152 || 0/120 | 95.23 | 0.0012
+  L | 4870 | +0.0130 | 67.3 | 67.3 | -0.0140 || 45/120 | 64.62 | 0.0217
+  P | 1631 | -0.0919 | 54.8 | 54.8 | -0.1165 || 0/120 | 20.96 | 0.1455
+ todas las formas de regla en los estados de cada trayectoria: 15 kappa medio (% kappa > 0)
+  estados de \ forma: L | P | R | F | S | V
+  F: +0.0063 (60.2) | +0.0862 (68.8) | +0.2129 (100.0) | +0.2992 (72.5) | +0.4042 (70.6) | -0.0638 (51.3)
+  S: +0.0061 (59.7) | +0.0785 (67.4) | +0.1974 (100.0) | +0.2760 (70.4) | +0.3706 (68.4) | -0.0602 (52.4)
+  R: -0.0081 (48.5) | -0.4924 (34.5) | +0.6635 (100.0) | +0.1711 (57.2) | +0.2005 (57.8) | -0.0831 (41.6)
+  L: +0.0130 (67.3) | +0.0693 (72.5) | +0.3097 (100.0) | +0.3789 (80.9) | +0.5427 (80.6) | -0.0458 (49.1)
+  P: +0.0484 (83.3) | -0.0919 (54.8) | +0.4885 (100.0) | +0.3966 (70.2) | +0.7228 (71.8) | +0.1586 (80.3)
+  identidades en cada cuerda: kappa_P + kappa_R = kappa_F y kappa_R >= 0 (comprobadas)
+
+== C. Coeficiente de cada regla en sus propios estados (seleccion de C15: pasos 99 y 199, |L - L*| < 0,005 lambda_d, cuerdas con senal) ==
+ trayectoria | N | 15 kappa propio medio | % kappa > 0 | % 0 < 15 kappa < 2 | media de ln|1 - 15 kappa| || G7 (G7_results.json): XOR | % a < 0,01 lambda | distancia media / lambda
+  F | 10583 | +0.3152 | 72.7 | 71.0 | -0.3295 || 119/120 | 98.56 | 0.0013
+  S | 10347 | +0.4021 | 70.4 | 67.1 | -0.4665 || 116/120 | 99.32 | 0.0006
+  R | 14382 | +0.6699 | 100.0 | 93.0 | -0.5221 || 0/120 | 95.23 | 0.0012
+  L | 3967 | +0.0272 | 67.8 | 67.8 | -0.0299 || 45/120 | 64.62 | 0.0217
+  P | 1131 | -0.1361 | 53.3 | 53.3 | -0.1019 || 0/120 | 20.96 | 0.1455
+ todas las formas de regla en los estados de cada trayectoria: 15 kappa medio (% kappa > 0)
+  estados de \ forma: L | P | R | F | S | V
+  F: +0.0071 (60.3) | +0.0788 (69.2) | +0.2364 (100.0) | +0.3152 (72.7) | +0.4250 (71.7) | -0.0677 (51.1)
+  S: +0.0065 (60.2) | +0.0795 (68.3) | +0.2183 (100.0) | +0.2978 (71.7) | +0.4021 (70.4) | -0.0669 (51.8)
+  R: -0.0082 (47.9) | -0.5067 (33.6) | +0.6699 (100.0) | +0.1632 (56.7) | +0.1938 (57.2) | -0.0851 (41.7)
+  L: +0.0272 (67.8) | +0.0407 (72.5) | +0.5396 (100.0) | +0.5803 (85.1) | +0.8301 (86.7) | -0.0866 (44.3)
+  P: +0.0428 (82.1) | -0.1361 (53.3) | +0.4840 (100.0) | +0.3479 (69.0) | +0.6518 (70.0) | +0.1625 (77.6)
+  identidades en cada cuerda: kappa_P + kappa_R = kappa_F y kappa_R >= 0 (comprobadas)
+
+Limites: analisis posterior a ver los datos y transversal (cada cuerda en uno o dos instantes). En P solo se miden las
+cuerdas que ya estan en un armonico, una muestra sesgada. No hay estados guardados de la regla V: su coeficiente solo
+se calcula en estados de otras reglas. El reparto P + R de F depende de la referencia (aqui, el estado libre).
